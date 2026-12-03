@@ -449,6 +449,7 @@ html:not([data-light=dark]) .hm .hm-l{background:#54391E}
 .nav .nav-lang{display:none}
 html[data-lang=en] .nav .nav-lang[data-lang-set=en],html:not([data-lang=en]) .nav .nav-lang[data-lang-set=ko]{display:none!important}
 .foot-lang a{color:inherit}
-html[data-lang=en] .foot-lang a[data-lang-set=en],html:not([data-lang=en]) .foot-lang a[data-lang-set=ko]{font-weight:600;text-decoration:none}
+.foot-lang{display:inline-block;margin-top:6px}.foot-lang a{font-size:12px;letter-spacing:.08em;opacity:.75;text-underline-offset:3px}.foot-lang a:hover{opacity:1}
+html[data-lang=en] .foot-lang a[data-lang-set=en],html:not([data-lang=en]) .foot-lang a[data-lang-set=ko]{display:none}
 @media(max-width:820px){.light .lang{display:none}.nav.open .nav-lang,.nav .nav-lang{display:block}}
 html[data-lang=en] body{word-break:normal}
