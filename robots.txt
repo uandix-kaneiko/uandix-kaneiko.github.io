@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /moved.html
+
+Sitemap: https://atelierkaneiko.com/sitemap.xml

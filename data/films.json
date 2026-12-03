@@ -1,0 +1,54 @@
+{
+  "films": [
+    {
+      "id": "mv-later-missing-today",
+      "title": "나중에 그리울 오늘",
+      "en": "Today, Which I Will Miss",
+      "kind": "뮤직비디오",
+      "date": "2026-12-01",
+      "place": "타이틀곡",
+      "file": "videos/later-missing-today-mv.mp4",
+      "poster": "poster-later-missing-today",
+      "duration": 197,
+      "orient": "landscape",
+      "note": "타이틀곡 「나중에 그리울 오늘」의 뮤직비디오입니다. 작사 Kan Eiko, AI 보컬.",
+      "song": "later-missing-today"
+    },
+    {
+      "id": "snow-autumn-mv",
+      "title": "눈 덮인 가을",
+      "en": "Snow-covered Autumn",
+      "kind": "뮤직비디오",
+      "date": "2026-12-01",
+      "place": "첫눈 내린 날",
+      "file": "videos/snow-autumn-mv.mp4?v=2",
+      "poster": "poster-snow-autumn",
+      "duration": 153,
+      "orient": "landscape",
+      "note": "「눈 덮인 가을」의 뮤직비디오입니다. 단풍 위로 첫눈이 내려앉는 길. 작사 Kan Eiko, AI 보컬.",
+      "song": "snow-autumn"
+    },
+    {
+      "id": "water-light-mv",
+      "title": "물가에 남은 빛",
+      "en": "Light Left by the Water",
+      "kind": "뮤직비디오",
+      "date": "2026-12-02",
+      "place": "늦가을 강가",
+      "file": "videos/water-light-mv.mp4?v=2",
+      "poster": "poster-water-light-2",
+      "duration": 217,
+      "orient": "landscape",
+      "note": "「물가에 남은 빛」의 뮤직비디오입니다. 늦가을 강가의 잔물결과 지난 오후의 기억. 작사 Kan Eiko, AI 보컬.",
+      "song": "water-light"
+    },
+    {
+      "id": "poem-film-season",
+      "title": "계절 수집",
+      "en": "Poem Film",
+      "kind": "시와 사진 영상",
+      "status": "planned",
+      "poster": "ms05-maple"
+    }
+  ]
+}

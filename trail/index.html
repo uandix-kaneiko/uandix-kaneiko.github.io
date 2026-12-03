@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>if(/github\.io$/.test(location.hostname)){location.replace("https://atelierkaneiko.com/trail/"+location.hash)}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>능선 위의 계절</title>
+<meta property="og:title" content="능선 위의 계절 · 걷고, 머물고, 쓰다">
+<meta property="og:image" content="https://atelierkaneiko.com/brand/logo-square.jpg">
+<meta property="og:url" content="https://atelierkaneiko.com/trail/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Noto+Serif+KR:wght@300;500;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 아웃도어 매거진의 절제된 에디토리얼 — 여백, 가는 선, 큰 활자
+   IDEA: 계간 산악 저널의 한 호 — 표지, 목차, 기록 지면, 본문 지면
+   PICTURE: 안개가 겹겹이 깔린 능선, 대기원근법과 필름 입자의 풍경
+   COLOUR and TYPE: 흰 지면과 먹색, 차가운 능선 회청색, 일출 주홍 한 점 / Noto Serif KR 300 + IBM Plex Sans KR
+   LAYOUT: 담담한 글 첫머리 → 목차형 기록 → 월별 발자취 → 본문은 좌측 고정 정보 + 우측 글 */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f2,#12100e);--ink:light-dark(#2a211a,#ece5db);--mute:light-dark(#6e6053,#a89c8e);
+--rule:light-dark(#e6ddd0,#2b2621);--panel:light-dark(#f3ece1,#1a1714);--acc:light-dark(#a5532b,#dca06a);--max:1240px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:var(--max);margin:0 auto}
+h1,h2,h3{word-break:keep-all;font-family:"Noto Serif KR",serif;font-weight:300;line-height:1.12;text-wrap:balance;margin:0;letter-spacing:-.01em}
+.lbl{font-size:13px;color:var(--mute)}
+/* 상단 */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.top{padding:0 max(5vw,16px)}.top .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;min-height:64px}
+.mark{font-family:"Noto Serif KR",serif;font-weight:500;font-size:19px;display:flex;align-items:center;gap:10px}
+.mark i{width:8px;height:8px;border-radius:50%;background:var(--acc);display:block}
+.top nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+.wm-slot{min-width:170px;max-width:280px}.wm-dock .wm-bar{border-color:var(--rule)}
+@media(max-width:600px){.top .wrap{gap:8px 16px;padding-top:8px}.wm-slot{min-width:0;flex:1 1 170px}}
+.top nav a{font-size:15px;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;color:var(--mute)}
+.top nav a:hover,.top nav a[aria-current=true]{color:var(--ink)}
+/* 표지 */
+.cover{position:relative;color:#fff;background:#2a3238}
+.cover .img{display:block;width:100%;height:clamp(420px,72vh,760px)}
+.cover .txt{position:absolute;inset:auto 0 0;padding:0 max(5vw,16px) clamp(32px,5vw,72px);background:linear-gradient(to top,#0009,transparent)}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:32px}
+.cover .lbl{color:#ffffffc0;margin-bottom:16px}
+.cover h1{font-size:clamp(34px,5vw,60px);max-width:20ch}
+.cover p{max-width:44ch;margin:18px 0 0;color:#ffffffd9;font-size:17px}
+.read{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 4px;border-bottom:1px solid #fff;font-size:15px;white-space:nowrap}
+.read:hover span{transform:translateX(4px)}.read span{transition:transform .3s}
+.strip{border-bottom:1px solid var(--rule);padding:0 max(5vw,16px)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.strip div{padding:22px 0;border-left:1px solid var(--rule);padding-left:20px}
+.strip div:first-child{border-left:0;padding-left:0}
+.strip b{display:block;font-family:"Noto Serif KR",serif;font-weight:500;font-size:22px;white-space:nowrap}
+/* 기록 목차 */
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:32px}
+.sh h2{font-size:clamp(30px,3.6vw,44px)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 16px;border:0;background:none;cursor:pointer;font-size:15px;color:var(--mute);border-bottom:2px solid transparent}
+.tab[aria-pressed=true]{color:var(--ink);border-color:var(--acc)}
+.feat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-bottom:56px}
+.feat .side{display:grid;gap:clamp(20px,3vw,32px);align-content:start}
+.ph{display:block;width:100%;height:auto;background:var(--panel)}
+.item .ph{transition:filter .4s}.item:hover .ph{filter:brightness(1.06)}
+.item .cap{padding-top:16px}
+.item h3{font-size:clamp(22px,2.2vw,28px);margin:6px 0 8px}
+.item.big h3{font-size:clamp(26px,3vw,38px)}
+.item p{margin:0;color:var(--mute);font-size:15px;max-width:52ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
+.meta span{white-space:nowrap}
+.meta .t{color:var(--acc)}
+.rows{border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--rule)}
+.row .ph{aspect-ratio:4/3}
+.row h3{font-size:21px;margin-bottom:4px}
+.row .num{text-align:right;font-size:14px;color:var(--mute);white-space:nowrap}
+.row .num b{display:block;font-family:"Noto Serif KR",serif;font-weight:500;font-size:20px;color:var(--ink)}
+.row:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.empty{padding:48px 0;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:24px}
+.intro{padding:clamp(56px,9vw,120px) max(5vw,16px) clamp(0px,1vw,8px)}
+.intro .lbl{font-family:"Cormorant Garamond",serif;letter-spacing:.2em;font-size:12px;margin-bottom:18px}
+.intro h1{font-size:clamp(28px,4.2vw,48px);line-height:1.4;max-width:22ch}
+.intro p{margin:22px 0 0;color:var(--mute);font-size:16px}
+.intro .wrap{position:relative}
+.isun{position:absolute;right:clamp(40px,14%,220px);top:clamp(10px,4vw,60px);width:clamp(36px,4.2vw,60px);aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 42% 40%,rgba(232,128,82,.55),rgba(224,112,70,.42) 52%,rgba(224,112,70,.14) 70%,rgba(224,112,70,0) 74%);filter:blur(.5px)}
+@media (prefers-color-scheme:dark){.isun{background:radial-gradient(circle at 42% 40%,rgba(246,176,120,.85),rgba(236,140,92,.7) 50%,rgba(236,140,92,.2) 68%,rgba(236,140,92,0) 74%);box-shadow:0 0 40px 6px rgba(236,140,92,.12)}}
+@media(max-width:700px){.isun{right:22px;top:6px}.iridge .rl .far{display:none}}
+.iridge{position:relative;height:170px;margin-top:clamp(60px,7vw,72px);color:var(--ink)}
+.iridge .rl{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.iridge .wk{position:absolute;left:80%;bottom:81px;height:96px;aspect-ratio:160/234;transform:translateX(-50%)}
+.iridge .wk svg,.iridge .wk img{display:block;width:100%;height:100%}
+.iridge .wk .ground{display:none}
+@media (prefers-color-scheme:dark){.iridge .wk{filter:brightness(2.1) saturate(.55)}}.intro p b{color:var(--ink);font-weight:500}
+/* 발자취 */
+.year{background:var(--panel)}
+.year .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(32px,5vw,80px);align-items:center}
+.year h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:28px}
+.big4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
+.big4 b{display:block;font-family:"Noto Serif KR",serif;font-weight:300;font-size:clamp(34px,4.2vw,52px);line-height:1;white-space:nowrap}
+.big4 small{font-size:.42em;margin-left:4px;color:var(--mute)}
+.rc svg{display:block;width:100%;height:auto;overflow:visible}
+.rc .far{fill:var(--ink);opacity:.05}
+.rc .line{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round;opacity:.75}
+.rc .base{stroke:var(--ink);opacity:.25}
+.rc a circle.pk{fill:var(--bg);stroke:var(--ink);stroke-width:1.3;transition:r .2s}
+.rc a circle.pk.on{fill:var(--acc);stroke:var(--acc)}
+.rc a:hover circle.pk,.rc a:focus circle.pk{r:6}
+.rc a .hit{fill:transparent}
+.rc text{font:12px "IBM Plex Sans KR",system-ui,sans-serif;fill:var(--mute)}
+.rc text.km{font:500 13px "Noto Serif KR",serif;fill:var(--ink)}
+.rc text.nm{font:500 13px "Noto Serif KR",serif;fill:var(--acc)}
+.rck{margin-top:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rck i{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.3px solid var(--ink);margin-left:6px}.rck i:first-child{margin-left:0}
+.rck i.on{background:var(--acc);border-color:var(--acc)}
+/* 본문 */
+#post{display:none}
+body.reading main>section{display:none}
+body.reading #post{display:block}
+.phead{padding-top:clamp(32px,5vw,64px)}
+.back{border:0;background:none;cursor:pointer;color:var(--mute);min-height:44px;padding:0;font-size:15px}
+.phead h1{font-size:clamp(34px,5vw,60px);max-width:18ch;margin:18px 0 20px}
+.phead .lede{font-family:"Noto Serif KR",serif;font-weight:300;font-size:clamp(18px,2vw,22px);color:var(--mute);max-width:40ch;margin:0}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:40px 0 0}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 86%;scroll-snap-align:start;margin:0}
+.gal .ph{aspect-ratio:3/2}
+img.ph{object-fit:cover}.item img.ph,.feat img.ph{aspect-ratio:3/2}.side img.ph{aspect-ratio:16/10}.row img.ph{aspect-ratio:4/3}
+.gal figure.real{flex:0 0 auto}.gal figure.real video{display:block;height:min(68vh,620px);width:auto;max-width:86vw;background:#111}
+.gal figure.real img{height:min(68vh,620px);width:auto;max-width:86vw;aspect-ratio:auto;object-fit:contain;background:#111}
+img.img{display:block;width:100%;height:clamp(420px,72vh,760px);object-fit:cover;object-position:center 60%}
+.gal figcaption{font-size:13px;color:var(--mute);padding-top:10px}
+.gctl{display:flex;justify-content:space-between;align-items:center;margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}
+.gctl div{display:flex;gap:8px}
+.gctl button{width:44px;height:44px;border:1px solid var(--rule);background:none;cursor:pointer;border-radius:50%;font-size:18px}
+.gctl button:hover{border-color:var(--ink)}
+.body{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(32px,6vw,96px);margin-top:clamp(40px,6vw,80px)}
+.facts{align-self:start}
+.facts dl{margin:0;display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--ink)}
+.facts dt,.facts dd{padding:12px 0;border-bottom:1px solid var(--rule);margin:0;font-size:14px}
+.facts dt{color:var(--mute)}.facts dd{text-align:right;font-weight:500;white-space:nowrap}
+.fig{position:relative;min-height:150px;margin-top:20px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.art{font-family:"Noto Serif KR",serif;font-size:18px;line-height:2;max-width:640px}
+.art p{margin:0 0 1.4em}
+.art blockquote{margin:2em 0;font-size:clamp(22px,2.4vw,28px);line-height:1.5;font-weight:300;padding-top:20px;border-top:1px solid var(--acc);max-width:32ch}
+.next{margin-top:clamp(48px,7vw,96px);border-top:1px solid var(--ink);padding-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.next a{display:block}.next h3{font-size:22px;margin-top:6px}
+.next a:last-child{text-align:right}
+footer{border-top:1px solid var(--rule)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+footer strong{font-family:"Noto Serif KR",serif;font-weight:500;color:var(--ink);font-size:18px;display:block;margin-bottom:6px}
+@media(max-width:900px){.feat{grid-template-columns:minmax(0,1fr)}.feat .side{grid-template-columns:repeat(2,minmax(0,1fr))}.year .wrap,.body{grid-template-columns:minmax(0,1fr)}.facts{max-width:480px}}
+@media(max-width:600px){.cover .wrap{grid-template-columns:minmax(0,1fr)}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.strip div:nth-child(3){border-left:0;padding-left:0}.strip div:nth-child(n+3){border-top:1px solid var(--rule)}
+.feat .side{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:88px minmax(0,1fr);gap:16px}.row .num{display:none}.top nav{margin:0 -14px;width:calc(100% + 28px);padding-bottom:4px}.gal figure{flex-basis:92%}.art{font-size:17px}.next{grid-template-columns:minmax(0,1fr)}.next a:last-child{text-align:left}}
+@media(prefers-reduced-motion:reduce){.read span,.item .ph{transition:none}.fade{animation:none!important}}
+.fade{animation:fade 1.6s ease-out both}@keyframes fade{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+.top nav a.home{color:var(--ink);border-right:1px solid var(--rule);margin-right:6px}
+footer .homelink{color:var(--ink);border-bottom:1px solid var(--mute)}
+.mark .lm{width:56px;height:auto;color:var(--ink);flex:none}
+.hm{position:relative;display:block!important;aspect-ratio:280/122}.hm .hm-s{position:absolute;inset:0;width:100%;height:100%}.hm .hm-l{position:absolute;inset:0;width:auto;height:auto;border-radius:0;display:block;background:var(--ink);-webkit-mask:url(/brand/mark2-sm-lines.png) center/100% 100% no-repeat;mask:url(/brand/mark2-sm-lines.png) center/100% 100% no-repeat}
+
+.mark span{display:flex;flex-direction:column;line-height:1.15}
+.mark small{font-family:"Cormorant Garamond",serif;font-size:11px;letter-spacing:.22em;color:var(--mute);font-weight:500;margin-top:3px}
+.brandband{border-top:1px solid var(--rule)}
+.brandband .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.brandband figure{margin:0;background:#f8f6f0;border-radius:4px;overflow:hidden}
+.brandband figure img{display:block;width:100%;height:auto}
+.brandband .slogan{font-family:"Noto Serif KR",serif;font-weight:400;font-size:clamp(24px,2.6vw,34px);line-height:1.5;margin:10px 0 4px}
+.brandband .en,.enq{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--mute)}
+.brandband dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin:28px 0 0;font-size:15px}
+.brandband dt{font-family:"Noto Serif KR",serif;font-weight:500}
+.brandband dd{margin:0;color:var(--mute)}
+.seasons4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px}
+.seasons4 div{border-top:3px solid var(--c);padding-top:10px;font-size:13px;color:var(--mute)}
+.seasons4 b{display:block;font-family:"Noto Serif KR",serif;font-weight:500;color:var(--ink);font-size:15px}
+.sdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+@media(max-width:820px){.brandband .wrap{grid-template-columns:minmax(0,1fr)}.seasons4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hm .hm-l{background:#54391E}
+.top{isolation:isolate}.top::after{content:"";position:absolute;z-index:-1;right:0;bottom:-1px;width:min(240px,46vw);height:100%;max-height:110px;background:url(/brand/wash-br.png) 100% 100%/300px auto no-repeat;opacity:.55;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 70% 90% at 80% 75%,#000 20%,transparent 100%);mask-image:radial-gradient(ellipse 70% 90% at 80% 75%,#000 20%,transparent 100%)}
+.lm{isolation:isolate}.lm::before{content:"";position:absolute;z-index:-1;left:-24px;top:-24px;width:124px;height:90px;background:url(/brand/wash-tl.png) 0 0/200px auto no-repeat;opacity:.9;filter:saturate(1.2);pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 100%)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#" id="home"><span class="lm hm" aria-hidden="true"><img src="/brand/mark2-sm-sun.png" alt="" class="hm-s"><i class="hm-l"></i></span><span>능선 위의 계절<small>SEASON RECORDS · 산행 기록</small></span></a>
+  <div class="wm-slot" data-wm-dock></div>
+  <nav aria-label="주 메뉴"><a href="/" class="home">← 홈</a><a href="#journal" data-f="all">걸어온 길</a><a href="#year">발자취</a><a href="#brand">소개</a></nav>
+</div></header>
+
+<main>
+<section class="intro"><div class="wrap">
+  <i class="isun" aria-hidden="true"></i>
+  <div class="lbl">걷고 · 머물고 · 쓰다</div>
+  <h1>능선을 따라 걷다 멈춘 자리마다,<br>그날의 계절을 적어 둡니다.</h1>
+  <p id="iSum"></p>
+  <div class="iridge" aria-hidden="true">
+    <svg class="rl" viewBox="0 0 1200 170" preserveAspectRatio="none">
+      <path class="far" d="M0 112 L70 100 L120 106 L200 76 L250 90 L300 82 L370 50 L430 84 L470 78 L540 96 L610 70 L660 86 L720 80 L790 58 L850 82 L900 74 L980 48 L1040 72 L1090 66 L1150 84 L1200 78 L1200 170 L0 170Z" fill="currentColor" opacity=".07"/>
+      <path d="M0 136 L110 120 L190 128 L290 104 L360 118 L450 110 L530 124 L640 100 L720 114 L800 106 L880 116 L960 96 L1040 104 L1120 92 L1200 100 L1200 170 L0 170Z" fill="currentColor" opacity=".09"/>
+      <path d="M0 162 C200 160 380 152 540 140 S820 98 960 82 S1110 70 1200 76 L1200 170 L0 170Z" fill="var(--bg)"/>
+      <path d="M0 162 C200 160 380 152 540 140 S820 98 960 82 S1110 70 1200 76" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <path d="M300 170 C430 168 470 162 440 157 C405 151 540 150 620 141 C690 133 650 126 740 117 C820 108 890 94 952 84" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="1 6" opacity=".6" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <span class="wk" id="iwk"></span>
+  </div>
+</div></section>
+
+<section class="band" id="journal"><div class="wrap">
+  <div class="sh"><h2>걸어온 길</h2>
+    <div class="tabs" role="group" aria-label="분류"><button class="tab" data-f="all" aria-pressed="true">전체</button><button class="tab" data-f="등산" aria-pressed="false">등산</button><button class="tab" data-f="트레킹" aria-pressed="false">트레킹</button><button class="tab" data-f="도심 걷기" aria-pressed="false">도심 걷기</button></div>
+  </div>
+  <div id="feat"></div>
+  <div class="rows" id="rows"></div>
+  <p class="note">거리·시간·오름은 트랭글 실측 기록이에요.</p>
+</div></section>
+
+<section class="band year" id="year"><div class="wrap">
+  <div><div class="lbl">2026년 가을의 발자취</div><h2>10월부터 걸어온 산과 길</h2><div class="big4" id="big4"></div></div>
+  <div><div class="rc" id="rc"></div><p class="lbl rck"><i class="on"></i>등산 <i></i>트레킹 · 도심 걷기 <span>· 봉우리 높이가 그날 걸은 거리예요</span></p></div>
+</div></section>
+<section class="band brandband" id="brand"><div class="wrap">
+  <figure><img src="/brand/logo-square-600.jpg" alt="걷고, 머물고, 쓰다 · SEASON RECORDS 로고" loading="lazy"></figure>
+  <div>
+    <div class="lbl">이 기록을 남기는 마음</div>
+    <p class="slogan">계절을 걷고, 순간에 머물고, 기억을 쓰다.</p>
+    <div class="en">Every season, a story.</div>
+    <dl>
+      <dt>산의 능선</dt><dd>우리가 마주하는 세상</dd>
+      <dt>굽이치는 길</dt><dd>각자의 속도로 걸어가는 삶</dd>
+      <dt>만년필</dt><dd>지나온 순간을 글과 음악으로 기록하는 마음</dd>
+      <dt>떠오르는 태양</dt><dd>새로운 하루와 희망</dd>
+    </dl>
+    <div class="seasons4">
+      <div style="--c:#8FA486"><b>봄</b>세이지 그린<br>설렘과 시작</div>
+      <div style="--c:#3D6A8A"><b>여름</b>오션 블루<br>자유와 열정</div>
+      <div style="--c:#C8714E"><b>가을</b>테라코타<br>추억과 성숙</div>
+      <div style="--c:#8C857D"><b>겨울</b>웜 그레이<br>고요함과 사색</div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<article id="post" class="band"><div class="wrap">
+  <div class="phead"><button class="back" id="back">← 모든 기록</button>
+    <h1 id="pTitle"></h1><p class="lede" id="pLede"></p></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="사진, 좌우 화살표로 넘기기"></div>
+  <div class="gctl"><span class="lbl" id="gcount"></span><div><button id="prev" aria-label="이전 사진">←</button><button id="next" aria-label="다음 사진">→</button></div></div>
+  <div class="body">
+    <aside class="facts"><dl id="pFacts"></dl><p class="lbl" style="margin-top:20px">기록: 트랭글 실측</p></aside>
+    <div class="art" id="pBody"></div>
+  </div>
+  <nav class="next" id="pNext" aria-label="다른 기록"></nav>
+</div></article>
+
+<footer id="about" class="band"><div class="wrap">
+  <div><strong>능선 위의 계절</strong>주말마다 산과 둘레길을 걸으며 사진과 글을 남깁니다.<br>걷고, 머물고, 쓰다 · SEASON RECORDS · Kan Eiko<br><i class="enq">Every season, a story.</i></div>
+  <div><a class="homelink" href="/">걷고, 머물고, 쓰다 · 홈으로</a></div><div>© 2026 ATELIER KANEIKO · Kan Eiko (Youngho Ham)<br>atelierkaneiko.com</div>
+</div></footer>
+
+<script>
+{
+/* 출처: 노션 「🥾 산행 로그」 완료 기록. 사진(ph)과 소감(note)은 직접 채워 넣는 자리 */
+const P=[
+{id:"manisan",type:"등산",title:"마니산 단군로, 그리고 장화리 낙조",region:"경기·인천",date:"2026.11.28",km:6.47,hrs:"3시간 4분",move:"3시간 3분",up:450,top:472,pal:"sea",course:"마니산 단군로 → 참성단 → 정상, 하산 후 장화리 낙조",lede:"서해 갯벌을 내려다보며 정상에 오르고, 장화리에서 해 지는 바다를 본 하루.",note:"내려오고 나니 몸도 마음도 개운했다.",cover:"m08-tidal-flat",photos:[["m01-forest-sun","햇살이 스미는 겨울 숲길"],["m02-leafy-path","낙엽 덮인 단군로를 오르며"],["m04-ridge-rock","능선 바위 위에서 숨 고르기"],["m07-branches-flat","나뭇가지 사이로 담는 갯벌"],["m08-tidal-flat","은빛으로 빛나는 서해 갯벌"],["m09-islands","섬들이 떠 있는 바다"],["m10-chamseongdan-stone","참성단 표석"],["m11-chamseongdan","하늘에 제를 올리던 참성단"],["m12-summit","마니산 정상, 해발 472.1m"],["m15-railing-path","난간을 따라 내려오는 길"],["v:m18-janghwari-sunset","장화리 갯벌 위로 지는 해"]]},
+{id:"ansan",type:"등산",title:"안산자락길, 단풍과 메타세쿼이아 숲",region:"서울",date:"2026.11.22",km:9.9,hrs:"2시간 56분",move:"2시간 56분",up:396,top:296,pal:"autumn",course:"안산자락길 → 봉수대(정상) → 메타세쿼이아 숲",lede:"폭포에서 시작해 봉수대에 오르고, 단풍과 메타세쿼이아 숲길을 따라 걸은 9.9km.",cover:"a12-boardwalk",photos:[["a03-waterfall","여러 갈래로 쏟아지는 폭포"],["a06-ginkgo-path","은행잎이 깔린 숲속 다리"],["a07-jarakgil-map","한 바퀴 7km, 안산자락길 안내도"],["a08-bongsudae-sign","안산 봉수대 해설판"],["a10-namsan-view","바위 너머로 보이는 남산타워"],["a12-boardwalk","메타세쿼이아 숲 사이 데크길"],["a14-metasequoia","하늘로 뻗은 메타세쿼이아"],["a15-red-maple","붉게 타오르는 단풍"],["a17-maple-row","파란 하늘과 단풍길"]]},
+{id:"songpa",type:"도심 걷기",title:"송파나루공원, 아들과 걸은 단풍 호숫길",region:"서울",date:"2026.11.15",km:4.58,hrs:"3시간 25분",move:"2시간 5분",up:46,pal:"city",course:"송파나루공원(석촌호수) 일대 → 서울스카이",lede:"붉게 물든 호숫가를 아들과 나란히 걷고, 카페에서 빵 한 쟁반을 나눠 먹은 늦가을 오후.",cover:"sp09-tower-view",photos:[["sp09-tower-view","벤치에 앉아 바라본 서울스카이"],["sp10-leaf-bench","낙엽 덮인 호숫가 벤치에서"]]},
+{id:"seonun-naejang",type:"등산",title:"선운사에서 내장산까지, 나중에 그리울 가을",region:"전라",date:"2026.11.13",dateLabel:"2026.11.13–14",km:9.37,hrs:"3시간 53분",move:"3시간 36분",up:209,pal:"harvest",course:"선운사 → 도솔암(11/13), 내장산 탐방로(11/14)",lede:"이틀 동안 고창 선운사와 정읍 내장산의 단풍 속을 어머니, 아들과 함께 걸었다.",note:"선운사 단풍길을 지나 도솔암까지 걸었다.",cover:"su14-pink-forest",photos:[["su03-stream-path","계곡을 따라 이어지는 단풍길"],["su06-ginkgo-walk","은행잎 깔린 길을 나란히"],["su14-pink-forest","분홍빛으로 물든 단풍 숲"],["v:s00-maple-road","선운사 단풍길을 걸으며"],["su19-valley","계곡을 따라 도솔암으로"],["s02-tea-path","차밭 옆으로 난 길"],["s03-maple-sky","하늘을 덮은 단풍"],["n01-road-in","단풍 터널을 지나 내장산으로"],["v:n00-cablecar","케이블카에서 본 단풍 능선"],["n03-back-view","내장산 단풍길을 걷는 아들"],["n04-red-maple-view","전망대 아래로 번진 붉은 단풍"],["n06-maple-forest","비에 젖은 단풍 숲"],["n07-umbrellas-walk","우산을 쓰고 걷는 사람들"],["n13-red-maple-fog","안개 속 붉은 단풍"],["n14-yellow-umbrella","노란 우산과 함께 뛰어오르기"],["n15-walking-together","나란히 걷는 하산길"]]},
+{id:"taebaeksan",type:"등산",title:"태백산 장군봉·천제단, 어둠 속에서 맞은 일출",region:"강원",date:"2026.11.07",km:10.7,hrs:"5시간 38분",move:"5시간 5분",up:677,pal:"dawn",course:"태백산 장군봉 · 천제단",lede:"어둠 속을 올라 천제단 위에서 해가 뜨는 것을 지켜본 새벽.",top:1567,cover:"06-sunrise-wide",photos:[["01-moon","새벽 능선 위로 뜬 초승달"],["02-ridge-moon","여명이 번지는 고사목 능선"],["03-deadtree","장군봉 전망 안내판과 고사목"],["05-sunrise","구름 띠 위로 떠오르는 해"],["06-sunrise-wide","겹겹의 능선 너머 일출"],["07-sun","구름을 뚫고 오르는 해"],["15-park-sign","태백산국립공원 입구의 단풍"],["17-larch","노랗게 물든 낙엽송 숲"],["20-red-maple","파란 하늘 아래 단풍"]]},
+{id:"hantangang",type:"트레킹",title:"한탄강 주상절리길과 고석정꽃밭, 형님들과",region:"강원",date:"2026.10.31",km:10.56,hrs:"",move:"",up:0,pal:"harvest",course:"한탄강 주상절리길 8km → 고석정꽃밭 2.56km",lede:"현수 형, 성배 형과 함께 협곡을 따라 주상절리길을 걷고, 억새 출렁이는 고석정꽃밭까지 이어 걸은 맑은 가을날.",cover:"h06-columnar-cliff",photos:[["h06-columnar-cliff","주상절리 절벽과 흐르는 강"],["h07-river-moon","낮달이 뜬 협곡"],["h10-river-bush","덤불 너머로 보이는 강물"],["h11-sand-beach","모래톱에 내려서서"],["h12-canyon-sun","협곡 사이로 비치는 햇살"],["h13-silvergrass-field","고석정꽃밭의 억새 들판"],["h15-silvergrass-smile","억새밭 한가운데서"],["h16-deck-selfie","데크 위에서 셀카"],["h17-phone-up","하늘 높이 휴대폰을 들고"],["h18-wide-field","넓게 펼쳐진 가을 들판"],["h19-festival-path","가을 축제 길을 걸으며"],["h20-flower-frame","고석정꽃밭 포토존에서"]]},
+{id:"myeongseongsan",type:"등산",title:"명성산 억새바람길, 아들과 함께",region:"경기·인천",date:"2026.10.24",km:8.08,hrs:"3시간 33분",move:"3시간 27분",up:455,pal:"harvest",course:"명성산 1코스 → 억새밭 왕복",lede:"단풍 계곡을 지나 은빛 억새가 출렁이는 억새바람길까지, 아들과 장난치며 오른 가을 산행.",cover:"ms05-maple",photos:[["ms01b-arms-wide","숲길에서 두 팔 벌려"],["ms05-maple","하늘을 덮은 붉은 단풍"]]},
+{id:"sanjeong",type:"트레킹",title:"산정호수, 노을과 함께 한 바퀴",region:"경기·인천",date:"2026.10.24",km:3.33,hrs:"1시간 13분",move:"1시간 1분",up:90,pal:"frost",course:"산정호수 순환",lede:"산행을 마친 저녁, 호수에 비친 노을을 보며 한 바퀴 걸었다.",cover:"sj04-reflection",photos:[["sj01-swan","백조 배 옆에서 바라본 산정호수"],["sj04-reflection","노을이 물에 비친 망봉산"],["sj06-dusk","어스름이 내린 호숫가"]]},
+{id:"gwangneung",type:"트레킹",title:"비 내리는 광릉숲",region:"경기·인천",date:"2026.10.18",km:7.6,hrs:"2시간 38분",move:"2시간 13분",up:197,pal:"rain",weather:"비",course:"국립수목원 광릉숲",lede:"대한민국 100대 명품숲, 부슬비 속에 데크길과 연못을 따라 걸은 오래된 숲.",cover:"g16-pond-bridge",photos:[["g01-boardwalk","숲으로 곧게 뻗은 데크길"],["g02-boardwalk-curve","전나무 사이로 굽이도는 데크"],["g04-roadside-deck","찻길 옆으로 이어지는 숲 데크"],["g05-leaf-path","낙엽이 내려앉은 산책로"],["g06-maple-oak","노거수 아래 물든 단풍"],["g08-red-canopy","머리 위로 번진 붉은 단풍"],["g09-rock-garden","바위 정원 사이 돌길"],["g10-pine-path","소나무 아래 자갈길"],["g11-gravel-path","숲 깊이 이어지는 흙길"],["g12-tall-forest","하늘로 곧게 선 오래된 숲"],["g14-cafe","연못가 카페에서 커피와 케이크"],["g15-stream","징검돌이 놓인 낙엽 계곡"],["g16-pond-bridge","비 내리는 연못과 나무다리"],["g17-pond","청둥오리가 노니는 연못"],["g18-root-path","나무뿌리가 드러난 숲길"],["g19-sign","대한민국 100대 명품숲, 광릉숲"]]},
+{id:"somuuido",type:"트레킹",title:"소무의도 한 바퀴, 아침 바다를 따라",region:"경기·인천",date:"2026.10.17",km:3.49,hrs:"1시간 24분",move:"1시간 20분",up:125,pal:"sea",course:"소무의도 한 바퀴 · 다리 왕복",lede:"부서 야유회 아침, 새벽 숲길로 나서 햇살에 물든 절벽과 섬을 보며 작은 섬을 한 바퀴 돌았다.",cover:"so12-island-pines",photos:[["so01-dawn-path","새벽빛이 남은 숲길로 출발"],["so02-deck-forest","나무 데크를 따라 숲으로"],["so03-sea-view","탁 트인 서해 바다"],["so04-branches","나뭇가지 사이로 보이는 바다"],["so06-bridge-view","무의도로 이어지는 다리와 구름 걸린 산"],["so07-cliff-beach","햇살에 물든 바위 절벽과 몽돌 해변"],["so09-pine-cove","소나무 너머 작은 만과 데크길"],["so11-cove-boardwalk","절벽을 감도는 해안 데크길"],["so12-island-pines","소나무 사이로 보이는 섬"]]},
+{id:"hanagae",type:"트레킹",title:"하나개해수욕장, 해상 탐방로와 동료들",region:"경기·인천",date:"2026.10.17",km:2.9,hrs:"1시간",move:"1시간",up:83,pal:"sea",course:"하나개해수욕장 숲길 → 해상관광탐방로 → 해변",lede:"부서 야유회 둘째 코스. 숲 계단을 내려가 붉은 절벽을 감도는 해상 탐방로를 걷고, 해변에서 다 같이 뛰어오른 날.",cover:"hg04-bridge",photos:[["hg01-stairs","숲 계단 끝으로 보이는 바다"],["hg02-tree-view","나무 사이로 내려다본 해상 탐방로"],["hg04-bridge","바다 위로 길게 뻗은 탐방로"],["hg06-cliff-walk","붉은 바위 절벽을 따라 걷는 길"],["hg07-cove","절벽 아래 숨은 작은 모래톱"],["hg08-cove2","소나무가 뿌리내린 바위 절벽"],["hg10-bridge-long","절벽을 감도는 해상 탐방로"]]},
+{id:"seongsu",type:"도심 걷기",title:"성수에서 건대까지",region:"서울",date:"2026.10.10",km:8.5,hrs:"3시간 1분",move:"2시간 53분",up:0,pal:"city",course:"성수 → 건대",lede:"아차산 다음 날, 이틀째 이어 걸은 도심의 길."},
+{id:"achasan",type:"등산",title:"아차산, 한강을 내려다보며",region:"서울",date:"2026.10.09",km:6.38,hrs:"2시간 44분",move:"2시간 14분",up:0,top:296,pal:"autumn",course:"고구려대장간마을 → 구리둘레1길 → 아차산 정상",lede:"새 등산화를 신고 고구려대장간마을에서 올라, 한강과 서울을 한눈에 내려다본 가을 걷기의 시작.",cover:"ac08-river-bridges",photos:[["ac01-banner","고구려대장간마을에서 출발"],["ac02-guri-board","구리둘레길 아차산 생태문화길 안내판"],["ac04-signpost","한강전망대 1km 이정표"],["ac05-city","능선에서 내려다본 서울"],["ac06-lotte","한강 너머 롯데월드타워"],["ac07-river-leaves","나뭇잎 사이로 보이는 한강"],["ac08-river-bridges","강동대교와 구리암사대교"],["ac09-ridge","용마산으로 이어지는 소나무 능선"],["ac10-antenna-view","남산타워까지 보이는 서울 전경"],["ac12-map","등산로 안내도 앞에서 다음 길 찾기"],["ac13-summit-sign","아차산 정상, 해발 295.7m"],["ac14-forest-path","햇살 드는 하산 숲길"]]},
+{id:"jongno",type:"도심 걷기",title:"종로 한 바퀴, 궁궐과 골목 사이",region:"서울",date:"2026.10.05",km:8.64,hrs:"",move:"2시간 34분",up:0,pal:"city",course:"종로 → 청계천 → 익선동 → 대학로",lede:"운현궁 노송 아래에서 출발해 익선동 골목과 창덕궁을 지나 대학로 카페까지, 혼자 걸은 맑은 가을날.",cover:"j11-jinseonmun",photos:[["j01-unhyeongung-pine","운현궁, 노송 아래 마당"],["j02-unhyeongung-wall","꽃담 너머 물들기 시작한 고목"],["j03-ginkgo-hanok","한옥 처마와 은행나무"],["j05-cheongsudang","익선동, 대나무 숲 속 청수당"],["j06-ricecake","익선 떡상점 1975 아진당"],["j07-bread-garden","식빵 친구들이 숨은 한옥 정원"],["j08-zio-cucina","꽃바구니 걸린 벽돌집 골목"],["j09-caricature","익선동 캐리커처 가게"],["j10-bukchon","관광객으로 붐비는 한옥 골목"],["j11-jinseonmun","창덕궁 진선문, 파란 하늘 아래"],["j12-palace-lawn","소나무 숲과 뭉게구름"],["j14-pond","숲에 둘러싸인 연못"],["j16-ginkgo-yard","현대 사옥 옆 한옥 마당의 은행나무"]]}
+];
+/* 차분한 계절 팔레트: 하늘 위·아래, 해, 먼 능선 → 가까운 능선 */
+const PAL={
+dawn:{sky:["#2b3545","#c98f7a"],sun:"#ffd9b8",far:"#9aa3b0",near:"#1e252d"},
+frost:{sky:["#8fa3b3","#e4e9ed"],sun:"#ffffff",far:"#c3cdd5",near:"#3a4650"},
+autumn:{sky:["#6e6a66","#e7d3bd"],sun:"#f5c79a",far:"#b9a593",near:"#3b2e26"},
+harvest:{sky:["#7d806a","#ece2c2"],sun:"#fae3a8",far:"#b8b48f",near:"#33372a"},
+spring:{sky:["#7f97a0","#e9ece4"],sun:"#fff4d8",far:"#b5c0b8",near:"#2d3a33"},
+sea:{sky:["#6f8c99","#e3ecee"],sun:"#fff8e6",far:"#9fb6bf",near:"#1f3640"},
+rain:{sky:["#6b7470","#cfd6d2"],sun:"#e9eee9",far:"#a3afa8",near:"#2a352f"},
+city:{sky:["#5d6670","#dfe2e4"],sun:"#ffe7c9",far:"#a7adb3",near:"#2c3238"}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mix=(a,b,t)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=h(a),B=h(b);return"#"+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")).join("")};
+let uid=0;
+/* 사진 자리를 채우는 풍경. 실제 블로그에서는 <img src="photos/파일.jpg"> 로 바뀝니다. */
+function scene(pal,W,H,seed){
+  const p=PAL[pal],id="s"+(uid++),L=pal==="sea"?3:5;
+  const n=(x,k)=>Math.sin(x*1.3+seed*2.1+k)*.5+Math.sin(x*3.1+seed+k*2)*.28+Math.sin(x*7.3+k*3)*.12;
+  const ridge=(base,amp,k)=>{const pts=[];for(let i=0;i<=24;i++){const x=W*i/24;pts.push([x,base-amp*(n(i/24*4,k)+.9)])}
+    let d=`M0 ${H}L${pts[0][0]} ${pts[0][1].toFixed(1)}`;for(let i=1;i<pts.length;i++){const mx=(pts[i-1][0]+pts[i][0])/2,my=(pts[i-1][1]+pts[i][1])/2;d+=`Q${pts[i-1][0].toFixed(1)} ${pts[i-1][1].toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`}
+    return d+`L${W} ${pts[24][1].toFixed(1)}L${W} ${H}Z`};
+  const sx=W*(.28+.44*((seed*.37)%1)),sy=H*.42;
+  let s=`<defs><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky[0]}"/><stop offset="1" stop-color="${p.sky[1]}"/></linearGradient><radialGradient id="${id}b"><stop offset="0" stop-color="${p.sun}" stop-opacity=".85"/><stop offset=".35" stop-color="${p.sun}" stop-opacity=".25"/><stop offset="1" stop-color="${p.sun}" stop-opacity="0"/></radialGradient><linearGradient id="${id}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient><filter id="${id}g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .09 0"/></filter></defs>`;
+  s+=`<rect width="${W}" height="${H}" fill="url(#${id}a)"/><circle cx="${sx}" cy="${sy}" r="${H*.5}" fill="url(#${id}b)"/><circle cx="${sx}" cy="${sy}" r="${H*.035}" fill="${p.sun}"/>`;
+  for(let i=0;i<L;i++){const t=i/(L-1),base=H*(.5+t*.42),amp=H*(.09+t*.06),c=mix(p.far,p.near,t*t*.95+t*.05);
+    s+=`<path d="${ridge(base,amp,i*1.7)}" fill="${c}"/>`;
+    if(p.snow||pal==="dawn"||pal==="frost")s+=`<path d="${ridge(base,amp,i*1.7)}" fill="#fff" opacity="${(.22-t*.16).toFixed(2)}" transform="translate(0 ${H*.006})"/>`;
+    if(i<L-1)s+=`<rect y="${base-amp*.2}" width="${W}" height="${H*.16}" fill="url(#${id}m)"/>`}
+  if(pal==="sea"){for(let i=0;i<5;i++){const y=H*(.8+i*.04);s+=`<path d="M0 ${y}Q${W*.25} ${y-6} ${W*.5} ${y}T${W} ${y}" stroke="#ffffff" stroke-opacity="${.18-i*.03}" fill="none"/>`}}
+  return s+`<rect width="${W}" height="${H}" filter="url(#${id}g)"/>`}
+const img=(f,alt,cls,eager)=>`<img class="ph ${cls||""}" src="photos/${f}.jpg?v=w1" alt="${esc(alt)}"${eager?"":" loading=\"lazy\""} decoding="async">`;
+const ph=(p,W,H,seed,cls)=>p.photos?img(p.cover||p.photos[0][0],p.title,cls):`<svg class="ph ${cls||""}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scene(p.pal,W,H,seed)}</svg>`;
+const SEASON=p=>{const m=+String(p.date).split(".")[1];return m>=3&&m<=5?["봄","#8FA486"]:m>=6&&m<=8?["여름","#3D6A8A"]:m>=9&&m<=11?["가을","#C8714E"]:["겨울","#8C857D"]};
+const meta=p=>`<div class="meta"><span class="t"><i class="sdot" style="background:${SEASON(p)[1]}" title="${SEASON(p)[0]}"></i>${esc(p.type)}</span><span>${esc(p.dateLabel||p.date)}</span><span>${esc(p.region)}</span></div>`;
+const fmt=n=>n.toLocaleString("ko-KR");
+/* 표지 */
+{const ps=P.filter(p=>p.km>0),km=ps.reduce((t,p)=>t+p.km,0),m=parseInt([...ps].pop().date.slice(5,7));iSum.innerHTML=`${[...ps].pop().date.slice(0,4)}년 ${m}월부터 <b>${ps.length}번</b>, <b>${km.toFixed(1)}km</b>를 걸었어요.`}
+/* 목차 */
+let filter="all";
+function renderList(){
+  const L=P.filter(p=>filter==="all"||p.type===filter);
+  if(!L.length){feat.innerHTML="";rows.innerHTML=`<p class="empty">아직 걷는 중이에요. 곧 기록이 올라와요.</p>`;return}
+  const [a,...rest]=L,side=rest.slice(0,2),more=rest.slice(2);
+  feat.innerHTML=`<div class="feat"><a class="item big" href="#${a.id}">${ph(a,1200,800,3)}<div class="cap">${meta(a)}<h3>${esc(a.title)}</h3><p>${esc(a.lede)}</p></div></a><div class="side">${side.map((p,i)=>`<a class="item" href="#${p.id}">${ph(p,800,500,i+5)}<div class="cap">${meta(p)}<h3>${esc(p.title)}</h3></div></a>`).join("")}</div></div>`;
+  rows.innerHTML=more.map((p,i)=>`<a class="row" href="#${p.id}">${ph(p,400,300,i+9)}<div>${meta(p)}<h3>${esc(p.title)}</h3></div><div class="num"><b>${p.km?p.km+"km":""}</b>${esc(p.hrs||p.move)}</div></a>`).join("");
+  rows.style.display=more.length?"":"none";
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-pressed",t.dataset.f===filter));
+}
+document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",e=>{filter=b.dataset.f;if(b.tagName==="A"){e.preventDefault();if(location.hash)history.replaceState(null,"",location.pathname);show();journal.scrollIntoView()}renderList()}));
+/* 발자취 */
+const PS=P.filter(p=>p.km>0);const tot=PS.reduce((s,p)=>s+p.km,0),up=PS.reduce((s,p)=>s+p.up,0);
+const longest=PS.reduce((a,p)=>p.km>a.km?p:a);
+big4.innerHTML=[[PS.length,"번","다녀온 길"],[tot.toFixed(1),"km","걸은 거리"],[fmt(up),"m","오른 높이"],[longest.km,"km","가장 긴 하루 · "+longest.title.split(/[ ,–]/)[0]]].map(([v,u,l])=>`<div><b>${v}<small>${u}</small></b><span class="lbl">${esc(l)}</span></div>`).join("");
+const asc=[...PS].reverse(),mm=Math.max(...PS.map(p=>p.km));
+(function(){const W=720,H=270,base=226,top=50,pad=26,n=asc.length,step=(W-pad*2)/(n-1);
+ const X=i=>pad+i*step,Y=km=>base-(km/mm)*(base-top);
+ const pts=[[0,base-4]];asc.forEach((p,i)=>{pts.push([X(i),Y(p.km)]);if(i<n-1){const v=Math.max(Y(p.km),Y(asc[i+1].km));pts.push([X(i)+step/2,v+(base-v)*.55])}});pts.push([W,base-4]);
+ const sm=P=>{let d=`M${P[0][0]},${P[0][1]}`;for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2,t=.18;d+=` C${(p1[0]+(p2[0]-p0[0])*t).toFixed(1)},${(p1[1]+(p2[1]-p0[1])*t).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])*t).toFixed(1)},${(p2[1]-(p3[1]-p1[1])*t).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}return d};
+ const line=sm(pts),far=sm(pts.map(([x,y],i)=>[x,base-(base-y)*.55-18+(i%3)*6]));
+ let s=`<defs><linearGradient id="rcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".22"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>`;
+ s+=`<path class="far" d="${far} L${W},${base} L0,${base}Z"/><path d="${line} L${W},${base} L0,${base}Z" fill="url(#rcg)"/><path class="line" d="${line}"/><line class="base" x1="0" x2="${W}" y1="${base}" y2="${base}"/>`;
+ let lastM="";asc.forEach((p,i)=>{const x=X(i),y=Y(p.km),m=parseInt(p.date.slice(5,7)),big=p===longest;
+  if(m+""!==lastM){lastM=m+"";s+=`<text x="${x}" y="${base+24}" text-anchor="middle">${m}월</text>`}
+  s+=`<a href="#${p.id}" aria-label="${esc(p.title)} ${p.km}km"><title>${esc(p.title)} · ${p.km}km</title><circle class="hit" cx="${x}" cy="${y}" r="18"/><circle class="pk${p.type==="등산"?" on":""}" cx="${x}" cy="${y}" r="${big?5.5:4}"/>`+
+   (big?`<text class="nm" x="${x}" y="${y-32}" text-anchor="middle">${esc(p.title.split(/[ ,–]/)[0])}</text>`:"")+
+   (p.km>=5||big?`<text class="km" x="${x}" y="${y-13}" text-anchor="middle">${Math.round(p.km*10)/10}</text>`:"")+`</a>`});
+ rc.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="10월부터 걸은 ${n}번의 길을 거리만큼 솟은 봉우리로 그린 능선">${s}</svg>`;})();
+/* 본문 */
+let cur=null;
+function openPost(p){
+  cur=p;document.body.classList.add("reading");
+  pTitle.textContent=p.title;pLede.textContent=p.lede;
+  gal.innerHTML=p.photos?p.photos.map(([f,c],i)=>`<figure class="real">${f.startsWith("v:")?`<video class="ph" src="photos/${f.slice(2)}.mp4" poster="photos/${f.slice(2)}.jpg?v=w1" controls playsinline preload="none"></video>`:img(f,c,"",i<2)}<figcaption>${esc(c)}</figcaption></figure>`).join(""):`<figure>${ph(p,1500,1000,11)}</figure>`;gal.scrollLeft=0;upd();
+  pFacts.innerHTML=[["분류",p.type],["날짜",p.dateLabel||p.date],["지역",p.region],["코스",p.course],["거리",p.km?p.km+"km":""],["운동 시간",p.move],["전체 시간",p.hrs],["누적 오름",p.up?fmt(p.up)+"m":""],["최고 높이",p.top?fmt(p.top)+"m":""],["날씨",p.weather]].filter(([,b])=>b).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("");
+  const sum=p.km?`${p.course}, ${p.km}km${p.move?`를 ${p.move} 동안`:"를"} 걸었다.`:`${p.course}.`;
+  pBody.innerHTML=`<p>${esc(sum)}</p>`+(p.note?`<blockquote>${esc(p.note)}</blockquote>`:"");
+  const i=P.indexOf(p),pr=P[(i+P.length-1)%P.length],nx=P[(i+1)%P.length];
+  pNext.innerHTML=`<a href="#${pr.id}"><span class="lbl">← 이전 기록</span><h3>${esc(pr.title)}</h3></a><a href="#${nx.id}"><span class="lbl">다음 기록 →</span><h3>${esc(nx.title)}</h3></a>`;
+  window.scrollTo(0,0);
+}
+const idx=()=>{const f=[...gal.children];let b=0,bd=1e9;f.forEach((c,i)=>{const d=Math.abs(c.offsetLeft-gal.offsetLeft-gal.scrollLeft);if(d<bd){bd=d;b=i}});return b};
+function upd(){if(cur)gcount.textContent=`사진 ${idx()+1} / ${gal.children.length}`}
+function go(k){const f=gal.children[Math.max(0,Math.min(gal.children.length-1,idx()+k))];if(f)gal.scrollTo({left:f.offsetLeft-gal.offsetLeft,behavior:"smooth"})}
+prev.addEventListener("click",()=>go(-1));next.addEventListener("click",()=>go(1));
+gal.addEventListener("scroll",upd);gal.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}if(e.key==="ArrowRight"){e.preventDefault();go(1)}});
+back.addEventListener("click",()=>{location.hash="journal"});
+home.addEventListener("click",e=>{e.preventDefault();history.replaceState(null,"",location.pathname);show();window.scrollTo(0,0)});
+function show(){const h=location.hash.slice(1),p=P.find(x=>x.id===h);if(p)openPost(p);else{cur=null;document.body.classList.remove("reading");if(h){const t=document.getElementById(h);if(t)t.scrollIntoView()}}}
+window.addEventListener("hashchange",show);
+renderList();show();
+}
+</script>
+<script src="/js/visit.js?v=20261201u"></script>
+<script>(function(){function t(){if(window.AtelierVisit)AtelierVisit.track("trail"+(location.hash?"/"+location.hash.replace(/^#\/?/,"").replace(/[^a-z0-9-]/gi,"").slice(0,60):""));}t();addEventListener("hashchange",t);})();</script>
+<script src="/music.js?v=20261203e" defer></script>
+<script>
+/* 첫머리 능선 위의 걷는 사람 (계절별, 움직임 없음) */
+(function(){const m=new Date().getMonth()+1,se=m<=2||m===12?"winter":m<=5?"spring":m<=8?"summer":"autumn",
+ el=document.getElementById("iwk"),src="../brand/walker-"+se+".svg?v=20261203c";if(!el)return;
+ el.innerHTML='<img src="'+src+'" alt="">';
+ fetch(src).then(r=>r.text()).then(t=>{if(t.indexOf("<svg")>-1)el.innerHTML=t}).catch(()=>{});})();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+.git
+.github
+.assetsignore
+wrangler.jsonc
+README.md
+CONTENT_GUIDE.md
+node_modules
+worker
+.wrangler
+.dev.vars
+tools

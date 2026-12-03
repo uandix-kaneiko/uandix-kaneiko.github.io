@@ -1,0 +1,120 @@
+[
+  {
+    "id": "2026-autumn",
+    "status": "current",
+    "season": "가을",
+    "year": 2026,
+    "label": "2026 늦가을",
+    "period": "2026년 9월 – 11월",
+    "title": "계절 수집",
+    "subtitle": "걸어서 닿은 풍경과 문장들",
+    "intro": "구월 태안 바다의 노을에서 시작해, 산과 길을 걸으며 모은 가을의 장면들입니다. 수평선에 닿는 해, 새벽 능선의 빛, 곧게 선 숲, 은빛 갯벌과 붉은 단풍. 걷다가 멈춘 자리에서 사진을 찍고, 그 앞에서 떠오른 문장을 적었습니다.",
+    "colors": {
+      "wall": "#5A3A2C",
+      "ink": "#F5ECE3",
+      "accent": "#C8714E",
+      "swatch": [
+        "#C8714E"
+      ],
+      "season": "가을 · 테라코타"
+    },
+    "cover": {
+      "photo": "taean-bent-pine",
+      "caption": "굽은 소나무의 저녁, 태안 2026년 9월"
+    },
+    "works": [
+      "taean-bent-pine",
+      "taean-sun-horizon",
+      "taean-pines-sunset",
+      "taean-low-tide-sky",
+      "taean-red-flat",
+      "taean-groyne",
+      "taean-last-glow",
+      "taean-shore-evening",
+      "taean-indigo",
+      "dawn-ridge",
+      "through-the-clouds",
+      "sanjeong-evening",
+      "janghwari-sunset",
+      "forest-corridor",
+      "sky-trees",
+      "larch-afternoon",
+      "rainy-forest",
+      "winding-deck",
+      "leaning-trees",
+      "silver-tidal-flat",
+      "island-pines",
+      "rock-cove",
+      "river-bend",
+      "maple-ceiling",
+      "one-red-tree",
+      "maple-in-fog",
+      "branches-sky",
+      "pink-forest"
+    ],
+    "writings": [
+      "september-horizon",
+      "colors-of-sunset",
+      "dawn",
+      "lake-evening",
+      "leaf-road",
+      "rain-forest",
+      "chamseongdan",
+      "maple-ceiling",
+      "pink-forest"
+    ],
+    "walks": [
+      "manisan",
+      "ansan",
+      "taebaeksan",
+      "hantangang",
+      "myeongseongsan",
+      "gwangneung",
+      "somuuido",
+      "achasan"
+    ],
+    "travel": [],
+    "song": "later-missing-today",
+    "playlist": "2026-autumn",
+    "films": [
+      "mv-later-missing-today",
+      "water-light-mv"
+    ],
+    "en": "Collecting Seasons",
+    "parts": [
+      "september",
+      "light",
+      "forest",
+      "water",
+      "leaves"
+    ]
+  },
+  {
+    "id": "2026-winter",
+    "status": "upcoming",
+    "season": "겨울",
+    "year": 2026,
+    "label": "2026–27 겨울",
+    "period": "2026년 12월 – 2027년 2월",
+    "title": "고요의 깊이",
+    "subtitle": "곧 열립니다 · 눈 덮인 능선과 겨울의 정적",
+    "intro": "겨울 산과 길의 기록이 모이면 이곳에 걸립니다.",
+    "colors": {
+      "wall": "#4A4641",
+      "ink": "#F3F0EB",
+      "accent": "#8C857D",
+      "swatch": [
+        "#8C857D"
+      ],
+      "season": "겨울 · 웜 그레이"
+    },
+    "cover": null,
+    "works": [],
+    "writings": [],
+    "walks": [],
+    "travel": [],
+    "song": null,
+    "playlist": null,
+    "en": "The Depth of Stillness"
+  }
+]

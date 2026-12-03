@@ -1,0 +1,556 @@
+{
+ "site": {
+  "role": "Poetry & Photography",
+  "slogan": "Walk, Stay, Write",
+  "artist": {
+   "motto": "Everyone has\na season they cannot reach.",
+   "mottoSource": "from the introduction to Unreachable Seasons",
+   "bio": "For many years I worked with IT and numbers. Past the midpoint of life, I began to write down the hearts of grown-ups wavering between work and relationships, choices and hesitation. These days I carry that record on, walking mountains and trails on weekends.",
+   "book": {
+    "title": "Unreachable Seasons: A Solidarity of Parallel Lines",
+    "kind": "First prose-poetry sequence",
+    "about": [
+     "Crossing a summer at twenty, a winter at thirty, and an evening past the midpoint of life, the book unfolds hearts that never reached each other and time that cannot be returned to, in two voices. At each of nine stops, 'The Buried Heart' and 'The Flowing Heart' sit side by side: two people who remember the same moment differently, and also the self who holds the past and the self who lives today.",
+     "Love, friendship or family memory: the book does not ask a relationship its name. It does not call an unreached bond a failure. It calls the side-by-side of two lines that never meet, passing through the same darkness toward their own dawns, 'a solidarity of parallel lines'."
+    ],
+    "stops": [
+     "The arc a raindrop draws",
+     "Lights blinking across the river",
+     "A blurred afterimage on glass",
+     "Clumsy stairs on an afternoon after rain",
+     "Shadows that cannot walk side by side",
+     "A far sea beyond thin glass",
+     "A presence in a room, written and erased",
+     "An old address that lost its owner",
+     "Rails that never meet"
+    ],
+    "end": "Last stop · the breathing of a dark waiting room"
+   }
+  },
+  "label": {
+   "tagline": "Walk the seasons, stay in the moment, write the memory.",
+   "definition": "A digital gallery that records the paths walked in photographs, the moments stayed in in words, and the lingering echo in music.",
+   "meaning": [
+    [
+     "The mountain ridge",
+     "The world we face"
+    ],
+    [
+     "The winding path",
+     "A life walked at one's own pace"
+    ],
+    [
+     "The fountain pen",
+     "A heart that records passing moments in words and music"
+    ],
+    [
+     "The rising sun",
+     "A new day, and hope"
+    ]
+   ],
+   "seasons": [
+    [
+     "Spring",
+     "Sage Green",
+     "#8FA486",
+     "Flutter and beginnings"
+    ],
+    [
+     "Summer",
+     "Ocean Blue",
+     "#3D6A8A",
+     "Freedom and passion"
+    ],
+    [
+     "Autumn",
+     "Terracotta",
+     "#C8714E",
+     "Memory and maturity"
+    ],
+    [
+     "Winter",
+     "Warm Gray",
+     "#8C857D",
+     "Stillness and reflection"
+    ]
+   ]
+  },
+  "plans": [
+   {
+    "season": "Autumn 2026",
+    "title": "Collecting Seasons",
+    "colorName": "Terracotta"
+   },
+   {
+    "season": "Winter 2026–27",
+    "title": "The Depth of Stillness",
+    "colorName": "Warm Gray"
+   },
+   {
+    "season": "Spring 2027",
+    "title": "What Blooms Again",
+    "colorName": "Sage Green"
+   },
+   {
+    "season": "Summer 2027",
+    "title": "Where the Light Stays",
+    "colorName": "Ocean Blue"
+   },
+   {
+    "season": "Autumn 2027",
+    "title": "The Seasons We Passed Through",
+    "colorName": "Terracotta"
+   }
+  ],
+  "making": {
+   "title": "Making this gallery",
+   "paras": [
+    "Instead of an ordinary blog, I wanted a small gallery you walk into, linger in, and leave.",
+    "Dividing the rooms, choosing the temperature of the light, arranging photographs, words and songs within a single season: I planned it and drew and built every screen myself.",
+    "It is a space built slowly by unpracticed hands, but I hope it can be a place for someone tired from walking to rest for a while."
+   ]
+  }
+ },
+ "exhibitions": {
+  "2026-autumn": {
+   "label": "Late Autumn 2026",
+   "period": "September – November 2026",
+   "title": "Collecting Seasons",
+   "en": "계절 수집",
+   "subtitle": "Landscapes and sentences reached on foot",
+   "intro": "Beginning with a September sunset over the sea at Taean, these are autumn scenes gathered while walking mountains and paths: the sun touching the horizon, light on a ridge at dawn, upright forests, silver tidal flats and red maples. I took photographs where I stopped walking, and wrote down the sentences that came to me there.",
+   "cover": {
+    "caption": "Bent pine at dusk, Taean, September 2026"
+   },
+   "colors": {
+    "season": "Autumn · Terracotta"
+   }
+  },
+  "2026-winter": {
+   "label": "Winter 2026–27",
+   "period": "December 2026 – February 2027",
+   "title": "The Depth of Stillness",
+   "en": "고요의 깊이",
+   "subtitle": "Opening soon · snow-covered ridges and the silence of winter",
+   "intro": "Records of winter mountains and paths will hang here once they are gathered.",
+   "colors": {
+    "season": "Winter · Warm Gray"
+   }
+  }
+ },
+ "photos": {
+  "parts": {
+   "september": {
+    "title": "The September Horizon",
+    "en": "구월의 수평선",
+    "text": "A September evening on the shore at Taean. From the moment the sun touched the horizon until the sky sank into indigo, I walked the hour when the drained tidal flat held the sunset.",
+    "toneLabel": "Original colors"
+   },
+   "light": {
+    "title": "Edges of Light",
+    "en": "빛의 가장자리",
+    "text": "Light met at the edges of the day, before sunrise and after sunset. Colors that appear only after walking a long time in the dark.",
+    "toneLabel": "Original colors"
+   },
+   "forest": {
+    "title": "Corridors of Trees",
+    "en": "숲의 복도",
+    "text": "Paths running between upright trees. The time of the forest, which notices the season before the walker does."
+   },
+   "water": {
+    "title": "What Water Holds",
+    "en": "물이 비추는 것",
+    "text": "Tidal flats and islands, rocks and the bends of rivers. Water writes down the sky, and quietly hides something beneath.",
+    "toneLabel": "Muted, calmer colors"
+   },
+   "leaves": {
+    "title": "Ten Red Days",
+    "en": "붉은 열흘",
+    "text": "Ten days when red and yellow leaves covered the sky. I hang here the moments when late autumn was deepest.",
+    "toneLabel": "Slightly deeper colors"
+   }
+  },
+  "categories": {
+   "sunset": "Sunrise & sunset",
+   "forest": "Forest",
+   "sea": "Water & sea",
+   "maple": "Maples"
+  },
+  "photos": {
+   "taean-bent-pine": {
+    "title": "Bent Pine at Dusk",
+    "en": "굽은 소나무의 저녁",
+    "place": "Taean",
+    "note": "A pine leaning toward the sea had caught the last light of the day first."
+   },
+   "taean-sun-horizon": {
+    "title": "Sun Meeting the Horizon",
+    "en": "수평선에 닿는 해",
+    "place": "Taean",
+    "note": "Just before the sun touched the water, a straight road of light lay across the sea."
+   },
+   "taean-pines-sunset": {
+    "title": "Sunset through the Pines",
+    "en": "소나무 사이로 지는 해",
+    "place": "Taean",
+    "note": "Between the trunks of the pine grove, the sun came down one gap at a time."
+   },
+   "taean-low-tide-sky": {
+    "title": "Sky over the Low Tide",
+    "en": "물러간 물 위의 하늘",
+    "place": "Taean",
+    "note": "Where the water had drained away the sky pooled, and there was sunset under my feet too."
+   },
+   "taean-red-flat": {
+    "title": "Red Tidal Flat",
+    "en": "붉은 갯벌",
+    "place": "Taean",
+    "note": "The sun had already set, but the tidal flat stayed red a while longer."
+   },
+   "taean-groyne": {
+    "title": "By the Wooden Groyne",
+    "en": "나무 방파제 곁에서",
+    "place": "Taean",
+    "note": "An old wooden groyne was quietly parting the evening waves."
+   },
+   "taean-last-glow": {
+    "title": "The Last Glow",
+    "en": "마지막 불빛",
+    "place": "Taean",
+    "note": "Even after the clouds came down, one line of horizon did not go out until the end."
+   },
+   "taean-shore-evening": {
+    "title": "Evening at the Shore",
+    "en": "물가의 저녁",
+    "place": "Taean",
+    "note": "The waves grew lower, around the time the distant lighthouse came on."
+   },
+   "taean-indigo": {
+    "title": "Indigo after Sunset",
+    "en": "해가 진 뒤의 남색",
+    "place": "Taean",
+    "note": "Indigo slowly filled the place the orange had left. Only then could I turn back."
+   },
+   "dawn-ridge": {
+    "title": "Ridge before Dawn",
+    "en": "여명의 능선",
+    "place": "Taebaeksan",
+    "note": "Before the sun came, only the outlines of the dead trees were awake."
+   },
+   "through-the-clouds": {
+    "title": "Through the Clouds",
+    "en": "구름을 뚫고",
+    "place": "Cheonjedan, Taebaeksan",
+    "note": "The sun I waited for at Cheonjedan rose through a band of cloud."
+   },
+   "sanjeong-evening": {
+    "title": "Evening at Sanjeong Lake",
+    "en": "산정호수의 저녁",
+    "place": "Sanjeong Lake, Pocheon",
+    "note": "In the evening after the hike, the lake had painted one more sky."
+   },
+   "janghwari-sunset": {
+    "title": "Sunset at Janghwa-ri",
+    "en": "장화리 낙조",
+    "place": "Janghwa-ri, Ganghwa",
+    "note": "Down from Manisan, I watched the sun set beyond the tidal flats to the very end."
+   },
+   "forest-corridor": {
+    "title": "Corridor of Trees",
+    "en": "숲의 복도",
+    "place": "Ansan Jarak-gil",
+    "note": "A deck path lined with metasequoias on both sides. The farther I walked, the deeper the forest grew."
+   },
+   "sky-trees": {
+    "title": "Trees Standing Skyward",
+    "en": "하늘로 선 나무들",
+    "place": "Ansan Jarak-gil",
+    "note": "Look up between the trees and the forest becomes one tall wall."
+   },
+   "larch-afternoon": {
+    "title": "Larch Afternoon",
+    "en": "낙엽송의 오후",
+    "place": "Taebaeksan National Park",
+    "note": "On the way down, yellowed larches held on to the afternoon light for a long time."
+   },
+   "rainy-forest": {
+    "title": "Forest in the Rain",
+    "en": "비 오는 숲",
+    "place": "Gwangneung Forest",
+    "note": "Gwangneung Forest in the rain; the bridge over the pond waited, wet, for the other side."
+   },
+   "winding-deck": {
+    "title": "The Bending Path",
+    "en": "굽어 드는 길",
+    "place": "Gwangneung Forest",
+    "note": "Between upright firs the deck path bent once. At that corner one maple had turned first."
+   },
+   "leaning-trees": {
+    "title": "Trees Leaning Together",
+    "en": "기대어 선 나무들",
+    "place": "Gwangneung Forest",
+    "note": "Trunks leaning on one another raised a gate over the path. I passed through it, over fallen leaves, into the forest."
+   },
+   "silver-tidal-flat": {
+    "title": "Silver Tidal Flat",
+    "en": "은빛 갯벌",
+    "place": "Chamseongdan, Manisan",
+    "note": "Looking back from Chamseongdan, the drained West Sea was shining silver."
+   },
+   "island-pines": {
+    "title": "Island and Pines",
+    "en": "섬과 소나무",
+    "place": "Somuuido",
+    "note": "A morning when a small island floated between the pines."
+   },
+   "rock-cove": {
+    "title": "Time of Rocks",
+    "en": "바위의 시간",
+    "place": "Hanagae",
+    "note": "A tiny beach was hidden in a crevice of rocks the waves had shaped for a long time."
+   },
+   "river-bend": {
+    "title": "Bend of the Hantan",
+    "en": "한탄강의 굽이",
+    "place": "Hantan River Jusangjeolli Trail",
+    "note": "Between basalt cliffs the river slowly turns its body."
+   },
+   "maple-ceiling": {
+    "title": "Ceiling of Maples",
+    "en": "단풍 천장",
+    "place": "Myeongseongsan",
+    "note": "In a valley of Myeongseongsan, I looked up and red leaves covered the sky."
+   },
+   "one-red-tree": {
+    "title": "One Red Tree",
+    "en": "붉은 한 그루",
+    "place": "Taebaeksan National Park",
+    "note": "Under a blue sky, a single tree was standing in for the whole season."
+   },
+   "maple-in-fog": {
+    "title": "Maples in the Mist",
+    "en": "안개 속 단풍",
+    "place": "Naejangsan",
+    "note": "As rain clouds passed the mountainside, the maples grew deeper."
+   },
+   "branches-sky": {
+    "title": "Branches against the Sky",
+    "en": "하늘 아래 가지",
+    "place": "Seonunsa",
+    "note": "One bent branch held up red leaves across the whole sky."
+   },
+   "pink-forest": {
+    "title": "The Pink Forest",
+    "en": "분홍의 숲",
+    "place": "Seonunsa",
+    "note": "In the Seonunsa forest after the rain, pink maples had come down close to the ground."
+   }
+  }
+ },
+ "walks": {
+  "manisan": {
+   "title": "Manisan Dangun-ro, and sunset at Janghwa-ri",
+   "type": "Hike",
+   "region": "Gyeonggi · Incheon",
+   "course": "Manisan Dangun-ro → Chamseongdan → summit, then sunset at Janghwa-ri",
+   "lede": "A day of climbing to the summit above the West Sea tidal flats, then watching the sun set over the sea at Janghwa-ri."
+  },
+  "ansan": {
+   "title": "Ansan Jarak-gil, maples and a metasequoia forest",
+   "type": "Hike",
+   "region": "Seoul",
+   "course": "Ansan Jarak-gil → Bongsudae (summit) → metasequoia forest",
+   "lede": "9.9 km starting at a waterfall, up to the beacon mound, then along maples and a metasequoia forest path."
+  },
+  "songpa": {
+   "title": "Songpa Naru Park, a maple lakeside walk with my son",
+   "type": "City walk",
+   "region": "Seoul",
+   "course": "Around Songpa Naru Park (Seokchon Lake) → Seoul Sky",
+   "lede": "A late autumn afternoon walking beside a reddened lake with my son, then sharing a tray of bread at a café."
+  },
+  "seonun-naejang": {
+   "title": "From Seonunsa to Naejangsan, an autumn I will miss",
+   "type": "Hike",
+   "region": "Jeolla",
+   "course": "Seonunsa → Dosoram (Nov 13), Naejangsan trails (Nov 14)",
+   "lede": "Two days walking through the maples of Seonunsa in Gochang and Naejangsan in Jeongeup with my mother and my son."
+  },
+  "taebaeksan": {
+   "title": "Taebaeksan Janggunbong & Cheonjedan, a sunrise met in the dark",
+   "type": "Hike",
+   "region": "Gangwon",
+   "course": "Taebaeksan Janggunbong · Cheonjedan",
+   "lede": "A dawn of climbing in the dark and watching the sun rise above Cheonjedan."
+  },
+  "hantangang": {
+   "title": "Hantan River Jusangjeolli Trail and Goseokjeong Flower Garden, with my friends",
+   "type": "Trek",
+   "region": "Gangwon",
+   "course": "Hantan River Jusangjeolli Trail 8 km → Goseokjeong Flower Garden 2.56 km",
+   "lede": "A clear autumn day walking the canyon trail with two old friends, then on to Goseokjeong's swaying silver grass."
+  },
+  "myeongseongsan": {
+   "title": "Myeongseongsan silver grass trail, with my son",
+   "type": "Hike",
+   "region": "Gyeonggi · Incheon",
+   "course": "Myeongseongsan course 1 → silver grass field and back",
+   "lede": "Past a maple valley up to the silver grass trail, an autumn climb full of jokes with my son."
+  },
+  "sanjeong": {
+   "title": "Sanjeong Lake, one loop with the sunset",
+   "type": "Trek",
+   "region": "Gyeonggi · Incheon",
+   "course": "Sanjeong Lake loop",
+   "lede": "In the evening after a hike, one loop around the lake watching the sunset in the water."
+  },
+  "gwangneung": {
+   "title": "Gwangneung Forest in the rain",
+   "type": "Trek",
+   "region": "Gyeonggi · Incheon",
+   "course": "Korea National Arboretum, Gwangneung Forest",
+   "lede": "One of Korea's 100 finest forests: an old forest walked along deck paths and ponds in a light drizzle."
+  },
+  "somuuido": {
+   "title": "Around Somuuido, along the morning sea",
+   "type": "Trek",
+   "region": "Gyeonggi · Incheon",
+   "course": "Somuuido loop · across the bridge and back",
+   "lede": "On a team outing morning, out along a forest path at dawn, around a small island past sunlit cliffs."
+  },
+  "hanagae": {
+   "title": "Hanagae Beach, the sea walkway with colleagues",
+   "type": "Trek",
+   "region": "Gyeonggi · Incheon",
+   "course": "Hanagae Beach forest path → sea walkway → beach",
+   "lede": "The second course of a team outing: down forest stairs, along a walkway around red cliffs, and a jump together on the beach."
+  },
+  "seongsu": {
+   "title": "From Seongsu to Konkuk University",
+   "type": "City walk",
+   "region": "Seoul",
+   "course": "Seongsu → Konkuk University",
+   "lede": "The day after Achasan, a second day of walking through the city."
+  },
+  "achasan": {
+   "title": "Achasan, looking down on the Han River",
+   "type": "Hike",
+   "region": "Seoul",
+   "course": "Goguryeo Blacksmith Village → Guri Dulle-gil 1 → Achasan summit",
+   "lede": "In new hiking boots, up from the Goguryeo Blacksmith Village to look over the Han River and Seoul: the start of my autumn walks."
+  },
+  "jongno": {
+   "title": "Around Jongno, between palaces and alleys",
+   "type": "City walk",
+   "region": "Seoul",
+   "course": "Jongno → Cheonggyecheon → Ikseon-dong → Daehak-ro",
+   "lede": "From under the old pine at Unhyeongung, through the alleys of Ikseon-dong and past Changdeokgung to a café in Daehak-ro: a clear autumn day walked alone."
+  }
+ },
+ "music": {
+  "tracks": {
+   "later-missing-today": {
+    "title": "Today, Which I Will Miss",
+    "en": "나중에 그리울 오늘",
+    "intro": "The title song of ATELIER KANEIKO. Starting from a half-cooled coffee and old photos in a phone, it sings of the feeling that an ordinary today will one day be the day we miss most.",
+    "note": "“Because perhaps who we are now is who we will most want to see.” The first song that opens the exhibition Collecting Seasons."
+   },
+   "light-stays": {
+    "title": "Where the Light Stays",
+    "en": "빛이 머무는 자리",
+    "intro": "It sings of places where light stays for a while: sunlight seeping between old bricks, sky held in a puddle. When light and darkness embrace, even a forgotten day blooms again.",
+    "note": "“Even with my eyes closed, I can see it.” A song like the hour spent watching the sky in an evening lake."
+   },
+   "snow-autumn": {
+    "title": "Snow-covered Autumn",
+    "en": "눈 덮인 가을",
+    "intro": "A day when snow settled first on branch tips autumn had not yet left. It sings of a moment when brown leaves and the first snow stayed in one scene.",
+    "note": "“One brown leaf, left in the snow, says autumn's last goodbye.” A song that closes the late autumn exhibition and crosses into winter."
+   },
+   "water-light": {
+    "title": "Light Left by the Water",
+    "en": "물가에 남은 빛",
+    "intro": "By a late autumn river, sitting before ripples glittering in the sun, I recall a past afternoon. It sings of the light that remains in that place, even though flowing water never returns.",
+    "note": "“Though flowing water never returns, that place remains within me.” The fourth song of the late autumn exhibition Collecting Seasons."
+   }
+  },
+  "playlists": {
+   "2026-autumn": {
+    "label": "Late Autumn 2026",
+    "title": "Collecting Seasons"
+   },
+   "2026-winter": {
+    "label": "Winter 2026–27",
+    "title": "The Depth of Stillness"
+   }
+  }
+ },
+ "films": {
+  "films": {
+   "mv-later-missing-today": {
+    "title": "Today, Which I Will Miss",
+    "en": "나중에 그리울 오늘",
+    "kind": "Music video",
+    "place": "Title song",
+    "note": "Music video for the title song “Today, Which I Will Miss”. Lyrics by Kan Eiko, AI vocals."
+   },
+   "snow-autumn-mv": {
+    "title": "Snow-covered Autumn",
+    "en": "눈 덮인 가을",
+    "kind": "Music video",
+    "place": "The day of the first snow",
+    "note": "Music video for “Snow-covered Autumn”. A path where the first snow settles on maple leaves. Lyrics by Kan Eiko, AI vocals."
+   },
+   "water-light-mv": {
+    "title": "Light Left by the Water",
+    "en": "물가에 남은 빛",
+    "kind": "Music video",
+    "place": "A late autumn riverside",
+    "note": "Music video for “Light Left by the Water”. Ripples on a late autumn river and the memory of a past afternoon. Lyrics by Kan Eiko, AI vocals."
+   },
+   "poem-film-season": {
+    "title": "Collecting Seasons",
+    "en": "Poem Film",
+    "kind": "Poetry & photo film"
+   }
+  }
+ },
+ "writings": {
+  "september-horizon": {
+   "title": "The September Horizon",
+   "place": "Taean"
+  },
+  "colors-of-sunset": {
+   "title": "Colors the Sun Left",
+   "place": "Taean"
+  },
+  "dawn": {
+   "title": "Dawn",
+   "place": "Cheonjedan, Taebaeksan"
+  },
+  "lake-evening": {
+   "title": "Evening Lake",
+   "place": "Sanjeong Lake, Pocheon"
+  },
+  "leaf-road": {
+   "title": "The Road of Fallen Leaves",
+   "place": "Ansan Jarak-gil"
+  },
+  "rain-forest": {
+   "title": "Forest in the Rain",
+   "place": "Gwangneung Forest"
+  },
+  "chamseongdan": {
+   "title": "Chamseongdan",
+   "place": "Manisan"
+  },
+  "maple-ceiling": {
+   "title": "Ceiling of Maples",
+   "place": "Myeongseongsan"
+  },
+  "pink-forest": {
+   "title": "The Pink Forest",
+   "place": "Seonunsa"
+  }
+ }
+}

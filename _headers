@@ -1,0 +1,6 @@
+/data/*
+  Access-Control-Allow-Origin: *
+/music/*
+  Access-Control-Allow-Origin: *
+/photos/*
+  Access-Control-Allow-Origin: *
