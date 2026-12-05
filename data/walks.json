@@ -1,5 +1,21 @@
 [
   {
+    "id": "bukhansan-huingureum",
+    "title": "북한산 흰구름길, 가을이 떠난 자리",
+    "type": "트레킹",
+    "date": "2026.12.05",
+    "dateLabel": null,
+    "region": "서울",
+    "km": 4.81,
+    "time": "1시간 50분",
+    "up": 273,
+    "top": null,
+    "course": "북한산 둘레길 3구간 흰구름길",
+    "lede": "12월 첫 토요일, 잎이 다 진 줄 알았던 흰구름길에서 아직 떠나지 못한 가을을 만났다.",
+    "photo": "ae01-bent-pine-path",
+    "exhibition": "2026-autumn"
+  },
+  {
     "id": "manisan",
     "title": "마니산 단군로, 그리고 장화리 낙조",
     "type": "등산",

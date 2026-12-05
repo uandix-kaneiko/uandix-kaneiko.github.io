@@ -168,6 +168,13 @@
     "en": "붉은 열흘",
     "text": "Ten days when red and yellow leaves covered the sky. I hang here the moments when late autumn was deepest.",
     "toneLabel": "Slightly deeper colors"
+   },
+   "lingering": {
+    "title": "Where Autumn Lingers",
+    "en": "가을이 떠난 자리",
+    "poem": "The leaves had fallen,\nyet the forest still remembered autumn.",
+    "text": "Autumn was leaving, yet the forest still held it.\nFallen leaves underfoot, old stone steps, the end of a season seeping through bare branches.\nWalking that path slowly, I recorded the beauty of things fading away.",
+    "toneLabel": "Final chapter"
    }
   },
   "categories": {
@@ -344,6 +351,42 @@
     "en": "분홍의 숲",
     "place": "Seonunsa",
     "note": "In the Seonunsa forest after the rain, pink maples had come down close to the ground."
+   },
+   "lingering-pine-path": {
+    "title": "Path Under the Bent Pine",
+    "en": "굽은 소나무 아래 길",
+    "place": "Bukhansan Huingureum-gil",
+    "note": "A pine stretched its arm over the path, holding the fading light of the sky."
+   },
+   "lingering-last-red": {
+    "title": "Still Red Here",
+    "en": "아직 붉은 자리",
+    "place": "Bukhansan Huingureum-gil",
+    "note": "I thought it had all gone, but a few maples were still holding on to autumn."
+   },
+   "lingering-mossy-steps": {
+    "title": "Mossy Stone Steps",
+    "en": "이끼 낀 돌계단",
+    "place": "Bukhansan Huingureum-gil",
+    "note": "Leaves piled on the old stone steps, and moss kept its green in the gaps."
+   },
+   "lingering-railing-down": {
+    "title": "Down Along the Railing",
+    "en": "난간을 따라 내려가는 길",
+    "place": "Bukhansan Huingureum-gil",
+    "note": "Beneath bare branches, the stone path curved slowly down."
+   },
+   "lingering-rock-branches": {
+    "title": "Bare Branches Before the Rock",
+    "en": "바위 앞의 빈 가지",
+    "place": "Bukhansan Huingureum-gil",
+    "note": "Branches that had let go of their leaves drew thin lines before the rock."
+   },
+   "lingering-toward-pines": {
+    "title": "Trail Toward the Pines",
+    "en": "소나무로 가는 오솔길",
+    "place": "Bukhansan Huingureum-gil",
+    "note": "Following the sound of leaves underfoot, I reached the green pines."
    }
   }
  },
@@ -445,6 +488,13 @@
    "region": "Seoul",
    "course": "Jongno → Cheonggyecheon → Ikseon-dong → Daehak-ro",
    "lede": "From under the old pine at Unhyeongung, through the alleys of Ikseon-dong and past Changdeokgung to a café in Daehak-ro: a clear autumn day walked alone."
+  },
+  "bukhansan-huingureum": {
+   "title": "Bukhansan Huingureum-gil, where autumn lingers",
+   "type": "Trek",
+   "region": "Seoul",
+   "course": "Bukhansan Dulle-gil Section 3, Huingureum-gil",
+   "lede": "On the first Saturday of December, on a trail I thought had lost all its leaves, I met an autumn that had not yet left."
   }
  },
  "music": {

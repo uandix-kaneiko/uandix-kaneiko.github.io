@@ -37,7 +37,7 @@
   var enData = null;
   var _fetch = window.fetch.bind(window);
   function getEn() {
-    if (!enData) enData = _fetch(new URL("data/en.json?v=20261203", location.origin).toString(), { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    if (!enData) enData = _fetch(new URL("data/en.json?v=20261205", location.origin).toString(), { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
     return enData;
   }
   function merge(a, b) {

@@ -93,7 +93,7 @@
   function partsHTML(ids, list) {
     return ids.map(PART).filter(Boolean).map(pt => {
       const ps = list.filter(p => p.part === pt.id); if (!ps.length) return "";
-      return `<section class="part-block" id="part-${pt.id}"><div class="part reveal"><div><div class="pno">제${pt.no}부 · Part ${pt.no}${pt.toneLabel ? ` · ${esc(pt.toneLabel)}` : ""}</div><h2>${esc(pt.title)}</h2><div class="en">${esc(pt.en)}</div></div><p>${esc(pt.text)}</p></div>${wallHTML(ps)}</section>`;
+      return `<section class="part-block" id="part-${pt.id}"><div class="part reveal"><div><div class="pno">제${pt.no}부 · Part ${pt.no}${pt.toneLabel ? ` · ${esc(pt.toneLabel)}` : ""}</div><h2>${esc(pt.title)}</h2><div class="en">${esc(pt.en)}</div></div><div class="ptxt">${pt.poem ? `<p class="pt-poem">${esc(pt.poem).replace(/\n/g, "<br>")}</p>` : ""}<p>${esc(pt.text).replace(/\n/g, "<br>")}</p></div></div>${wallHTML(ps)}</section>`;
     }).join("");
   }
 

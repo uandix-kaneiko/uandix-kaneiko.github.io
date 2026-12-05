@@ -43,6 +43,16 @@
    "text": "붉고 노란 잎이 하늘을 덮던 열흘. 늦가을이 가장 짙었던 순간들을 걸어 둡니다.",
    "tone": "deep",
    "toneLabel": "색을 조금 더 깊게"
+  },
+  {
+   "id": "lingering",
+   "no": 6,
+   "title": "가을이 떠난 자리",
+   "en": "Where Autumn Lingers",
+   "poem": "나뭇잎은 떨어졌지만\n숲은 아직 가을을 기억하고 있었다.",
+   "text": "가을은 떠나고 있었지만, 숲은 여전히 가을을 품고 있었다.\n발밑의 낙엽과 오래된 돌계단, 앙상한 가지 사이로 스며드는 계절의 끝.\n그 길을 천천히 걸으며 사라져가는 것들의 아름다움을 기록했다.",
+   "tone": "original",
+   "toneLabel": "마지막 장"
   }
  ],
  "categories": {
@@ -443,6 +453,84 @@
    "walk": "seonun-naejang",
    "ratio": "1600/1200",
    "no": 28
+  },
+  {
+   "id": "lingering-pine-path",
+   "file": "ae01-bent-pine-path",
+   "title": "굽은 소나무 아래 길",
+   "en": "Path Under the Bent Pine",
+   "date": "2026-12-05",
+   "place": "북한산 흰구름길",
+   "cat": "forest",
+   "part": "lingering",
+   "ratio": "1086/1448",
+   "no": 29,
+   "note": "길 위로 팔을 뻗은 소나무가 저무는 하늘빛을 받아 두고 있었다."
+  },
+  {
+   "id": "lingering-last-red",
+   "file": "ae02-last-red",
+   "title": "아직 붉은 자리",
+   "en": "Still Red Here",
+   "date": "2026-12-05",
+   "place": "북한산 흰구름길",
+   "cat": "maple",
+   "part": "lingering",
+   "ratio": "1086/1448",
+   "no": 30,
+   "note": "다 떠난 줄 알았는데, 단풍 몇 그루가 아직 가을을 붙들고 있었다."
+  },
+  {
+   "id": "lingering-mossy-steps",
+   "file": "ae03-mossy-steps",
+   "title": "이끼 낀 돌계단",
+   "en": "Mossy Stone Steps",
+   "date": "2026-12-05",
+   "place": "북한산 흰구름길",
+   "cat": "forest",
+   "part": "lingering",
+   "ratio": "1086/1448",
+   "no": 31,
+   "note": "오래된 돌계단 위로 낙엽이 쌓이고, 그 틈에서 이끼가 초록을 지키고 있었다."
+  },
+  {
+   "id": "lingering-railing-down",
+   "file": "ae04-railing-down",
+   "title": "난간을 따라 내려가는 길",
+   "en": "Down Along the Railing",
+   "date": "2026-12-05",
+   "place": "북한산 흰구름길",
+   "cat": "forest",
+   "part": "lingering",
+   "ratio": "1086/1448",
+   "no": 32,
+   "note": "앙상한 가지 아래로 돌길이 천천히 굽어 내려갔다."
+  },
+  {
+   "id": "lingering-rock-branches",
+   "file": "ae05-rock-branches",
+   "title": "바위 앞의 빈 가지",
+   "en": "Bare Branches Before the Rock",
+   "date": "2026-12-05",
+   "place": "북한산 흰구름길",
+   "cat": "forest",
+   "part": "lingering",
+   "ratio": "1086/1448",
+   "no": 33,
+   "note": "잎을 내려놓은 가지들이 바위 앞에 가는 선을 그어 두었다."
+  },
+  {
+   "id": "lingering-toward-pines",
+   "file": "ae06-toward-pines",
+   "title": "소나무로 가는 오솔길",
+   "en": "Trail Toward the Pines",
+   "date": "2026-12-05",
+   "place": "북한산 흰구름길",
+   "cat": "forest",
+   "part": "lingering",
+   "ratio": "1086/1448",
+   "no": 34,
+   "note": "낙엽 밟는 소리를 따라가다 보니 푸른 소나무 앞에 닿았다."
   }
  ]
 }
