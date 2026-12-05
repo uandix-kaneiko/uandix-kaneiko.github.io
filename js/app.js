@@ -489,6 +489,7 @@ html[data-light=dark] .gb-msg.ok{color:#A9C29D}html[data-light=dark] .gb-msg.err
 .gb-empty{font-family:"Gowun Batang",serif;color:var(--mute);line-height:1.9;padding:8px 0}
 .gb-adm{display:flex;gap:8px;margin-top:12px}.gb-adm button{flex:1;min-height:38px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;font-size:13.5px;cursor:pointer}
 .gb-adm .yes{background:#C8714E;border-color:#C8714E;color:#FFF8F1}
+.gb-backup{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:44px}.gb-backup small{flex:1 1 100%;line-height:1.7}.gb-import{cursor:pointer;border:1px solid var(--line);border-radius:999px}
 .gb-stats{border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:44px;display:grid;gap:20px}
 .gs-nums{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
 .gs-nums b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:40px;line-height:1.1;color:var(--ink)}
@@ -548,6 +549,7 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
 <section class="gb"><div class="wrap">
   <form class="gb-form" id="gbKey"><label>관리 키<input name="key" type="password" autocomplete="current-password" placeholder="Cloudflare에 넣은 관리 키"></label><button class="ebtn ebtn-solid" type="submit">열기</button><div class="gb-msg" id="gbMsg" role="status"></div></form>
   <div class="gb-k">방문 · 작가 기기 제외</div><div id="gbStats" class="gb-stats"></div>
+  <div class="gb-k">백업</div><div class="gb-backup"><button class="ebtn ebtn-solid" type="button" id="gbExport">백업 내려받기</button><label class="ebtn gb-import">백업으로 복원<input type="file" id="gbImport" accept="application/json,.json" hidden></label><small class="mute">방명록 글 전체(공개·대기·작가 답글)를 파일 한 개로 저장해요. 한 달에 한 번쯤 내려받아 노트북에 보관해 두세요. 복원은 사라진 글만 다시 채우고, 남아 있는 글은 건드리지 않아요.</small></div>
   <div class="gb-k">승인 기다리는 글</div><ul class="gb-list" id="gbPending"></ul>
   <div class="gb-k" style="margin-top:46px">공개된 글</div><ul class="gb-list" id="gbApproved"></ul>
 </div></section>`;
@@ -581,6 +583,21 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
         document.getElementById("gbPending").innerHTML = j.pending.map((x, i) => trCard(x, i, `<button class="yes" data-act="approve" data-id="${x.id}">승인 (도장 찍기)</button><button data-act="del" data-id="${x.id}">삭제</button>`, { edit: true })).join("") || `<li class="gb-empty">기다리는 글이 없어요.</li>`;
         document.getElementById("gbApproved").innerHTML = j.approved.map((x, i) => trCard(x, i, `<button data-act="hide" data-id="${x.id}">내리기</button><button data-act="del" data-id="${x.id}">삭제</button>`, { edit: true, stamp: true })).join("") || `<li class="gb-empty">아직 공개된 글이 없어요.</li>`;
       }).catch(e => msg(e.message, "err"));
+      document.getElementById("gbExport").addEventListener("click", e => {
+        const b = e.currentTarget; b.disabled = true;
+        call("/export").then(j => {
+          const d = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+          const url = URL.createObjectURL(new Blob([JSON.stringify(j, null, 2)], { type: "application/json" }));
+          const a = document.createElement("a"); a.href = url; a.download = `머문흔적-백업-${d}.json`; document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          msg(`백업을 내려받았어요 · 글 ${j.traces.length}개`, "ok");
+        }).catch(err => msg(err.message, "err")).finally(() => { b.disabled = false; });
+      });
+      document.getElementById("gbImport").addEventListener("change", e => {
+        const file = e.target.files[0]; if (!file) return;
+        file.text().then(t => { if (!confirm("이 백업 파일로 사라진 글을 다시 채울까요? 남아 있는 글은 그대로 둬요.")) throw new Error("복원을 취소했어요."); return call("/import", { method: "POST", headers: { "content-type": "application/json" }, body: t }); })
+          .then(r => { msg(`복원했어요 · 다시 채운 글 ${r.added}개`, "ok"); load(); }).catch(err => msg(err.message, "err")).finally(() => { e.target.value = ""; });
+      });
       const f = document.getElementById("gbKey");
       if (key) { f.elements.key.value = key; load(); }
       f.addEventListener("submit", e => { e.preventDefault(); key = f.elements.key.value.trim(); try { localStorage.setItem(KEY, key); } catch (e2) {} load(); });

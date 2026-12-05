@@ -57,6 +57,23 @@ export class Traces extends DurableObject {
   hide(id) { this.sql.exec("UPDATE traces SET status = 'pending' WHERE id = ?", id); return { ok: true }; }
   setReply(id, reply) { this.sql.exec("UPDATE traces SET reply = ? WHERE id = ?", reply || null, id); return { ok: true }; }
   remove(id) { this.sql.exec("DELETE FROM traces WHERE id = ?", id); return { ok: true }; }
+  // 백업: 방명록 글 전체 (IP 흔적 'who'는 빼고) + 날짜별 방문 수
+  exportAll() {
+    return {
+      traces: this.sql.exec("SELECT id, name, text, season, status, created, reply FROM traces ORDER BY created").toArray(),
+      visitsByDay: this.sql.exec("SELECT day, COUNT(*) AS c FROM visits GROUP BY day ORDER BY day").toArray()
+    };
+  }
+  // 복원: 같은 번호의 글이 이미 있으면 건너뜀 (덮어쓰지 않음)
+  importAll(rows) {
+    const before = this.sql.exec("SELECT COUNT(*) AS c FROM traces").one().c;
+    for (const r of rows) {
+      this.sql.exec("INSERT OR IGNORE INTO traces(id, name, text, season, status, created, reply) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        r.id, r.name, r.text, r.season, r.status, r.created, r.reply);
+    }
+    const after = this.sql.exec("SELECT COUNT(*) AS c FROM traces").one().c;
+    return { ok: true, added: after - before };
+  }
 }
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
@@ -131,6 +148,19 @@ export default {
     const a = authed(req, env);
     if (a === null) return json({ error: "관리 키가 아직 설정되지 않았어요." }, 503);
     if (!a) return json({ error: "관리 키가 맞지 않아요." }, 401);
+    if (req.method === "GET" && rest === "export") {
+      const data = await store.exportAll();
+      return json({ site: "atelierkaneiko.com", kind: "traces-backup", version: 1, exportedAt: new Date().toISOString(), ...data });
+    }
+    if (req.method === "POST" && rest === "import") {
+      let b; try { b = await req.json(); } catch { return json({ error: "백업 파일을 읽지 못했어요." }, 400); }
+      if (!b || b.kind !== "traces-backup" || !Array.isArray(b.traces)) return json({ error: "머문 흔적 백업 파일이 아니에요." }, 400);
+      const rows = b.traces.filter(r => Number.isInteger(r.id) && r.name && r.text).map(r => ({
+        id: r.id, name: clean(r.name).slice(0, MAX_NAME), text: clean(r.text).slice(0, MAX_TEXT),
+        season: Number.isInteger(r.season) ? r.season : 4, status: r.status === "approved" ? "approved" : "pending",
+        created: Number(r.created) || Date.now(), reply: r.reply ? clean(r.reply).slice(0, MAX_REPLY) : null }));
+      return json(await store.importAll(rows));
+    }
     if (req.method === "GET" && rest === "pending") return json({ pending: await store.list("pending"), approved: await store.list("approved") });
     const m = rest.match(/^(\d+)\/(approve|hide)$/);
     if (req.method === "POST" && m) return json(await store[m[2]](Number(m[1])));
