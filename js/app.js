@@ -206,7 +206,7 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     const count = all.filter(p => p.no).length;
     document.title = "사진 전시실 · ATELIER KANEIKO";
     return roomTitle("02", "PHOTOGRAPHY", "사진 전시실", `${esc(ex.label)} 기획전 「${esc(ex.title)}」에서 고른 ${count}점을 ${["","한","두","세","네","다섯","여섯","일곱","여덟"][parts.length] || parts.length} 개의 장으로 나누어 걸었습니다. 작품을 누르면 전체 화면으로 열리고, 같은 날의 글과 음악, 산행 기록으로 이어집니다.`,
-      `<nav class="chips" aria-label="장 바로가기" style="margin-top:30px">${parts.map(pt => `<button class="chip" type="button" data-part="${pt.id}">제${pt.no}부 ${esc(pt.title)}</button>`).join("")}</nav>`)
+      `<nav class="chips" aria-label="장 바로가기" style="margin-top:30px">${parts.map(pt => `<button class="chip pchip" type="button" data-part="${pt.id}"${pt.color ? ` style="--c:${pt.color}"` : ""}><i></i>제${pt.no}부 ${esc(pt.title)}</button>`).join("")}</nav>`)
       + `<div class="wrap" style="padding:0 var(--pad)">${partsHTML(parts.map(p => p.id), all)}</div><div style="height:clamp(60px,8vw,120px)"></div>`;
   }
 
@@ -398,7 +398,7 @@ ${D.site.making ? `<section class="band tight making"><div class="wrap reveal">
   <div class="filters" role="group" aria-label="연도">${[["all", "전체"]].concat(years.map(y => [String(y), y + "년"])).map(([k, l]) => `<button class="chip" type="button" data-year="${k}" aria-pressed="${k === archYear}">${l}</button>`).join("")}</div>
   <div class="exlist">${list.map(exCard).join("")}</div>
   ${head("주제별로 보기", "By Theme")}
-  <div class="threads" style="margin-top:0">${D.photos.parts.map(pt => { const ps = D.photos.photos.filter(p => p.part === pt.id); const first = ps[0]; return ps.length ? `<a href="#/photo/${first.id}" style="--c:${({september:"#6F8A9C",light:"#C98A4B",forest:"#7D9479",water:"#6E9597",leaves:"#B5523B"})[pt.id]||"#8A6A4F"}"><div class="k">제${pt.no}부 · ${esc(pt.en)}</div><b>${esc(pt.title)}</b><span>사진 ${ps.length}점</span></a>` : ""; }).join("")}<a href="#/literature" style="--c:#8A6A4F"><div class="k">문학</div><b>시와 산문</b><span>${D.writings.length}편</span></a><a href="#/music" style="--c:#8A7192"><div class="k">음악</div><b>계절의 음악</b><span>${D.music.tracks.length}곡</span></a><a href="#/cinema" style="--c:#6B6F78"><div class="k">영상</div><b>상영작</b><span>${readyFilms().length}편</span></a></div>
+  <div class="threads" style="margin-top:0">${D.photos.parts.map(pt => { const ps = D.photos.photos.filter(p => p.part === pt.id); const first = ps[0]; return ps.length ? `<a href="#/photo/${first.id}" style="--c:${pt.color || "#8A6A4F"}"><div class="k">제${pt.no}부 · ${esc(pt.en)}</div><b>${esc(pt.title)}</b><span>사진 ${ps.length}점</span></a>` : ""; }).join("")}<a href="#/literature" style="--c:#8A6A4F"><div class="k">문학</div><b>시와 산문</b><span>${D.writings.length}편</span></a><a href="#/music" style="--c:#8A7192"><div class="k">음악</div><b>계절의 음악</b><span>${D.music.tracks.length}곡</span></a><a href="#/cinema" style="--c:#6B6F78"><div class="k">영상</div><b>상영작</b><span>${readyFilms().length}편</span></a></div>
 </div></section>`;
   }
 

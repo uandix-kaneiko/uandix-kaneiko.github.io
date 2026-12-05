@@ -112,6 +112,8 @@ img.fade{opacity:0;transition:opacity .7s}img.fade.in{opacity:1}
 /* 사진 전시실 */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-size:13px;color:var(--ink)}
+.pchip[style*="--c"]{border-color:color-mix(in srgb,var(--c) 50%,transparent);background:color-mix(in srgb,var(--c) 9%,transparent)}
+.pchip i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,var(--mute));margin-right:8px;vertical-align:1px}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .wall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,5vw,64px) clamp(20px,3vw,40px);align-items:end}
 .work{margin:0;grid-column:span 4}

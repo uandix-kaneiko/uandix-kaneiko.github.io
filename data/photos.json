@@ -7,7 +7,8 @@
    "en": "The September Horizon",
    "text": "태안의 바닷가, 구월의 저녁. 해가 수평선에 닿는 순간부터 하늘이 남색으로 가라앉을 때까지, 물이 빠진 갯벌이 노을을 받아 내던 시간을 걸었습니다.",
    "tone": "original",
-   "toneLabel": "원래 색 그대로"
+   "toneLabel": "원래 색 그대로",
+   "color": "#6F8A9C"
   },
   {
    "id": "light",
@@ -16,7 +17,8 @@
    "en": "Edges of Light",
    "text": "해가 뜨기 전과 진 뒤, 하루의 가장자리에서 만난 빛. 어둠을 오래 걸은 뒤에야 보이는 색들을 모았습니다.",
    "tone": "original",
-   "toneLabel": "원래 색 그대로"
+   "toneLabel": "원래 색 그대로",
+   "color": "#C98A4B"
   },
   {
    "id": "forest",
@@ -24,7 +26,8 @@
    "title": "숲의 복도",
    "en": "Corridors of Trees",
    "text": "곧게 선 나무들 사이로 난 길. 걷는 사람보다 먼저 계절을 알아차리는 숲의 시간입니다.",
-   "tone": "original"
+   "tone": "original",
+   "color": "#7D9479"
   },
   {
    "id": "water",
@@ -33,7 +36,8 @@
    "en": "What Water Holds",
    "text": "갯벌과 섬, 바위와 강의 굽이. 물은 하늘을 받아 적고, 그 아래 무언가를 조용히 감춥니다.",
    "tone": "muted",
-   "toneLabel": "채도를 낮춘 차분한 색"
+   "toneLabel": "채도를 낮춘 차분한 색",
+   "color": "#6E9597"
   },
   {
    "id": "leaves",
@@ -42,7 +46,8 @@
    "en": "Ten Red Days",
    "text": "붉고 노란 잎이 하늘을 덮던 열흘. 늦가을이 가장 짙었던 순간들을 걸어 둡니다.",
    "tone": "deep",
-   "toneLabel": "색을 조금 더 깊게"
+   "toneLabel": "색을 조금 더 깊게",
+   "color": "#B5523B"
   },
   {
    "id": "lingering",
@@ -52,7 +57,8 @@
    "poem": "나뭇잎은 떨어졌지만\n숲은 아직 가을을 기억하고 있었다.",
    "text": "가을은 떠나고 있었지만, 숲은 여전히 가을을 품고 있었다.\n발밑의 낙엽과 오래된 돌계단, 앙상한 가지 사이로 스며드는 계절의 끝.\n그 길을 천천히 걸으며 사라져가는 것들의 아름다움을 기록했다.",
    "tone": "deep",
-   "toneLabel": "마지막 장"
+   "toneLabel": "마지막 장",
+   "color": "#8E5B3E"
   }
  ],
  "categories": {
