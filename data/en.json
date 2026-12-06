@@ -601,6 +601,14 @@
   "pink-forest": {
    "title": "The Pink Forest",
    "place": "Seonunsa"
+  },
+  "where-autumn-lingers": {
+   "title": "Where Autumn Lingers",
+   "place": "Huingureum-gil, Bukhansan"
+  },
+  "among-tall-trees": {
+   "title": "Among the Tall Trees",
+   "place": "Huingureum-gil, Bukhansan"
   }
  }
 }
