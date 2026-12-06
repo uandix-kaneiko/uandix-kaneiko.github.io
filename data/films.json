@@ -1,6 +1,20 @@
 {
   "films": [
     {
+      "id": "solitary-star-mv",
+      "title": "홀로 빛나는 별",
+      "en": "The Solitary Star",
+      "kind": "뮤직비디오",
+      "date": "2026-12-06",
+      "place": "고요의 깊이",
+      "file": "videos/solitary-star-mv.mp4",
+      "poster": "poster-solitary-star",
+      "duration": 314,
+      "orient": "landscape",
+      "note": "「홀로 빛나는 별」의 뮤직비디오입니다. 유리창 너머 저무는 빛과 고요한 물가, 한 해를 마무리하며 찾은 조용한 자리. 작사 Kan Eiko, AI 보컬.",
+      "song": "solitary-star"
+    },
+    {
       "id": "mv-later-missing-today",
       "title": "나중에 그리울 오늘",
       "en": "Today, Which I Will Miss",
