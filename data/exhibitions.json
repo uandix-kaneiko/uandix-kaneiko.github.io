@@ -107,8 +107,8 @@
     "label": "2026–27 겨울",
     "period": "2026년 12월 – 2027년 2월",
     "title": "고요의 깊이",
-    "subtitle": "곧 열립니다 · 눈 덮인 능선과 겨울의 정적",
-    "intro": "겨울 산과 길의 기록이 모이면 이곳에 걸립니다.",
+    "subtitle": "눈 덮인 능선과 겨울의 정적 · 제1부 먼저 공개",
+    "intro": "한 해의 끝, 눈 덮인 산과 길에서 만난 고요를 모았습니다. 소리가 사라진 숲과 바람이 빚은 상고대, 구름 바다 위의 겨울 해. 12월 21일 동지에 정식으로 문을 열고, 그전까지 제1부 「눈이 머문 능선」을 먼저 걸어 둡니다.",
     "colors": {
       "wall": "#4A4641",
       "ink": "#F3F0EB",
@@ -118,16 +118,38 @@
       ],
       "season": "겨울 · 웜 그레이"
     },
-    "cover": null,
-    "works": [],
-    "writings": [],
-    "walks": [],
+    "cover": {
+      "photo": "snow-rime-flower",
+      "caption": "바람이 빚은 꽃, 선자령 2026년 12월"
+    },
+    "works": [
+      "snow-larch-tunnel",
+      "snow-larch-rows",
+      "snow-fog-gesture",
+      "snow-small-person",
+      "snow-sky-window",
+      "snow-sky-opens",
+      "snow-rime-flower",
+      "snow-blue-path",
+      "snow-windmills",
+      "snow-sun-cloudsea"
+    ],
+    "writings": [
+      "where-snow-rests",
+      "wind-flower"
+    ],
+    "walks": [
+      "seonjaryeong"
+    ],
     "travel": [],
     "song": null,
     "playlist": null,
     "en": "The Depth of Stillness",
     "films": [
       "solitary-star-mv"
+    ],
+    "parts": [
+      "snow-ridge"
     ]
   }
 ]

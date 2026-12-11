@@ -1,5 +1,21 @@
 [
   {
+    "id": "seonjaryeong",
+    "title": "선자령, 눈이 머문 능선",
+    "type": "등산",
+    "date": "2026.12.11",
+    "dateLabel": null,
+    "region": "강원",
+    "km": 10.7,
+    "time": "4시간 21분",
+    "up": 393,
+    "top": null,
+    "course": "대관령휴게소 – 새봉 – 선자령 (백두대간 선자령 구간)",
+    "lede": "밤사이 눈이 쌓인 대관령에서 선자령까지, 흐린 숲을 지나 파란 하늘의 능선에 닿았다.",
+    "photo": "sj01-larch-tunnel",
+    "exhibition": "2026-winter"
+  },
+  {
     "id": "bukhansan-huingureum",
     "title": "북한산 흰구름길, 가을이 떠난 자리",
     "type": "트레킹",

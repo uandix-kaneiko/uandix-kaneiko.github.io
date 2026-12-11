@@ -2,6 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /moved.html
-Disallow: /kb/
 
 Sitemap: https://atelierkaneiko.com/sitemap.xml

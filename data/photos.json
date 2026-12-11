@@ -60,6 +60,19 @@
    "toneLabel": "마지막 장",
    "color": "#8E5B3E",
    "newUntil": "2026-12-19"
+  },
+  {
+   "id": "snow-ridge",
+   "no": 1,
+   "pre": "겨울 ",
+   "title": "눈이 머문 능선",
+   "en": "Where the Snow Rests",
+   "poem": "눈은 길을 지우고\n나무는 그 자리에 서서\n가야 할 쪽을 알려 주었다.",
+   "text": "대관령에서 선자령까지, 밤사이 내린 눈이 숲을 덮었다.\n흐린 낙엽송 숲을 지나 능선에 오르자 하늘이 짙은 파랑으로 열렸다.\n바람이 빚은 상고대 사이를 걸으며, 소리가 사라진 자리의 고요를 기록했다.",
+   "tone": "deep",
+   "toneLabel": "첫 장",
+   "color": "#5E7FA3",
+   "newUntil": "2026-12-25"
   }
  ],
  "categories": {
@@ -538,6 +551,136 @@
    "ratio": "1086/1448",
    "no": 34,
    "note": "낙엽 밟는 소리를 따라가다 보니 푸른 소나무 앞에 닿았다."
+  },
+  {
+   "id": "snow-larch-tunnel",
+   "file": "sj01-larch-tunnel",
+   "title": "들어서다",
+   "en": "Stepping In",
+   "date": "2026-12-11",
+   "place": "대관령 선자령",
+   "cat": "forest",
+   "part": "snow-ridge",
+   "ratio": "1086/1448",
+   "no": 35,
+   "note": "낙엽송이 지붕처럼 이어진 길로 겨울이 시작됐다."
+  },
+  {
+   "id": "snow-larch-rows",
+   "file": "sj02-larch-rows",
+   "title": "줄지어 선 침묵",
+   "en": "Rows of Silence",
+   "date": "2026-12-11",
+   "place": "대관령 선자령",
+   "cat": "forest",
+   "part": "snow-ridge",
+   "ratio": "1086/1448",
+   "no": 36,
+   "note": "나무들은 한 줄로 서서 아무 말도 하지 않았다."
+  },
+  {
+   "id": "snow-fog-gesture",
+   "file": "sj03-fog-gesture",
+   "title": "안개 속의 몸짓",
+   "en": "Gestures in the Fog",
+   "date": "2026-12-11",
+   "place": "대관령 선자령",
+   "cat": "forest",
+   "part": "snow-ridge",
+   "ratio": "1448/1086",
+   "no": 37,
+   "note": "굽은 가지들이 안개 속에서 저마다의 몸짓으로 서 있었다."
+  },
+  {
+   "id": "snow-small-person",
+   "file": "sj04-small-person",
+   "title": "작은 사람, 큰 숲",
+   "en": "A Small Figure, a Great Forest",
+   "date": "2026-12-11",
+   "place": "대관령 선자령",
+   "cat": "forest",
+   "part": "snow-ridge",
+   "ratio": "1086/1448",
+   "no": 38,
+   "note": "눈을 인 가문비나무 아래, 사람은 작게 지나갔다."
+  },
+  {
+   "id": "snow-sky-window",
+   "file": "sj05-sky-window",
+   "title": "하늘로 난 창",
+   "en": "A Window to the Sky",
+   "date": "2026-12-11",
+   "place": "대관령 선자령",
+   "cat": "forest",
+   "part": "snow-ridge",
+   "ratio": "1086/1448",
+   "no": 39,
+   "note": "흰 가지 사이로 파란 하늘이 창처럼 열렸다."
+  },
+  {
+   "id": "snow-sky-opens",
+   "file": "sj06-sky-opens",
+   "title": "하늘이 열리다",
+   "en": "The Sky Opens",
+   "date": "2026-12-11",
+   "place": "대관령 선자령",
+   "cat": "forest",
+   "part": "snow-ridge",
+   "ratio": "1086/1448",
+   "no": 40,
+   "note": "숲 위로 구름이 걷히자 겨울빛이 쏟아졌다."
+  },
+  {
+   "id": "snow-rime-flower",
+   "file": "sj07-rime-flower",
+   "title": "바람이 빚은 꽃",
+   "en": "Flowers Shaped by Wind",
+   "date": "2026-12-11",
+   "place": "대관령 선자령",
+   "cat": "forest",
+   "part": "snow-ridge",
+   "ratio": "1448/1086",
+   "no": 41,
+   "note": "바람이 지나간 자리마다 하얀 꽃이 피어 있었다."
+  },
+  {
+   "id": "snow-blue-path",
+   "file": "sj08-blue-path",
+   "title": "길 끝의 파랑",
+   "en": "Blue at the End of the Path",
+   "date": "2026-12-11",
+   "place": "대관령 선자령",
+   "cat": "forest",
+   "part": "snow-ridge",
+   "ratio": "1086/1448",
+   "no": 42,
+   "note": "상고대 숲길 끝에서 하늘이 가장 깊어졌다."
+  },
+  {
+   "id": "snow-windmills",
+   "file": "sj09-windmills",
+   "title": "능선 위의 바람개비",
+   "en": "Windmills on the Ridge",
+   "date": "2026-12-11",
+   "place": "대관령 선자령",
+   "cat": "sunset",
+   "part": "snow-ridge",
+   "ratio": "1448/1086",
+   "no": 43,
+   "note": "눈 덮인 능선 위로 바람개비가 천천히 돌았다."
+  },
+  {
+   "id": "snow-sun-cloudsea",
+   "file": "sj10-sun-cloudsea",
+   "title": "구름 바다 위의 해",
+   "en": "Sun over a Sea of Clouds",
+   "date": "2026-12-11",
+   "place": "대관령 선자령",
+   "cat": "sunset",
+   "part": "snow-ridge",
+   "ratio": "1448/1086",
+   "no": 44,
+   "note": "겨울 해가 구름 바다 위에 떠 있었다. 고요가 가장 깊은 곳이었다."
   }
  ]
 }

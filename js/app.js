@@ -95,7 +95,7 @@
   function partsHTML(ids, list) {
     return ids.map(PART).filter(Boolean).map(pt => {
       const ps = list.filter(p => p.part === pt.id); if (!ps.length) return "";
-      return `<section class="part-block" id="part-${pt.id}"><div class="part reveal"><div><div class="pno">제${pt.no}부 · Part ${pt.no}${pt.toneLabel ? ` · ${esc(pt.toneLabel)}` : ""}</div><h2>${esc(pt.title)}</h2><div class="en">${esc(pt.en)}</div></div><div class="ptxt">${pt.poem ? `<p class="pt-poem">${esc(pt.poem).replace(/\n/g, "<br>")}</p>` : ""}<p>${esc(pt.text).replace(/\n/g, "<br>")}</p></div></div>${wallHTML(ps)}</section>`;
+      return `<section class="part-block" id="part-${pt.id}"><div class="part reveal"><div><div class="pno">${pt.pre || ""}제${pt.no}부 · Part ${pt.no}${pt.toneLabel ? ` · ${esc(pt.toneLabel)}` : ""}</div><h2>${esc(pt.title)}</h2><div class="en">${esc(pt.en)}</div></div><div class="ptxt">${pt.poem ? `<p class="pt-poem">${esc(pt.poem).replace(/\n/g, "<br>")}</p>` : ""}<p>${esc(pt.text).replace(/\n/g, "<br>")}</p></div></div>${wallHTML(ps)}</section>`;
     }).join("");
   }
 
@@ -127,6 +127,7 @@
   <div class="edots" aria-hidden="true">${(L.seasons || []).map(s => `<i style="background:${s[2]}"></i>`).join("")}</div>
   <p class="eslogan">${esc(L.tagline || "")}<span class="en">${esc(L.en || "")}</span></p>
   <div class="enow"><div class="enow-info"><span class="k">지금 열린 전시</span><b>${esc(ex.label)} 「${esc(ex.title)}」</b>${(() => { const np = (D.photos.parts || []).find(pt => isNew(pt) && (ex.parts || []).includes(pt.id)); return np ? `<a class="enew" href="#/exhibition" onclick="setTimeout(function(){var t=document.getElementById('part-${np.id}');if(t)t.scrollIntoView({behavior:'smooth'});},700)"><i aria-hidden="true"></i>새로 걸림 — 제${np.no}부 「${esc(np.title)}」 →</a>` : ""; })()}</div><div class="enow-cta"><a class="ebtn ebtn-solid" href="#/exhibition">전시 입장 <span aria-hidden="true">→</span></a></div></div>
+  <div class="cat-guide cg-entr"><img src="brand/cats/main.png" alt="" aria-hidden="true" class="cat"><p class="say">어서 오세요.<br>천천히 둘러보세요.</p></div>
   <a class="escroll" href="#intro" aria-label="입구 안내문으로">입구 안내문 ↓</a>
 </div></section>
 <section class="intro" id="intro"><div class="wrap">
@@ -188,10 +189,10 @@ ${(D.site.plans || []).length ? `<section class="band tight plans"><div class="w
   ${ex.parts && works.length ? `<div class="ex-aside reveal in">
     <div class="k">전시 구성 · ${ex.parts.length}부</div>
     <ol class="ex-map">${ex.parts.map(PART).filter(Boolean).map(pt => { const ps = works.filter(p => p.part === pt.id); if (!ps.length) return ""; const f = ps[0];
-      return `<li><a href="#part-${pt.id}" onclick="var t=document.getElementById('part-${pt.id}');if(t){t.scrollIntoView({behavior:'smooth'});}return false">${pic(f.file, f.title, { thumb: true })}<span><small>제${pt.no}부</small><b>${esc(pt.title)}${isNew(pt) ? NEWTAG : ""}</b></span><em>${ps.length}점</em></a></li>`; }).join("")}</ol>
+      return `<li><a href="#part-${pt.id}" onclick="var t=document.getElementById('part-${pt.id}');if(t){t.scrollIntoView({behavior:'smooth'});}return false">${pic(f.file, f.title, { thumb: true })}<span><small>${pt.pre || ""}제${pt.no}부</small><b>${esc(pt.title)}${isNew(pt) ? NEWTAG : ""}</b></span><em>${ps.length}점</em></a></li>`; }).join("")}</ol>
     <p class="ex-sum">작품 ${works.length}점${ws.length ? ` · 글 ${ws.length}편` : ""}${fs.length ? ` · 영상 ${fs.length}편` : ""}${wk.length ? ` · 산행 ${wk.length}회` : ""}</p>
     ${(() => { const nx = ex.status === "current" && D.exhibitions.find(e => e.status === "upcoming"); if (!nx) return ""; const c = nx.colors && nx.colors.swatch ? nx.colors.swatch[0] : "currentColor";
-      return `<p class="ex-next"><i aria-hidden="true" style="background:${esc(c)}"></i><span>다음 전시 · ${esc(nx.label)}</span><b>「${esc(nx.title)}」</b><em>곧 열립니다</em></p>`; })()}
+      return `<a class="ex-next" href="#/exhibition/${esc(nx.id)}"><i aria-hidden="true" style="background:${esc(c)}"></i><span>다음 전시 · ${esc(nx.label)}</span><b>「${esc(nx.title)}」</b><em>${(nx.works || []).length ? "제1부 먼저 보기 →" : "곧 열립니다"}</em></a>`; })()}
   </div>` : `<div class="reveal in" style="font-size:14px;line-height:2;opacity:.85">작품 ${works.length}점${ws.length ? `<br>글 ${ws.length}편` : ""}${fs.length ? `<br>영상 ${fs.length}편` : ""}${wk.length ? `<br>산행 ${wk.length}회` : ""}</div>`}
 </div></section>
 ${works.length ? `<section class="band"><div class="wrap">${head("사진 작품", "Works", `<span class="mute" style="font-size:14px">${works.length}점</span>`)}${ex.parts ? partsHTML(ex.parts, works) : wallHTML(works)}</div></section>` : `<section class="band"><div class="wrap"><p class="mute">작품이 모이면 이곳에 걸립니다.</p></div></section>`}
@@ -208,10 +209,13 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     const count = all.filter(p => p.no).length;
     document.title = "사진 전시실 · ATELIER KANEIKO";
     return roomTitle("02", "PHOTOGRAPHY", "사진 전시실", `${esc(ex.label)} 기획전 「${esc(ex.title)}」에서 고른 ${count}점을 ${["","한","두","세","네","다섯","여섯","일곱","여덟"][parts.length] || parts.length} 개의 장으로 나누어 걸었습니다. 작품을 누르면 전체 화면으로 열리고, 같은 날의 글과 음악, 산행 기록으로 이어집니다.`,
-      `<nav class="chips" aria-label="장 바로가기" style="margin-top:30px">${parts.map(pt => `<button class="chip pchip" type="button" data-part="${pt.id}"${pt.color ? ` style="--c:${pt.color}"` : ""}><i></i>제${pt.no}부 ${esc(pt.title)}${isNew(pt) ? NEWTAG : ""}</button>`).join("")}</nav>`)
+      `<nav class="chips" aria-label="장 바로가기" style="margin-top:30px">${parts.map(pt => `<button class="chip pchip" type="button" data-part="${pt.id}"${pt.color ? ` style="--c:${pt.color}"` : ""}><i></i>${pt.pre || ""}제${pt.no}부 ${esc(pt.title)}${isNew(pt) ? NEWTAG : ""}</button>`).join("")}</nav>`)
       + `<div class="wrap" style="padding:0 var(--pad)">${partsHTML(parts.map(p => p.id), all)}</div><div style="height:clamp(60px,8vw,120px)"></div>`;
   }
 
+  function lost() {
+    return `<section class="band lost"><div class="wrap"><div class="cat-guide cg-lost"><img src="brand/cats/guide.png" alt="" aria-hidden="true" class="cat"><p class="say">길을 잃으셨나요?<br>등불 들고 입구까지 모셔다 드릴게요.</p><a class="btn solid" href="#/">입구로 →</a></div></div></section>`;
+  }
   function photoViewer(id) {
     const all = D.photos.photos;
     const i = all.findIndex(p => p.id === id), p = all[i];
@@ -222,7 +226,7 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     keyHandler = e => { if (e.key === "ArrowLeft") location.hash = "#/photo/" + prev.id; else if (e.key === "ArrowRight") location.hash = "#/photo/" + next.id; else if (e.key === "Escape") location.hash = "#/photo"; };
     const w = p.writing && W(p.writing);
     return `<div class="viewer" role="dialog" aria-modal="true" aria-label="${esc(p.title)}">
-  <div class="vt"><span class="k" style="color:#a89c8e">${p.no ? "No. " + String(p.no).padStart(2, "0") + " · " : ""}${PART(p.part) ? "제" + PART(p.part).no + "부 " + esc(PART(p.part).title) : "PHOTOGRAPHY"} · ${i + 1} / ${all.length}</span><a href="#/photo" aria-label="닫기">닫기 ✕</a></div>
+  <div class="vt"><span class="k" style="color:#a89c8e">${p.no ? "No. " + String(p.no).padStart(2, "0") + " · " : ""}${PART(p.part) ? (PART(p.part).pre || "") + "제" + PART(p.part).no + "부 " + esc(PART(p.part).title) : "PHOTOGRAPHY"} · ${i + 1} / ${all.length}</span><a href="#/photo" aria-label="닫기">닫기 ✕</a></div>
   <div class="stagebox tone-${(PART(p.part) || {}).tone || "original"}" data-tonebox><a class="nav-btn" href="#/photo/${prev.id}" aria-label="이전 작품">‹</a><img src="photos/${esc(p.file)}.jpg?v=w1" alt="${esc(p.title + " · " + p.place)}" decoding="async"><a class="nav-btn" href="#/photo/${next.id}" aria-label="다음 작품">›</a></div>
   <div class="vinfo"><div><h1>${esc(p.title)}${draftTag(p)}</h1><p>${esc(p.en || "")} · ${fmtDate(p.date)} · ${esc(p.place)}</p>${p.note ? `<p style="font-family:var(--serif);color:#ddd3c6;font-size:16px;margin-top:10px">작가 노트 — ${esc(p.note)}</p>` : w ? `<p style="font-family:var(--serif);color:#ddd3c6;font-size:16px;margin-top:10px">${esc(w.text.split("\n").filter(Boolean).slice(0, 2).join(" "))}</p>` : ""}</div>
   <div class="links">${((PART(p.part) || {}).tone || "original") !== "original" ? `<button type="button" class="tone-btn" data-tonetoggle aria-pressed="false">원래 색으로 보기</button>` : ""}${workLinks(p)}</div></div>
@@ -400,7 +404,7 @@ ${D.site.making ? `<section class="band tight making"><div class="wrap reveal">
   <div class="filters" role="group" aria-label="연도">${[["all", "전체"]].concat(years.map(y => [String(y), y + "년"])).map(([k, l]) => `<button class="chip" type="button" data-year="${k}" aria-pressed="${k === archYear}">${l}</button>`).join("")}</div>
   <div class="exlist">${list.map(exCard).join("")}</div>
   ${head("주제별로 보기", "By Theme")}
-  <div class="threads" style="margin-top:0">${D.photos.parts.map(pt => { const ps = D.photos.photos.filter(p => p.part === pt.id); const first = ps[0]; return ps.length ? `<a href="#/photo/${first.id}" style="--c:${pt.color || "#8A6A4F"}"><div class="k">제${pt.no}부 · ${esc(pt.en)}</div><b>${esc(pt.title)}</b><span>사진 ${ps.length}점</span></a>` : ""; }).join("")}<a href="#/literature" style="--c:#8A6A4F"><div class="k">문학</div><b>시와 산문</b><span>${D.writings.length}편</span></a><a href="#/music" style="--c:#8A7192"><div class="k">음악</div><b>계절의 음악</b><span>${D.music.tracks.length}곡</span></a><a href="#/cinema" style="--c:#6B6F78"><div class="k">영상</div><b>상영작</b><span>${readyFilms().length}편</span></a></div>
+  <div class="threads" style="margin-top:0">${D.photos.parts.map(pt => { const ps = D.photos.photos.filter(p => p.part === pt.id); const first = ps[0]; return ps.length ? `<a href="#/photo/${first.id}" style="--c:${pt.color || "#8A6A4F"}"><div class="k">${pt.pre || ""}제${pt.no}부 · ${esc(pt.en)}</div><b>${esc(pt.title)}</b><span>사진 ${ps.length}점</span></a>` : ""; }).join("")}<a href="#/literature" style="--c:#8A6A4F"><div class="k">문학</div><b>시와 산문</b><span>${D.writings.length}편</span></a><a href="#/music" style="--c:#8A7192"><div class="k">음악</div><b>계절의 음악</b><span>${D.music.tracks.length}곡</span></a><a href="#/cinema" style="--c:#6B6F78"><div class="k">영상</div><b>상영작</b><span>${readyFilms().length}편</span></a></div>
 </div></section>`;
   }
 
@@ -434,7 +438,7 @@ ${D.site.making ? `<section class="band tight making"><div class="wrap reveal">
       literature: () => id ? writingView(id) : literature(), music: () => music(id), cinema: () => id ? filmView(id) : cinema(),
       journey, about, archive, traces: () => traces(id)
     };
-    const fn = views[room] || home;
+    const fn = views[room] || (raw.startsWith("#/") && room ? lost : home);
     document.documentElement.dataset.room = views[room] ? room : "";
     if (io0) { io0.disconnect(); io0 = null; }
     delete document.documentElement.dataset.entrance;
@@ -531,6 +535,7 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
     const C = (L.seasons || []).map(x => x[2]);
     return `<style>${TR_CSS}</style>` + roomTitle("09", "TRACES", "머문 흔적", "어떤 풍경 앞에서 잠시 멈추셨나요?<br>마음에 남은 순간을 한 줄 남겨 주세요.<em>당신의 문장도 이 계절의 작품이 됩니다.</em>", `<img class="gb-sit" src="brand/sitter-${(m => m <= 2 || m === 12 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "autumn")(new Date().getMonth() + 1)}.svg?v=20261203c" alt="" aria-hidden="true">`).replace('class="room-title"', 'class="room-title gb-title"') + `
 <section class="gb"><div class="wrap">
+  <div class="cat-guide cg-gb"><img src="brand/cats/read.png" alt="" aria-hidden="true" class="cat"><p class="say">여기 한 줄 남겨 주시면<br>작가에게 전해 드릴게요.</p></div>
   <form class="gb-form" id="gbForm" novalidate>
     <label>이름 (별명도 좋아요)<input name="name" maxlength="20" autocomplete="nickname" placeholder="예: 산을 좋아하는 사람" required></label>
     <label>남기실 말<textarea name="text" maxlength="200" placeholder="마음에 남은 순간을 한 줄로" required></textarea></label>
