@@ -2,8 +2,8 @@
   "brand": "ATELIER KANEIKO",
   "author": "Kan Eiko",
   "role": "시와 사진",
-  "currentExhibition": "2026-autumn",
-  "themeSong": "later-missing-today",
+  "currentExhibition": "2026-winter",
+  "themeSong": "solitary-star",
   "links": {
     "blog": "/trail/",
     "blogPost": "/trail/#"
@@ -89,14 +89,14 @@
       "season": "2026 가을",
       "title": "계절 수집",
       "color": "#C8714E",
-      "state": "now",
+      "state": "past",
       "colorName": "테라코타"
     },
     {
       "season": "2026–27 겨울",
       "title": "고요의 깊이",
       "color": "#8C857D",
-      "state": "soon",
+      "state": "now",
       "colorName": "웜 그레이"
     },
     {

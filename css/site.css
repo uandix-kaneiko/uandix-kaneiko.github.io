@@ -494,3 +494,4 @@ html[data-light=dark] .cat-guide{color:#D9CBB8}
 
 .cg-gb .say{min-width:160px}
 html[data-light=dark] .cat-guide .cat{background:#EFE6D6;border-radius:50%;padding:10px;box-sizing:border-box;aspect-ratio:1;object-fit:contain}
+.plan-line li.pl-past{opacity:.6}

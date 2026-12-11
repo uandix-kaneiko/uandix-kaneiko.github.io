@@ -1,7 +1,7 @@
 [
   {
     "id": "2026-autumn",
-    "status": "current",
+    "status": "archived",
     "season": "가을",
     "year": 2026,
     "label": "2026 늦가을",
@@ -101,14 +101,14 @@
   },
   {
     "id": "2026-winter",
-    "status": "upcoming",
+    "status": "current",
     "season": "겨울",
     "year": 2026,
     "label": "2026–27 겨울",
     "period": "2026년 12월 – 2027년 2월",
     "title": "고요의 깊이",
-    "subtitle": "눈 덮인 능선과 겨울의 정적 · 제1부 먼저 공개",
-    "intro": "한 해의 끝, 눈 덮인 산과 길에서 만난 고요를 모았습니다. 소리가 사라진 숲과 바람이 빚은 상고대, 구름 바다 위의 겨울 해. 12월 21일 동지에 정식으로 문을 열고, 그전까지 제1부 「눈이 머문 능선」을 먼저 걸어 둡니다.",
+    "subtitle": "눈 덮인 능선과 겨울의 정적",
+    "intro": "한 해의 끝, 눈 덮인 산과 길에서 만난 고요를 모았습니다. 소리가 사라진 숲과 바람이 빚은 상고대, 구름 바다 위의 겨울 해. 겨울이 깊어지는 동안 장면을 하나씩 더 걸어 가겠습니다.",
     "colors": {
       "wall": "#4A4641",
       "ink": "#F3F0EB",
@@ -142,8 +142,8 @@
       "seonjaryeong"
     ],
     "travel": [],
-    "song": null,
-    "playlist": null,
+    "song": "solitary-star",
+    "playlist": "2026-winter",
     "en": "The Depth of Stillness",
     "films": [
       "solitary-star-mv"
