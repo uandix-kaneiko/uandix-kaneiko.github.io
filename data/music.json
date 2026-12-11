@@ -100,16 +100,6 @@
   ],
   "playlists": [
     {
-      "id": "2026-autumn",
-      "label": "2026 늦가을",
-      "title": "계절 수집",
-      "tracks": [
-        "later-missing-today",
-        "light-stays",
-        "water-light"
-      ]
-    },
-    {
       "id": "2026-winter",
       "label": "2026–27 겨울",
       "title": "고요의 깊이",
@@ -117,6 +107,16 @@
         "seonjaryeong-white",
         "solitary-star",
         "snow-autumn"
+      ]
+    },
+    {
+      "id": "2026-autumn",
+      "label": "2026 늦가을",
+      "title": "계절 수집",
+      "tracks": [
+        "later-missing-today",
+        "light-stays",
+        "water-light"
       ]
     }
   ]
