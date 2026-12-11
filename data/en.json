@@ -404,11 +404,6 @@
     "place": "Seonjaryeong, Daegwallyeong",
     "note": "Winter began on a path roofed by larches."
    },
-   "snow-larch-rows": {
-    "title": "Rows of Silence",
-    "place": "Seonjaryeong, Daegwallyeong",
-    "note": "The trees stood in a line and said nothing."
-   },
    "snow-fog-gesture": {
     "title": "Gestures in the Fog",
     "place": "Seonjaryeong, Daegwallyeong",
@@ -448,6 +443,11 @@
     "title": "Sun over a Sea of Clouds",
     "place": "Seonjaryeong, Daegwallyeong",
     "note": "The winter sun hung over a sea of clouds. It was where the stillness ran deepest."
+   },
+   "snow-forked-path": {
+    "title": "Forked Paths",
+    "place": "Seonjaryeong, Daegwallyeong",
+    "note": "Looking up, snow rested on every branch, and the paths forked into the sky."
    }
   }
  },
