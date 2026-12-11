@@ -509,3 +509,12 @@ html[data-light=dark] .sea4 .now-tag{color:#E7A07F;border-color:#E7A07F}
 .chip-groups{display:grid;gap:22px}
 .chip-group .cg-k{font-size:12.5px;letter-spacing:.06em;color:var(--mute);margin:0 0 10px}
 .chip-group .chips{margin:0}
+
+/* 불러오는 화면 */
+.ld{min-height:58vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.ld p{font-family:"Gowun Batang",serif;font-size:17px;color:var(--mute);margin:0}
+.ld-mark{width:120px;opacity:.75;animation:ldBreath 2.4s ease-in-out infinite}
+html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
+.ld-dots i{font-style:normal;animation:ldDot 1.2s infinite}.ld-dots i:nth-child(2){animation-delay:.2s}.ld-dots i:nth-child(3){animation-delay:.4s}
+@keyframes ldBreath{50%{opacity:.4;transform:translateY(-3px)}}@keyframes ldDot{0%,100%{opacity:.2}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ld-mark,.ld-dots i{animation:none}}

@@ -10,7 +10,7 @@ window.I18N_DICT = {
   "한낮 · 하얀 빛": "Day · white light", "노을 · 따뜻한 빛": "Dusk · warm light", "밤 · 어두운 전시실": "Night · dark gallery",
   "걷고, 머물고, 쓰다": "Walk, Stay, Write", "걷고": "Walk,", "머물고": "Stay,", "쓰다": "Write",
   "걷고, 머물고, 쓰다 · SEASON RECORDS · Kan Eiko": "Walk, Stay, Write · SEASON RECORDS · Kan Eiko",
-  "전시를 준비하고 있어요…": "Preparing the exhibition…",
+  "전시를 준비하고 있어요…": "Preparing the exhibition…", "전시관 문을 여는 중이에요": "Opening the gallery doors",
   /* 음악 재생기 */
   "음악 재생기": "Music player", "MUSIC · 계절의 음악": "MUSIC · Songs of the Season", "계절의 음악": "Songs of the Season",
   "재생 위치": "Position", "이전 곡": "Previous", "다음 곡": "Next", "재생": "Play", "일시정지": "Pause",
