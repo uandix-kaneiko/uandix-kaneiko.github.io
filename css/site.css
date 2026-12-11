@@ -506,3 +506,6 @@ html[data-light=dark] .cat-guide .cat{background:#EFE6D6;border-radius:50%;paddi
 .sea4 .now-tag{border:1px solid #C8714E;color:#B5583A;background:color-mix(in srgb,var(--bg) 70%,transparent)}
 html[data-light=dark] .sea4 .now-tag{color:#E7A07F;border-color:#E7A07F}
 .card .k .wdate{letter-spacing:.04em;opacity:.85}
+.chip-groups{display:grid;gap:22px}
+.chip-group .cg-k{font-size:12.5px;letter-spacing:.06em;color:var(--mute);margin:0 0 10px}
+.chip-group .chips{margin:0}
