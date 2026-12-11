@@ -505,3 +505,4 @@ html[data-light=dark] .cat-guide .cat{background:#EFE6D6;border-radius:50%;paddi
 .sea4 div.on{background:color-mix(in srgb,#C8714E 10%,transparent);border-top-color:#C8714E;padding:12px 14px 14px;border-radius:0 0 12px 12px}
 .sea4 .now-tag{border:1px solid #C8714E;color:#B5583A;background:color-mix(in srgb,var(--bg) 70%,transparent)}
 html[data-light=dark] .sea4 .now-tag{color:#E7A07F;border-color:#E7A07F}
+.card .k .wdate{letter-spacing:.04em;opacity:.85}

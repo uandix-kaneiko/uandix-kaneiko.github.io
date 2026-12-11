@@ -100,7 +100,7 @@
   }
 
   const walkCard = w => `<a class="walk reveal" href="${blog(w.id)}">${w.photo ? pic(w.photo, w.title, { thumb: true }) : '<div class="noimg" aria-hidden="true"></div>'}<div class="in"><div class="k">${esc(w.type || "산행")} · ${esc(w.date)}</div><h3>${esc(w.title)}</h3><p>${w.km ? w.km + "km" : ""}${w.time ? " · " + esc(w.time) : ""}${w.up ? " · 오름 " + w.up + "m" : ""}</p></div></a>`;
-  const writingCard = w => `<a class="card reveal" href="#/literature/${w.id}">${w.photo ? pic(w.photo, "", { thumb: true }) : ""}<div class="k">${esc(w.place || "")}</div><div class="t">${esc(w.title)}${draftTag(w)}</div><div class="x">${esc((w.text || "").split("\n")[0])}…</div></a>`;
+  const writingCard = w => `<a class="card reveal" href="#/literature/${w.id}">${w.photo ? pic(w.photo, "", { thumb: true }) : ""}<div class="k">${esc(w.place || "")}${w.date ? `<span class="wdate"> · ${esc(w.date)}</span>` : ""}</div><div class="t">${esc(w.title)}${draftTag(w)}</div><div class="x">${esc((w.text || "").split("\n")[0])}…</div></a>`;
   const posterHTML = (f, big) => {
     const ph = P(f.poster); const file = ph ? ph.file : f.poster;
     return `<a class="poster ${f.status === "planned" ? "planned" : ""}" href="#/cinema/${f.id}"${big ? ' style="box-shadow:0 50px 90px -30px rgba(0,0,0,.95)"' : ""}>${pic(file, "", { thumb: !big })}<div class="pi"><div class="pk">${big ? "ATELIER KANEIKO PRESENTS" : esc(f.kind)}</div><div><div class="pt">${esc(f.title)}</div>${big ? `<div class="en" style="font-size:19px;margin-top:8px">${esc(f.en || "")}</div><div style="font-size:12px;letter-spacing:.12em;margin-top:18px;opacity:.85">${esc(fmtDate(f.date))} · ${esc(f.place || "")}</div>` : `<div style="font-size:11px;letter-spacing:.14em;margin-top:6px;color:${f.status === "planned" ? "#dca06a" : "#e4dccf"}">${f.status === "planned" ? "제작 예정" : esc(fmtDate(f.date))}</div>`}</div></div></a>`;
@@ -234,25 +234,27 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
   }
 
   /* ── 3. 문학 전시실 ── */
+  const wkey = w => (w.date || "").split(".").map(x => x.trim().padStart(2, "0")).join("");
+  const WS = () => D.writings.map((w, i) => [w, i]).sort((a, b) => wkey(b[0]).localeCompare(wkey(a[0])) || a[1] - b[1]).map(x => x[0]);
   function literature() {
     setExColors(current());
     const b = D.site.artist.book;
     document.title = "문학 전시실 · ATELIER KANEIKO";
-    return roomTitle("03", "LITERATURE", "문학 전시실", "시와 산문, 그리고 첫 산문시집. 각 작품은 그 문장이 태어난 자리의 사진과 나란히 걸립니다.")
+    return roomTitle("03", "LITERATURE", "문학 전시실", "시와 산문, 그리고 첫 산문시집. 각 작품은 그 문장이 태어난 자리의 사진과 나란히 걸립니다. 최근에 쓴 글부터 걸었습니다.")
+      + `<section class="band"><div class="wrap">${head("시와 산문", "Poems & Prose", `<span class="mute" style="font-size:14px">${D.writings.length}편</span>`)}<div class="cards">${WS().map(writingCard).join("")}</div>
+${D.writings.some(w => w.sample) ? '<p class="notice">‘샘플 글’ 표시가 붙은 작품은 자리를 잡기 위한 예시입니다. 실제 글로 바꾸면 표시가 사라집니다.</p>' : ""}</div></section>`
       + `<section class="book-band" id="book"><div class="wrap two">
   <div class="cover-book reveal"><div class="k" style="color:#65574a">${esc(b.kind)}</div><div><div class="t">닿을 수 없는<br>계절</div><div class="s">평행선의 연대</div></div><div style="font-family:var(--serif)">${esc(D.site.author)}</div></div>
   <div class="reveal"><div class="k" style="color:inherit;opacity:.75">THE BOOK · 아홉 개의 정거장</div>
     ${b.about.map(t => `<p class="serif" style="font-size:18px;line-height:1.95;margin:18px 0 0">${esc(t)}</p>`).join("")}
     <ol class="stops">${b.stops.map((s, i) => `<li><span>${String(i + 1).padStart(2, "0")}</span>${esc(s)}</li>`).join("")}<li style="opacity:.75"><span>끝</span>${esc(b.end)}</li></ol>
-  </div></div></section>
-<section class="band"><div class="wrap">${head("시와 산문", "Poems & Prose", `<span class="mute" style="font-size:14px">${D.writings.length}편</span>`)}<div class="cards">${D.writings.map(writingCard).join("")}</div>
-${D.writings.some(w => w.sample) ? '<p class="notice">‘샘플 글’ 표시가 붙은 작품은 자리를 잡기 위한 예시입니다. 실제 글로 바꾸면 표시가 사라집니다.</p>' : ""}</div></section>`;
+  </div></div></section>`;
   }
 
   function writingView(id) {
     const w = W(id); if (!w) return literature();
     setExColors(null);
-    const i = D.writings.indexOf(w), prev = D.writings[i - 1], next = D.writings[i + 1];
+    const L = WS(), i = L.indexOf(w), prev = L[i - 1], next = L[i + 1];
     const p = D.photos.photos.find(x => x.writing === w.id);
     const wk = w.walk && WK(w.walk), song = p && p.song && T(p.song);
     document.title = `${w.title} · 문학 전시실 · ATELIER KANEIKO`;
