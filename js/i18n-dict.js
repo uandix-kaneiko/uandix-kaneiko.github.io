@@ -79,10 +79,17 @@ window.I18N_DICT = {
   "연도": "Year", "전체": "All", "주제별로 보기": "By theme", "상영작": "Films",
   "전시 정보를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.": "Couldn't load the exhibition. Please refresh in a moment.",
   /* 이 전시관을 만들며 */
-  "MAKING · 이 전시관을 만들며": "MAKING · Making this gallery"
+  "MAKING · 이 전시관을 만들며": "MAKING · Making this gallery",
+  "어서 오세요.": "Welcome.", "천천히 둘러보세요.": "Take your time.",
+  "여기 한 줄 남겨 주시면": "Leave a line here,", "작가에게 전해 드릴게요.": "and I'll pass it to the artist.",
+  "길을 잃으셨나요?": "Lost your way?", "등불 들고 입구까지 모셔다 드릴게요.": "I'll light the way back to the entrance.", "입구로 →": "To the entrance →",
+  "새로 걸림": "Newly hung", "제1부 먼저 보기 →": "See Part 1 first →", "눈 덮인 숲과 능선, 지나온 가을": "Snowy forests and ridges, and the autumn behind us",
+  "시와 산문, 그리고 첫 산문시집. 각 작품은 그 문장이 태어난 자리의 사진과 나란히 걸립니다. 최근에 쓴 글부터 걸었습니다.": "Poems and prose, and a first book of prose poems. Each piece hangs beside a photograph of the place where its words were born. The most recent pieces come first."
 };
 /* 숫자·이름이 섞인 문구는 규칙으로 바꿉니다 (위에서부터 차례로) */
 window.I18N_RULES = [
+  [/^(Winter |겨울 )제(\d+)부 · Part \2/, "Winter Part $2"],
+  [/^계절 기획전에서 고른 (\d+)점을 (.+?) 개의 장으로 나누어 걸었습니다\..*$/, "$1 works chosen from the seasonal exhibitions, hung in chapters. Open any work full screen, and follow it to the writings, songs and walks from the same day."],
   [/^제(\d+)부 · Part \1/, "Part $1"],
   [/제(\d+)부/g, "Part $1"],
   [/전시 구성 · (\d+)부/, "Layout · $1 parts"],

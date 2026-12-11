@@ -131,10 +131,13 @@
    "period": "December 2026 – February 2027",
    "title": "The Depth of Stillness",
    "en": "고요의 깊이",
-   "subtitle": "Opening soon · snow-covered ridges and the silence of winter",
-   "intro": "Records of winter mountains and paths will hang here once they are gathered.",
+   "subtitle": "Snow-covered ridges and the silence of winter",
+   "intro": "At the end of the year, I gathered the stillness I met on snowy mountains and paths: a forest where sound disappeared, rime shaped by the wind, and a winter sun over a sea of clouds. As winter deepens, I will hang more scenes here one by one.",
    "colors": {
     "season": "Winter · Warm Gray"
+   },
+   "cover": {
+    "caption": "Flowers Shaped by Wind, Seonjaryeong, December 2026"
    }
   }
  },
@@ -175,6 +178,14 @@
     "poem": "The leaves had fallen,\nyet the forest still remembered autumn.",
     "text": "Autumn was leaving, yet the forest still held it.\nFallen leaves underfoot, old stone steps, the end of a season seeping through bare branches.\nWalking that path slowly, I recorded the beauty of things fading away.",
     "toneLabel": "Final chapter"
+   },
+   "snow-ridge": {
+    "title": "Where the Snow Rests",
+    "en": "눈이 머문 능선",
+    "pre": "Winter ",
+    "toneLabel": "First chapter",
+    "poem": "The snow erased the path,\nand the trees, standing where they were,\nshowed me the way to go.",
+    "text": "From Daegwallyeong to Seonjaryeong, snow that fell overnight had covered the forest.\nPast the grey larch woods, the sky opened into deep blue as I reached the ridge.\nWalking among rime shaped by the wind, I recorded the stillness of a place where sound had disappeared."
    }
   },
   "categories": {
@@ -387,6 +398,56 @@
     "en": "소나무로 가는 오솔길",
     "place": "Bukhansan Huingureum-gil",
     "note": "Following the sound of leaves underfoot, I reached the green pines."
+   },
+   "snow-larch-tunnel": {
+    "title": "Stepping In",
+    "place": "Seonjaryeong, Daegwallyeong",
+    "note": "Winter began on a path roofed by larches."
+   },
+   "snow-larch-rows": {
+    "title": "Rows of Silence",
+    "place": "Seonjaryeong, Daegwallyeong",
+    "note": "The trees stood in a line and said nothing."
+   },
+   "snow-fog-gesture": {
+    "title": "Gestures in the Fog",
+    "place": "Seonjaryeong, Daegwallyeong",
+    "note": "Bent branches stood in the fog, each with its own gesture."
+   },
+   "snow-small-person": {
+    "title": "A Small Figure, a Great Forest",
+    "place": "Seonjaryeong, Daegwallyeong",
+    "note": "Beneath snow-laden spruces, a person passed by, small."
+   },
+   "snow-sky-window": {
+    "title": "A Window to the Sky",
+    "place": "Seonjaryeong, Daegwallyeong",
+    "note": "Between white branches, blue sky opened like a window."
+   },
+   "snow-sky-opens": {
+    "title": "The Sky Opens",
+    "place": "Seonjaryeong, Daegwallyeong",
+    "note": "When the clouds cleared above the forest, winter light poured down."
+   },
+   "snow-rime-flower": {
+    "title": "Flowers Shaped by Wind",
+    "place": "Seonjaryeong, Daegwallyeong",
+    "note": "Wherever the wind had passed, white flowers were blooming."
+   },
+   "snow-blue-path": {
+    "title": "Blue at the End of the Path",
+    "place": "Seonjaryeong, Daegwallyeong",
+    "note": "At the end of the rime-covered path, the sky was at its deepest."
+   },
+   "snow-windmills": {
+    "title": "Windmills on the Ridge",
+    "place": "Seonjaryeong, Daegwallyeong",
+    "note": "Above the snowy ridge, the windmills turned slowly."
+   },
+   "snow-sun-cloudsea": {
+    "title": "Sun over a Sea of Clouds",
+    "place": "Seonjaryeong, Daegwallyeong",
+    "note": "The winter sun hung over a sea of clouds. It was where the stillness ran deepest."
    }
   }
  },
@@ -495,6 +556,13 @@
    "region": "Seoul",
    "course": "Bukhansan Dulle-gil Section 3, Huingureum-gil",
    "lede": "On the first Saturday of December, on a trail I thought had lost all its leaves, I met an autumn that had not yet left."
+  },
+  "seonjaryeong": {
+   "title": "Seonjaryeong, where the snow rests",
+   "type": "Hike",
+   "region": "Gangwon",
+   "course": "Daegwallyeong Rest Area – Saebong – Seonjaryeong (Baekdudaegan section)",
+   "lede": "From snow-covered Daegwallyeong to Seonjaryeong: through a grey forest to a ridge under blue sky."
   }
  },
  "music": {
@@ -622,6 +690,16 @@
   "among-tall-trees": {
    "title": "Among the Tall Trees",
    "place": "Huingureum-gil, Bukhansan"
+  },
+  "where-snow-rests": {
+   "title": "Where the Snow Rests",
+   "place": "Seonjaryeong, Daegwallyeong",
+   "text": "Snow that fell through the night\ncovered every sound in the forest\n\nEach branch carried its white weight\nand no one hurried\n\nI slowed my steps too\nand breathed, slowly,\nas deep as the stillness"
+  },
+  "wind-flower": {
+   "title": "Flowers Shaped by Wind",
+   "place": "Seonjaryeong, Daegwallyeong",
+   "text": "On the winter ridge where every flower had fallen\nwherever the wind had passed\nwhite flowers were blooming\n\nNot frozen, they seemed to say,\nbut choosing to stay a while\n\nUnder the blue sky\nI looked at those flowers for a long time"
   }
  }
 }
