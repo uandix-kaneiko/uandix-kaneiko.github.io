@@ -532,3 +532,4 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 .viewer .nav-btn{display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:0}
 .viewer .nav-btn svg{display:block}
 @media(max-width:700px){.viewer .nav-btn{display:none}}
+.chip-group.past .pchip[style*="--c"]{border-color:var(--line);background:color-mix(in srgb,var(--ink) 3%,transparent);color:color-mix(in srgb,var(--ink) 72%,transparent)}
