@@ -529,3 +529,6 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 .ns-card .bt{display:flex;gap:10px}.ns-card .bt a{flex:1;text-align:center;padding:11px;border-radius:999px;font-size:14px;text-decoration:none}
 .ns-card .bt a:first-child{background:#C8714E;color:#fff}.ns-card .bt a:nth-child(2){border:1px solid rgba(243,238,230,.5);color:#F3EEE6}
 .enow .ns-card{padding:0!important}.ns-card>img{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important}
+.viewer .nav-btn{display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:0}
+.viewer .nav-btn svg{display:block}
+@media(max-width:700px){.viewer .nav-btn{display:none}}
