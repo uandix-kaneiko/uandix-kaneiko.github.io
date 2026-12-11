@@ -126,7 +126,13 @@
   <div class="esr">SEASON RECORDS</div>
   <div class="edots" aria-hidden="true">${(L.seasons || []).map(s => `<i style="background:${s[2]}"></i>`).join("")}</div>
   <p class="eslogan">${esc(L.tagline || "")}<span class="en">${esc(L.en || "")}</span></p>
-  <div class="enow"><div class="enow-info"><span class="k">지금 열린 전시</span><b>${esc(ex.label)} 「${esc(ex.title)}」</b>${(() => { const np = (D.photos.parts || []).find(pt => isNew(pt) && (ex.parts || []).includes(pt.id)); return np ? `<a class="enew" href="#/exhibition" onclick="setTimeout(function(){var t=document.getElementById('part-${np.id}');if(t)t.scrollIntoView({behavior:'smooth'});},700)"><i aria-hidden="true"></i>새로 걸림 — 제${np.no}부 「${esc(np.title)}」 →</a>` : ""; })()}</div><div class="enow-cta"><a class="ebtn ebtn-solid" href="#/exhibition">전시 입장 <span aria-hidden="true">→</span></a></div></div>
+  ${(() => { const today = new Date().toISOString().slice(0, 10), ns = ex.newSeasonUntil && today <= ex.newSeasonUntil, cv = ex.cover && P(ex.cover.photo), sg = ex.song && T(ex.song), nw = (ex.works || []).length, nwr = (ex.writings || []).length;
+    if (!ns) return `<div class="enow"><div class="enow-info"><span class="k">지금 열린 전시</span><b>${esc(ex.label)} 「${esc(ex.title)}」</b>${(() => { const np = (D.photos.parts || []).find(pt => isNew(pt) && (ex.parts || []).includes(pt.id)); return np ? `<a class="enew" href="#/exhibition" onclick="setTimeout(function(){var t=document.getElementById('part-${np.id}');if(t)t.scrollIntoView({behavior:'smooth'});},700)"><i aria-hidden="true"></i>새로 걸림 — 제${np.no}부 「${esc(np.title)}」 →</a>` : ""; })()}</div><div class="enow-cta"><a class="ebtn ebtn-solid" href="#/exhibition">전시 입장 <span aria-hidden="true">→</span></a></div></div>`;
+    const md = (ex.opened || "").split("-");
+    return `<div class="enow ns"><div class="enow-info"><span class="k">지금 열린 전시</span><b>${esc(ex.label)} 「${esc(ex.title)}」</b></div>
+    <div class="ns-card">${cv ? pic(cv.file, cv.title, { eager: true }) : ""}<div class="in"><div class="k">NEW SEASON${md.length === 3 ? ` · ${+md[1]}월 ${+md[2]}일부터` : ""}</div><h3>${esc(ex.season)} 전시 「${esc(ex.title)}」가 문을 열었어요</h3><p>${esc(ex.newSeasonLine || ex.subtitle || "")}</p>
+    <ul>${nw ? `<li>사진 ${nw}점</li>` : ""}${nwr ? `<li>시 ${nwr}편</li>` : ""}${sg ? `<li>새 노래 「${esc(sg.title)}」</li>` : ""}</ul>
+    <div class="bt"><a href="#/exhibition">전시 입장 →</a>${sg ? `<a href="#/music/${sg.id}">타이틀곡 듣기</a>` : ""}</div></div></div></div>`; })()}
   <div class="cat-guide cg-entr"><img src="brand/cats/main.png" alt="" aria-hidden="true" class="cat"><p class="say">어서 오세요.<br>천천히 둘러보세요.</p></div>
   <a class="escroll" href="#intro" aria-label="입구 안내문으로">입구 안내문 ↓</a>
 </div></section>

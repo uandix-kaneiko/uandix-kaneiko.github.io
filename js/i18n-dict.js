@@ -84,10 +84,12 @@ window.I18N_DICT = {
   "여기 한 줄 남겨 주시면": "Leave a line here,", "작가에게 전해 드릴게요.": "and I'll pass it to the artist.",
   "길을 잃으셨나요?": "Lost your way?", "등불 들고 입구까지 모셔다 드릴게요.": "I'll light the way back to the entrance.", "입구로 →": "To the entrance →",
   "새로 걸림": "Newly hung", "제1부 먼저 보기 →": "See Part 1 first →", "눈 덮인 숲과 능선, 지나온 가을": "Snowy forests and ridges, and the autumn behind us",
-  "시와 산문, 그리고 첫 산문시집. 각 작품은 그 문장이 태어난 자리의 사진과 나란히 걸립니다. 최근에 쓴 글부터 걸었습니다.": "Poems and prose, and a first book of prose poems. Each piece hangs beside a photograph of the place where its words were born. The most recent pieces come first."
+  "시와 산문, 그리고 첫 산문시집. 각 작품은 그 문장이 태어난 자리의 사진과 나란히 걸립니다. 최근에 쓴 글부터 걸었습니다.": "Poems and prose, and a first book of prose poems. Each piece hangs beside a photograph of the place where its words were born. The most recent pieces come first.",
+  "눈 덮인 산과 길에서 만난 고요를 모았습니다.": "Stillness gathered on snowy mountains and paths.", "타이틀곡 듣기": "Listen to the title song", "전시 입장 →": "Enter the exhibition →"
 };
 /* 숫자·이름이 섞인 문구는 규칙으로 바꿉니다 (위에서부터 차례로) */
 window.I18N_RULES = [
+  [/^NEW SEASON · (\d+)월 (\d+)일부터$/, "NEW SEASON · from $1/$2"], [/^(.+) 전시 「(.+?)」가 문을 열었어요$/, "The $1 exhibition “$2” is now open"], [/^새 노래 「(.+?)」$/, "New song “$1”"],
   [/^(Winter |겨울 )제(\d+)부 · Part \2/, "Winter Part $2"],
   [/^계절 기획전에서 고른 (\d+)점을 (.+?) 개의 장으로 나누어 걸었습니다\..*$/, "$1 works chosen from the seasonal exhibitions, hung in chapters. Open any work full screen, and follow it to the writings, songs and walks from the same day."],
   [/^제(\d+)부 · Part \1/, "Part $1"],

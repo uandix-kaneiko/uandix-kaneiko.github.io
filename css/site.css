@@ -518,3 +518,14 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 .ld-dots i{font-style:normal;animation:ldDot 1.2s infinite}.ld-dots i:nth-child(2){animation-delay:.2s}.ld-dots i:nth-child(3){animation-delay:.4s}
 @keyframes ldBreath{50%{opacity:.4;transform:translateY(-3px)}}@keyframes ldDot{0%,100%{opacity:.2}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.ld-mark,.ld-dots i{animation:none}}
+
+/* 새 계절 안내 카드 */
+.enow.ns{flex-direction:column;align-items:center}
+.ns-card{margin:22px auto 4px;width:100%;max-width:560px;border-radius:16px;overflow:hidden;background:#3F3B37;color:#F3EEE6;text-align:left;box-shadow:0 10px 30px rgba(40,30,20,.18)}
+.ns-card img{display:block;width:100%;height:170px;object-fit:cover;object-position:50% 40%;border-radius:0;box-shadow:none;margin:0}
+.ns-card .in{padding:18px 20px 20px}.ns-card .k{font-size:11.5px;letter-spacing:.14em;color:#E7B590}
+.ns-card h3{font-family:"Gowun Batang",serif;font-weight:400;font-size:clamp(20px,2.4vw,24px);line-height:1.45;margin:6px 0 4px;color:#F7F2EA}.ns-card p{margin:0;font-size:13.5px;opacity:.85;line-height:1.7}
+.ns-card ul{list-style:none;padding:0;margin:12px 0 16px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;opacity:.9}.ns-card li::before{content:"·";margin-right:6px;color:#E7B590}
+.ns-card .bt{display:flex;gap:10px}.ns-card .bt a{flex:1;text-align:center;padding:11px;border-radius:999px;font-size:14px;text-decoration:none}
+.ns-card .bt a:first-child{background:#C8714E;color:#fff}.ns-card .bt a:nth-child(2){border:1px solid rgba(243,238,230,.5);color:#F3EEE6}
+.enow .ns-card{padding:0!important}.ns-card>img{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important}
