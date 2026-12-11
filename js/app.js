@@ -136,7 +136,7 @@
     <div><h2 class="serif">ATELIER KANEIKO</h2><p class="serif">ATELIER KANEIKO는 제가 걸은 길을 사진으로, 머문 순간을 문장으로, 남은 여운을 음악으로 기록해 두는 작은 디지털 전시관입니다. 산과 길을 걸으며 계절을 모으고, 멈춘 자리에서 사진을 찍고, 그 앞에서 떠오른 문장과 노래를 적어 두었습니다. 사진 · 문학 · 음악 · 영상, 네 개의 방이 하나의 계절을 함께 들려줍니다.</p></div>
     <dl class="mean">${(L.meaning || []).map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
   </div>
-  <div class="sea4">${(L.seasons || []).map(([s, n, c, m]) => `<div style="--c:${c}"${ex.colors && ex.colors.season && ex.colors.season.startsWith(s) ? ' class="on"' : ""}><b>${esc(s)}</b><span>${esc(n)}</span><em>${esc(m)}</em>${ex.colors && ex.colors.season && ex.colors.season.startsWith(s) ? '<small>지금 전시 중</small>' : ""}</div>`).join("")}</div>
+  <div class="sea4">${(L.seasons || []).map(([s, n, c, m]) => `<div style="--c:${c}"${ex.colors && ex.colors.season && ex.colors.season.startsWith(s) ? ' class="on"' : ""}><b>${esc(s)}</b><span>${esc(n)}</span><em>${esc(m)}</em>${ex.colors && ex.colors.season && ex.colors.season.startsWith(s) ? '<a class="now-tag" href="#/exhibition"><i aria-hidden="true"></i>지금 전시 중</a>' : ""}</div>`).join("")}</div>
 </div></section>
 <section class="hero"><div class="wrap">
   <div class="reveal in">
