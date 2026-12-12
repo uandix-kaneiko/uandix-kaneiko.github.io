@@ -186,6 +186,14 @@
     "toneLabel": "First chapter",
     "poem": "The snow erased the path,\nand the trees, standing where they were,\nshowed me the way to go.",
     "text": "From Daegwallyeong to Seonjaryeong, snow that fell overnight had covered the forest.\nPast the grey larch woods, the sky opened into deep blue as I reached the ridge.\nWalking among rime shaped by the wind, I recorded the stillness of a place where sound had disappeared."
+   },
+   "fog-clearing": {
+    "title": "Where the Fog Lifts",
+    "en": "안개가 걷히는 자리",
+    "pre": "Winter ",
+    "toneLabel": "Second chapter",
+    "poem": "The fog did not hurry.\nOne tree, one branch at a time,\nit slowly gave each form back.",
+    "text": "On the morning climb from Yanggudumijae to Taegisan, the forest lay deep in fog.\nFrosted trees appeared one by one, and the sky brightened as I climbed.\nOn the ridge where the fog had lifted, I met a sea of clouds and the windmills."
    }
   },
   "categories": {
@@ -448,6 +456,56 @@
     "title": "Forked Paths",
     "place": "Seonjaryeong, Daegwallyeong",
     "note": "Looking up, snow rested on every branch, and the paths forked into the sky."
+   },
+   "fog-dawn-fog": {
+    "title": "Dawn Seeping into Fog",
+    "place": "Taegisan, Hoengseong",
+    "note": "Beyond the fog, the dawn light spread faintly."
+   },
+   "fog-fog-forest": {
+    "title": "Forest of Fog",
+    "place": "Taegisan, Hoengseong",
+    "note": "Frosted trees stood layer upon layer in the fog."
+   },
+   "fog-roadside-tree": {
+    "title": "A Frosted Tree by the Road",
+    "place": "Taegisan, Hoengseong",
+    "note": "A great tree by the road was the first to emerge from the fog."
+   },
+   "fog-drooping": {
+    "title": "Drooping Branches",
+    "place": "Taegisan, Hoengseong",
+    "note": "Branches bearing the weight of frost hung low."
+   },
+   "fog-blue-path": {
+    "title": "The Blue Path",
+    "place": "Taegisan, Hoengseong",
+    "note": "As the fog thinned, the path turned blue."
+   },
+   "fog-forest-sky": {
+    "title": "The Sky the Forest Opened",
+    "place": "Taegisan, Hoengseong",
+    "note": "In the middle of the frosted forest, the sky opened in a circle."
+   },
+   "fog-rime-coral": {
+    "title": "Coral Grown by the Wind",
+    "place": "Taegisan, Hoengseong",
+    "note": "Wherever the wind passed, frost bloomed like coral."
+   },
+   "fog-windmill-frost": {
+    "title": "Windmills and the Frosted Wood",
+    "place": "Taegisan, Hoengseong",
+    "note": "Beyond the frosted wood, the windmills turned slowly."
+   },
+   "fog-windmill-cloudsea": {
+    "title": "Windmills over a Sea of Clouds",
+    "place": "Taegisan, Hoengseong",
+    "note": "Where the fog lifted, a sea of clouds spread out."
+   },
+   "fog-larch-row": {
+    "title": "Frost Lined Up Beneath the Sky",
+    "place": "Taegisan, Hoengseong",
+    "note": "Frost-covered larches stood side by side under the blue sky."
    }
   }
  },
@@ -563,6 +621,13 @@
    "region": "Gangwon",
    "course": "Daegwallyeong Rest Area – Saebong – Seonjaryeong (Baekdudaegan section)",
    "lede": "From snow-covered Daegwallyeong to Seonjaryeong: through a grey forest to a ridge under blue sky."
+  },
+  "taegisan": {
+   "title": "Taegisan, where the fog lifts",
+   "type": "Hike",
+   "region": "Gangwon",
+   "course": "Yanggudumijae – forest road – Taegisan summit stone (1,261 m)",
+   "lede": "Through a frosted forest deep in fog, to a ridge where the sky opened over a sea of clouds."
   }
  },
  "music": {
@@ -700,6 +765,16 @@
    "title": "Flowers Shaped by Wind",
    "place": "Seonjaryeong, Daegwallyeong",
    "text": "On the winter ridge where every flower had fallen\nwherever the wind had passed\nwhite flowers were blooming\n\nNot frozen, they seemed to say,\nbut choosing to stay a while\n\nUnder the blue sky\nI looked at those flowers for a long time"
+  },
+  "where-fog-lifts": {
+   "title": "Where the Fog Lifts",
+   "place": "Taegisan, Hoengseong",
+   "text": "The fog did not hurry\nOne tree, one branch at a time\nit slowly gave each form back\n\nI walked at that slow pace\nThe path I could not see\nopened white, one step at a time\n\nWhen the sky finally appeared\nI knew\nit was not only the fog that was lifting"
+  },
+  "windmill-quiet": {
+   "title": "Windmills",
+   "place": "Taegisan, Hoengseong",
+   "text": "Above a sea of clouds\na few windmills stand\n\nWhen the wind comes, they turn\nWhen the wind rests, they rest too\n\nThe quiet diligence\nof things that never force a turn\n\nToday, I too\nwanted to stand like that"
   }
  }
 }

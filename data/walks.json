@@ -1,5 +1,21 @@
 [
   {
+    "id": "taegisan",
+    "title": "태기산, 안개가 걷히는 자리",
+    "type": "등산",
+    "date": "2026.12.12",
+    "dateLabel": null,
+    "region": "강원",
+    "km": 9.52,
+    "time": "4시간 11분",
+    "up": 387,
+    "top": null,
+    "course": "양구두미재 – 임도 – 태기산 정상석(1,261m)",
+    "lede": "안개에 잠긴 서리 숲을 지나, 하늘이 열린 능선에서 구름 바다를 만났다.",
+    "photo": "tg06-forest-sky",
+    "exhibition": "2026-winter"
+  },
+  {
     "id": "seonjaryeong",
     "title": "선자령, 눈이 머문 능선",
     "type": "등산",

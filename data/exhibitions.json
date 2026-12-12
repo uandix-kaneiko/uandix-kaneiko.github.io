@@ -132,14 +132,27 @@
       "snow-rime-flower",
       "snow-blue-path",
       "snow-windmills",
-      "snow-sun-cloudsea"
+      "snow-sun-cloudsea",
+      "fog-dawn-fog",
+      "fog-fog-forest",
+      "fog-roadside-tree",
+      "fog-drooping",
+      "fog-blue-path",
+      "fog-forest-sky",
+      "fog-rime-coral",
+      "fog-larch-row",
+      "fog-windmill-frost",
+      "fog-windmill-cloudsea"
     ],
     "writings": [
       "where-snow-rests",
-      "wind-flower"
+      "wind-flower",
+      "where-fog-lifts",
+      "windmill-quiet"
     ],
     "walks": [
-      "seonjaryeong"
+      "seonjaryeong",
+      "taegisan"
     ],
     "travel": [],
     "song": "seonjaryeong-white",
@@ -149,7 +162,8 @@
       "solitary-star-mv"
     ],
     "parts": [
-      "snow-ridge"
+      "snow-ridge",
+      "fog-clearing"
     ],
     "opened": "2026-12-11",
     "newSeasonUntil": "2027-01-01",
