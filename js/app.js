@@ -107,6 +107,19 @@
   };
 
   /* ── 1. 메인 전시실 ── */
+  const ymd = d => (d || "").replace(/[^0-9.]/g, "").split(".").filter(Boolean).map((x, i) => i ? x.padStart(2, "0") : x).join("");
+  function latestStrip() {
+    const it = [];
+    D.walks.forEach(w => it.push({ d: ymd(w.date), k: "산행 기록", t: w.title, img: w.photo, href: `/trail/#${w.id}` }));
+    D.writings.forEach(w => it.push({ d: ymd(w.date), k: "시", t: w.title, img: w.photo, href: `#/literature/${w.id}` }));
+    D.music.tracks.forEach(t => it.push({ d: ymd(t.date), k: "노래", t: t.title, img: t.cover, href: `#/music/${t.id}` }));
+    (D.photos.parts || []).filter(isNew).forEach(pt => { const f = D.photos.photos.find(p => p.part === pt.id); it.push({ d: ymd(f && f.date && f.date.replace(/-/g, ".")), k: "사진 " + (pt.pre || "") + "제" + pt.no + "부", t: pt.title, img: f && f.file, href: `#/photo` , part: pt.id }); });
+    const seen = new Set(), L = it.filter(x => x.d).sort((a, b) => b.d.localeCompare(a.d)).slice(0, 6);
+    L.forEach(x => { if (seen.has(x.img)) { const alt = D.photos.photos.find(p => ymd((p.date || "").replace(/-/g, ".")) === x.d && !seen.has(p.file)); if (alt) x.img = alt.file; } seen.add(x.img); });
+    if (!L.length) return "";
+    const md = d => d.length >= 8 ? `${+d.slice(4, 6)}.${+d.slice(6, 8)}` : "";
+    return `<div class="latest"><div class="lt-h"><span class="k">새로 걸린 것</span><small>옆으로 넘겨 보세요 →</small></div><div class="lt-row">${L.map(x => `<a class="lt" href="${x.href}"${x.part ? ` onclick="setTimeout(function(){var t=document.getElementById('part-${x.part}');if(t)t.scrollIntoView({behavior:'smooth'});},700)"` : ""}>${x.img ? pic(x.img, x.t, { thumb: true }) : "<i></i>"}<span class="lk">${esc(x.k)} · ${md(x.d)}</span><b>${esc(x.t)}</b></a>`).join("")}</div></div>`;
+  }
   function home() {
     const ex = current(); setExColors(ex);
     const theme = T(D.site.themeSong), cover = ex.cover && P(ex.cover.photo);
@@ -134,16 +147,28 @@
     <ul>${nw ? `<li>사진 ${nw}점</li>` : ""}${nwr ? `<li>시 ${nwr}편</li>` : ""}${sg ? `<li>새 노래 「${esc(sg.title)}」</li>` : ""}</ul>
     <div class="bt"><a href="#/exhibition">전시 입장 →</a>${sg ? `<a href="#/music/${sg.id}">타이틀곡 듣기</a>` : ""}</div></div></div></div>`; })()}
   <div class="cat-guide cg-entr"><img src="brand/cats/main.png" alt="" aria-hidden="true" class="cat"><p class="say">어서 오세요.<br>천천히 둘러보세요.</p></div>
-  <a class="escroll" href="#intro" aria-label="입구 안내문으로">입구 안내문 ↓</a>
+  ${latestStrip()}
+  <a class="escroll" href="#rooms" aria-label="전시실 안내로">전시실 둘러보기 ↓</a>
 </div></section>
-<section class="intro" id="intro"><div class="wrap">
-  <div class="k">입구 안내문 · ABOUT THE GALLERY</div>
+<section class="band tight" id="rooms"><div class="wrap">
+  ${head("전시실 안내", "Floor Guide", `<p class="mute" style="margin:0;font-size:14px">사진 · 문학 · 음악 · 능선 위의 계절 · 작가의 방 · 머문 흔적${past.length ? " · 지난 전시" : ""}</p>`)}
+  <div class="rooms">
+    <a class="room s4 reveal" href="#/photo">${pic(pRoom.file, pRoom.title)}<div class="in"><div class="k">PHOTOGRAPHY · 사진 전시실</div><h3>눈 덮인 숲과 능선, 지나온 가을</h3><p>${photos.filter(p => p.no).length}점의 작품 · ${["","한","두","세","네","다섯","여섯","일곱","여덟"][D.photos.parts.length] || D.photos.parts.length} 개의 장 · 작가 노트와 함께</p><span class="go">입장 →</span></div></a>
+    <a class="room s2 reveal" href="#/literature"><div class="in"><div class="k">LITERATURE · 문학 전시실</div><h3 class="serif" style="line-height:1.6">《닿을 수 없는 계절》<br>그리고 시 ${D.writings.length}편</h3><span class="go">읽기 →</span></div></a>
+    <a class="room s2 dark reveal" href="#/music"><div class="in"><div class="k">MUSIC · 음악 전시실</div><div class="music">${theme ? pic(theme.cover, "", { thumb: true }) : ""}<div><h3 style="font-size:19px">${esc(theme ? theme.title : "")}</h3><p>${tracks.length}곡 · 계절의 재생목록</p></div></div><span class="go">듣기 →</span></div></a>
+    <a class="room s3 reveal" href="/trail/">${tr ? pic(tr.photo, tr.title, { thumb: true, style: "height:200px" }) : ""}<div class="in" style="position:relative"><img class="hwalker" src="brand/walker-${(m => m <= 2 || m === 12 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "autumn")(new Date().getMonth() + 1)}.svg?v=20261203c" alt="" aria-hidden="true"><div class="k">TRAIL · 능선 위의 계절</div><h3>산행 ${D.walks.length}회 · ${km.toFixed(1)}km</h3><p>${D.travel.length ? D.travel.map(t => esc(t.title)).join(" · ") + ", 그리고 산행 기록" : "산과 둘레길, 걸어서 닿은 계절의 기록"}</p><span class="go">산행 블로그로 →</span></div></a>
+    <a class="room s2 reveal" href="#/about"><div class="in"><div class="k">ABOUT · 작가의 방</div><h3>${esc(D.site.author)}</h3><p>숫자를 다루던 손으로 문장을 기록합니다. 사진과 시, 음악을 잇는 이야기.</p><span class="go">만나기 →</span></div></a>
+    <a class="room ${past.length ? "s2" : "s4"} reveal traces-room" href="#/traces"><div class="in"><div class="k">TRACES · 머문 흔적</div><h3 class="serif" style="line-height:1.5">어떤 풍경 앞에서<br>잠시 멈추셨나요?</h3><p>마음에 남은 순간을 한 줄 남겨 주세요.</p><span class="go">한 줄 남기기 →</span></div><img class="trsit" src="brand/sitter-${(m => m <= 2 || m === 12 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "autumn")(new Date().getMonth() + 1)}.svg?v=20261203c" alt="" aria-hidden="true"></a>
+    ${past.length ? `<a class="room s2 line reveal" href="#/archive"><div class="in"><div class="k">ARCHIVE · 지난 전시</div><h3>${past.map(e => `${esc(e.label)} 「${esc(e.title)}」`).join(" · ") || "지난 전시"}</h3><p>${past.length ? "연도별·주제별로 다시 보기" : "지금 전시가 끝나면 이곳에 걸립니다"}</p><span class="go">보관실로 →</span></div></a>` : ""}
+  </div>
+</div></section>
+<section class="intro" id="intro"><div class="wrap"><details class="intro-more"><summary><span class="k">입구 안내문 · ABOUT THE GALLERY</span><span class="more">ATELIER KANEIKO와 사계절 이야기 <em>펼쳐 보기 ↓</em></span></summary>
   <div class="intro-grid">
     <div><h2 class="serif">ATELIER KANEIKO</h2><p class="serif">ATELIER KANEIKO는 제가 걸은 길을 사진으로, 머문 순간을 문장으로, 남은 여운을 음악으로 기록해 두는 작은 디지털 전시관입니다. 산과 길을 걸으며 계절을 모으고, 멈춘 자리에서 사진을 찍고, 그 앞에서 떠오른 문장과 노래를 적어 두었습니다. 사진 · 문학 · 음악 · 영상, 네 개의 방이 하나의 계절을 함께 들려줍니다.</p></div>
     <dl class="mean">${(L.meaning || []).map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
   </div>
   <div class="sea4">${(L.seasons || []).map(([s, n, c, m]) => `<div style="--c:${c}"${ex.colors && ex.colors.season && ex.colors.season.startsWith(s) ? ' class="on"' : ""}><b>${esc(s)}</b><span>${esc(n)}</span><em>${esc(m)}</em>${ex.colors && ex.colors.season && ex.colors.season.startsWith(s) ? '<a class="now-tag" href="#/exhibition"><i aria-hidden="true"></i>지금 전시 중</a>' : ""}</div>`).join("")}</div>
-</div></section>
+</details></div></section>
 <section class="hero"><div class="wrap">
   <div class="reveal in">
     <div class="k">CURRENT EXHIBITION · ${esc(ex.label)} 기획전</div>
@@ -162,18 +187,7 @@ ${cover ? `<section class="band"><div class="wrap feature">
     ${cover.note ? `<p>${esc(cover.note)}</p>` : ""}<div class="links"><a href="#/photo/${cover.id}">전체 화면으로 감상 →</a></div></div>
 </div></section>` : ""}
 
-<section class="band tight"><div class="wrap">
-  ${head("전시실 안내", "Floor Guide", `<p class="mute" style="margin:0;font-size:14px">사진 · 문학 · 음악 · 능선 위의 계절 · 작가의 방 · 머문 흔적${past.length ? " · 지난 전시" : ""}</p>`)}
-  <div class="rooms">
-    <a class="room s4 reveal" href="#/photo">${pic(pRoom.file, pRoom.title)}<div class="in"><div class="k">PHOTOGRAPHY · 사진 전시실</div><h3>눈 덮인 숲과 능선, 지나온 가을</h3><p>${photos.filter(p => p.no).length}점의 작품 · ${["","한","두","세","네","다섯","여섯","일곱","여덟"][D.photos.parts.length] || D.photos.parts.length} 개의 장 · 작가 노트와 함께</p><span class="go">입장 →</span></div></a>
-    <a class="room s2 reveal" href="#/literature"><div class="in"><div class="k">LITERATURE · 문학 전시실</div><h3 class="serif" style="line-height:1.6">《닿을 수 없는 계절》<br>그리고 시 ${D.writings.length}편</h3><span class="go">읽기 →</span></div></a>
-    <a class="room s2 dark reveal" href="#/music"><div class="in"><div class="k">MUSIC · 음악 전시실</div><div class="music">${theme ? pic(theme.cover, "", { thumb: true }) : ""}<div><h3 style="font-size:19px">${esc(theme ? theme.title : "")}</h3><p>${tracks.length}곡 · 계절의 재생목록</p></div></div><span class="go">듣기 →</span></div></a>
-    <a class="room s3 reveal" href="/trail/">${tr ? pic(tr.photo, tr.title, { thumb: true, style: "height:200px" }) : ""}<div class="in" style="position:relative"><img class="hwalker" src="brand/walker-${(m => m <= 2 || m === 12 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "autumn")(new Date().getMonth() + 1)}.svg?v=20261203c" alt="" aria-hidden="true"><div class="k">TRAIL · 능선 위의 계절</div><h3>산행 ${D.walks.length}회 · ${km.toFixed(1)}km</h3><p>${D.travel.length ? D.travel.map(t => esc(t.title)).join(" · ") + ", 그리고 산행 기록" : "산과 둘레길, 걸어서 닿은 계절의 기록"}</p><span class="go">산행 블로그로 →</span></div></a>
-    <a class="room s2 reveal" href="#/about"><div class="in"><div class="k">ABOUT · 작가의 방</div><h3>${esc(D.site.author)}</h3><p>숫자를 다루던 손으로 문장을 기록합니다. 사진과 시, 음악을 잇는 이야기.</p><span class="go">만나기 →</span></div></a>
-    <a class="room ${past.length ? "s2" : "s4"} reveal traces-room" href="#/traces"><div class="in"><div class="k">TRACES · 머문 흔적</div><h3 class="serif" style="line-height:1.5">어떤 풍경 앞에서<br>잠시 멈추셨나요?</h3><p>마음에 남은 순간을 한 줄 남겨 주세요.</p><span class="go">한 줄 남기기 →</span></div><img class="trsit" src="brand/sitter-${(m => m <= 2 || m === 12 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "autumn")(new Date().getMonth() + 1)}.svg?v=20261203c" alt="" aria-hidden="true"></a>
-    ${past.length ? `<a class="room s2 line reveal" href="#/archive"><div class="in"><div class="k">ARCHIVE · 지난 전시</div><h3>${past.map(e => `${esc(e.label)} 「${esc(e.title)}」`).join(" · ") || "지난 전시"}</h3><p>${past.length ? "연도별·주제별로 다시 보기" : "지금 전시가 끝나면 이곳에 걸립니다"}</p><span class="go">보관실로 →</span></div></a>` : ""}
-  </div>
-</div></section>
+
 ${(D.site.plans || []).length ? `<section class="band tight plans"><div class="wrap">
   ${head("앞으로의 전시", "Seasons Ahead", `<p class="mute" style="margin:0;font-size:14px">계절마다 하나의 기획전을 엽니다. 제목은 가제이며 바뀔 수 있어요.</p>`)}
   <ol class="plan-line">${D.site.plans.map(p => `<li class="pl-${p.state}" style="--c:${esc(p.color)}"><i aria-hidden="true"></i><span class="k">${esc(p.season)}</span><span class="cn">${esc(p.colorName || "")}</span><b>「${esc(p.title)}」</b><em>${p.state === "now" ? "지금 열린 전시" : p.state === "soon" ? "곧 열립니다" : p.state === "past" ? "지난 전시" : "가제"}</em></li>`).join("")}</ol>
@@ -449,6 +463,7 @@ ${D.site.making ? `<section class="band tight making"><div class="wrap reveal">
     };
     const fn = views[room] || (raw.startsWith("#/") && room ? lost : home);
     document.documentElement.dataset.room = views[room] ? room : "";
+    document.querySelectorAll(".tabbar a").forEach(a => a.classList.toggle("on", a.dataset.tab === (room === "exhibition" ? "exhibition" : room)));
     if (io0) { io0.disconnect(); io0 = null; }
     delete document.documentElement.dataset.entrance;
     view.innerHTML = fn();
