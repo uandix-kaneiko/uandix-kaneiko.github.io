@@ -548,10 +548,11 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 /* 하단 탭 바 (휴대폰) */
 .tabbar{display:none}
 @media(max-width:700px){
- .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:900;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
- .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--mute);text-decoration:none;padding:4px 0}
- .tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
- .tabbar a.on{color:#B5583A}
- body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ .tabbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:900;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:30px;padding:6px;box-shadow:0 10px 28px color-mix(in srgb,var(--shadow) 55%,transparent)}
+ .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mute);text-decoration:none;padding:6px 0;border-radius:22px;transition:background .2s,color .2s}
+ .tabbar svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+ .tabbar a.on{color:#B5583A;background:rgba(181,88,58,.15)}
+ [data-light="dark"] .tabbar a.on{color:#D9845E;background:rgba(201,116,78,.18)}
+ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
  body.viewing .tabbar,.viewer~.tabbar{display:none}
 }
