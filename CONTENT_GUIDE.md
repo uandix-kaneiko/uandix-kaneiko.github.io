@@ -163,3 +163,13 @@
 - 기기마다 임의 번호만 쓰고(이름·쿠키·IP 저장 없음), 하루 여러 번 들어와도 한 사람으로 셉니다. 검색 로봇은 세지 않습니다.
 - 관리 키를 넣은 기기·브라우저는 작가 기기로 기억되어 세지 않습니다. 새 기기·브라우저는 관리 화면을 한 번 열어 키를 넣으면 됩니다.
 - 코드: `js/visit.js`(보내기), `worker/index.js`(/api/visit, /api/stats).
+
+## 웹툰 (2026-12-19)
+- 문학 전시실 안 「웹툰」 칸에 걸립니다. 목록은 `data/site.json` 의 `webtoons` 에 있습니다.
+- 회차 페이지는 `webtoon/작품id/회차/` 폴더에 직접 만든 페이지(index.html + 그림 파일)입니다. 예: `webtoon/hanayeotdeon-dal/01/`
+- 새 회차를 올릴 때: 폴더를 하나 더 만들고(`02/`), `webtoons` 의 `episodes` 에 한 줄 추가한 뒤 `python3 tools/build_seo.py` 를 실행합니다.
+```json
+{ "no": 2, "title": "금지된 왕국", "date": "2027. 1. 10", "href": "/webtoon/hanayeotdeon-dal/02/" }
+```
+- 공유 미리보기 그림은 각 회차 폴더의 `og.jpg`(1200×630), 목록 표지는 `thumb.jpg` 입니다.
+- build_seo.py 는 webtoon 폴더를 지우거나 덮어쓰지 않고, 회차 주소만 sitemap 에 넣습니다.

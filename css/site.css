@@ -560,3 +560,19 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 [data-light="white"]{--stage:#f3f1ec;--stage-ink:#141414;--stage-mute:#5f5f5f;--stage-line:rgba(20,20,20,.12);--stage-acc:#9a5228;--stage-panel:#ffffff}
 [data-light="warm"]{--stage:#e7dccb;--stage-ink:#2a211a;--stage-mute:#65574a;--stage-line:rgba(42,33,26,.16);--stage-acc:#9c4f28;--stage-panel:#f4ede2}
 [data-light="dark"]{--stage-panel:#1a1816}
+
+/* 웹툰 (문학 전시실) */
+.toons{display:grid;gap:32px}
+.toon{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.toon-cover{display:block;aspect-ratio:2/3;overflow:hidden;background:#0b1012;box-shadow:0 30px 50px -28px var(--shadow)}
+.toon-cover img{width:100%;height:100%;object-fit:cover;object-position:70% 20%;display:block;transition:transform .6s}
+.toon-cover:hover{opacity:1}.toon-cover:hover img{transform:scale(1.03)}
+.toon h3{font-size:clamp(26px,2.6vw,34px);margin-top:10px}
+.toon .en{margin-top:4px;font-size:17px}
+.toon-body>p.serif{font-size:17px;line-height:1.9;margin:18px 0 0;max-width:34em}
+.toon-eps{list-style:none;margin:22px 0 18px;padding:0;border-top:1px solid var(--line)}
+.toon-eps li a{display:flex;gap:14px;align-items:baseline;padding:12px 2px;border-bottom:1px solid var(--line);font-family:var(--serif)}
+.toon-eps span{font:12px var(--sans);letter-spacing:.1em;color:var(--mute);min-width:3.2em}
+.toon-eps em{margin-left:auto;font:normal 12px var(--sans);color:var(--mute)}
+.toon-credit{font-size:12px;margin:14px 0 0}
+@media (max-width:640px){.toon{grid-template-columns:minmax(0,1fr)}.toon-cover{max-width:260px}}

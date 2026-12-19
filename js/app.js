@@ -154,7 +154,7 @@
   ${head("전시실 안내", "Floor Guide", `<p class="mute" style="margin:0;font-size:14px">사진 · 문학 · 음악 · 능선 위의 계절 · 작가의 방 · 머문 흔적${past.length ? " · 지난 전시" : ""}</p>`)}
   <div class="rooms">
     <a class="room s4 reveal" href="#/photo">${pic(pRoom.file, pRoom.title)}<div class="in"><div class="k">PHOTOGRAPHY · 사진 전시실</div><h3>눈 덮인 숲과 능선, 지나온 가을</h3><p>${photos.filter(p => p.no).length}점의 작품 · ${["","한","두","세","네","다섯","여섯","일곱","여덟"][D.photos.parts.length] || D.photos.parts.length} 개의 장 · 작가 노트와 함께</p><span class="go">입장 →</span></div></a>
-    <a class="room s2 reveal" href="#/literature"><div class="in"><div class="k">LITERATURE · 문학 전시실</div><h3 class="serif" style="line-height:1.6">《닿을 수 없는 계절》<br>그리고 시 ${D.writings.length}편</h3><span class="go">읽기 →</span></div></a>
+    <a class="room s2 reveal" href="#/literature"><div class="in"><div class="k">LITERATURE · 문학 전시실</div><h3 class="serif" style="line-height:1.6">《닿을 수 없는 계절》<br>그리고 시 ${D.writings.length}편</h3>${(D.site.webtoons || []).length ? `<p>웹툰 ${D.site.webtoons.map(t => `《${esc(t.title)}》`).join(" ")}</p>` : ""}<span class="go">읽기 →</span></div></a>
     <a class="room s2 dark reveal" href="#/music"><div class="in"><div class="k">MUSIC · 음악 전시실</div><div class="music">${theme ? pic(theme.cover, "", { thumb: true }) : ""}<div><h3 style="font-size:19px">${esc(theme ? theme.title : "")}</h3><p>${tracks.length}곡 · 계절의 재생목록</p></div></div><span class="go">듣기 →</span></div></a>
     <a class="room s3 reveal" href="/trail/">${tr ? pic(tr.photo, tr.title, { thumb: true, style: "height:200px" }) : ""}<div class="in" style="position:relative"><img class="hwalker" src="brand/walker-${(m => m <= 2 || m === 12 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "autumn")(new Date().getMonth() + 1)}.svg?v=20261203c" alt="" aria-hidden="true"><div class="k">TRAIL · 능선 위의 계절</div><h3>산행 ${D.walks.length}회 · ${km.toFixed(1)}km</h3><p>${D.travel.length ? D.travel.map(t => esc(t.title)).join(" · ") + ", 그리고 산행 기록" : "산과 둘레길, 걸어서 닿은 계절의 기록"}</p><span class="go">산행 블로그로 →</span></div></a>
     <a class="room s2 reveal" href="#/about"><div class="in"><div class="k">ABOUT · 작가의 방</div><h3>${esc(D.site.author)}</h3><p>숫자를 다루던 손으로 문장을 기록합니다. 사진과 시, 음악을 잇는 이야기.</p><span class="go">만나기 →</span></div></a>
@@ -257,6 +257,12 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
   /* ── 3. 문학 전시실 ── */
   const wkey = w => (w.date || "").split(".").map(x => x.trim().padStart(2, "0")).join("");
   const WS = () => D.writings.map((w, i) => [w, i]).sort((a, b) => wkey(b[0]).localeCompare(wkey(a[0])) || a[1] - b[1]).map(x => x[0]);
+  /* 웹툰: data/site.json 의 webtoons 목록 (회차 페이지는 /webtoon/작품id/회차/) */
+  const toonBand = () => {
+    const ts = D.site.webtoons || []; if (!ts.length) return "";
+    return `<section class="band tight" id="webtoon"><div class="wrap">${head("웹툰", "Webtoon", `<span class="mute" style="font-size:14px">${ts.length}편</span>`)}<div class="toons">${ts.map(t => { const eps = t.episodes || [], last = eps[eps.length - 1], first = eps[0];
+      return `<article class="toon reveal"><a class="toon-cover" href="${esc(first ? first.href : "#/literature")}"><img src="${esc(t.cover)}" alt="《${esc(t.title)}》 표지" loading="lazy"></a><div class="toon-body"><div class="k">${esc(t.genre || "웹툰")}${t.status ? ` · ${esc(t.status)}` : ""}</div><h3 class="serif">《${esc(t.title)}》</h3>${t.en ? `<div class="en mute">${esc(t.en)}</div>` : ""}<p class="serif">${esc(t.blurb || "")}</p><ol class="toon-eps">${eps.map(e => `<li><a href="${esc(e.href)}"><span>제${e.no}화</span>${esc(e.title)}${e.date ? `<em>${esc(e.date)}</em>` : ""}</a></li>`).join("")}</ol>${first ? `<a class="more" href="${esc(first.href)}">${eps.length > 1 ? "제1화부터 " : ""}읽기 →</a>` : ""}${t.credit ? `<p class="mute toon-credit">${esc(t.credit)}</p>` : ""}</div></article>`; }).join("")}</div></div></section>`;
+  };
   function literature() {
     setExColors(current());
     const b = D.site.artist.book;
@@ -264,6 +270,7 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     return roomTitle("03", "LITERATURE", "문학 전시실", "시와 산문, 그리고 첫 산문시집. 각 작품은 그 문장이 태어난 자리의 사진과 나란히 걸립니다. 최근에 쓴 글부터 걸었습니다.")
       + `<section class="band"><div class="wrap">${head("시와 산문", "Poems & Prose", `<span class="mute" style="font-size:14px">${D.writings.length}편</span>`)}<div class="cards">${WS().map(writingCard).join("")}</div>
 ${D.writings.some(w => w.sample) ? '<p class="notice">‘샘플 글’ 표시가 붙은 작품은 자리를 잡기 위한 예시입니다. 실제 글로 바꾸면 표시가 사라집니다.</p>' : ""}</div></section>`
+      + toonBand()
       + `<section class="book-band" id="book"><div class="wrap two">
   <div class="cover-book reveal"><div class="k" style="color:#65574a">${esc(b.kind)}</div><div><div class="t">닿을 수 없는<br>계절</div><div class="s">평행선의 연대</div></div><div style="font-family:var(--serif)">${esc(D.site.author)}</div></div>
   <div class="reveal"><div class="k" style="color:inherit;opacity:.75">THE BOOK · 아홉 개의 정거장</div>
