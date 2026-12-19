@@ -576,3 +576,4 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 .toon-eps em{margin-left:auto;font:normal 12px var(--sans);color:var(--mute)}
 .toon-credit{font-size:12px;margin:14px 0 0}
 @media (max-width:640px){.toon{grid-template-columns:minmax(0,1fr)}.toon-cover{max-width:260px}}
+.toon-go{display:flex;flex-wrap:wrap;gap:8px 24px}

@@ -140,6 +140,8 @@ def main():
     today = date.today().isoformat()
     urls = [f"{SITE}/", f"{SITE}/trail/"] + [f"{SITE}/{p[0]}/" for p in pages]
     # 웹툰 회차 페이지 (webtoon/작품id/회차/index.html 은 직접 만든 페이지라 지우거나 새로 만들지 않음)
+    if load("site").get("webtoons"):
+        urls.append(f"{SITE}/webtoon/")
     for t in load("site").get("webtoons", []):
         urls += [SITE + e["href"] for e in t.get("episodes", []) if e.get("href", "").startswith("/")]
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:

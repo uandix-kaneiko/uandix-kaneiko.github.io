@@ -165,7 +165,10 @@
 - 코드: `js/visit.js`(보내기), `worker/index.js`(/api/visit, /api/stats).
 
 ## 웹툰 (2026-12-19)
-- 문학 전시실 안 「웹툰」 칸에 걸립니다. 목록은 `data/site.json` 의 `webtoons` 에 있습니다.
+- 웹툰관: https://atelierkaneiko.com/webtoon/ (`webtoon/index.html`). 작품 소개·세계·등장인물·회차 목록이 있고, 회차 목록은 `webtoons` 의 `episodes`·`next` 에서 자동으로 읽습니다. 인물·세계 그림은 `webtoon/assets/`.
+- 문학 전시실 안 「웹툰」 칸에도 걸립니다. 목록은 `data/site.json` 의 `webtoons` 에 있습니다.
+- 다음 화 예고는 `"next": { "no": 2, "title": "금지된 왕국", "status": "준비 중" }` 로 적고, 그 화를 올리면 `episodes` 로 옮깁니다.
+- 회차가 쌓이면(3화쯤) 맨 위 메뉴와 휴대폰 메뉴 바에 「웹툰」을 추가할 예정입니다.
 - 회차 페이지는 `webtoon/작품id/회차/` 폴더에 직접 만든 페이지(index.html + 그림 파일)입니다. 예: `webtoon/hanayeotdeon-dal/01/`
 - 새 회차를 올릴 때: 폴더를 하나 더 만들고(`02/`), `webtoons` 의 `episodes` 에 한 줄 추가한 뒤 `python3 tools/build_seo.py` 를 실행합니다.
 ```json
