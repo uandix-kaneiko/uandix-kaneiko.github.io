@@ -511,7 +511,7 @@ ${D.site.making ? `<section class="band tight making"><div class="wrap reveal">
     };
     const fn = views[room] || (raw.startsWith("#/") && room ? lost : home);
     document.documentElement.dataset.room = views[room] ? room : "";
-    document.querySelectorAll(".tabbar a").forEach(a => a.classList.toggle("on", a.dataset.tab === (room === "exhibition" ? "exhibition" : room)));
+    document.querySelectorAll(".tabbar a").forEach(a => a.classList.toggle("on", a.dataset.tab === (room === "exhibition" || room === "" ? "exhibition" : room)));
     if (io0) { io0.disconnect(); io0 = null; }
     delete document.documentElement.dataset.entrance;
     view.innerHTML = fn();
