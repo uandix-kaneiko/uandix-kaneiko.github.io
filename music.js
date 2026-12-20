@@ -121,6 +121,8 @@
 .wm button:focus-visible,.wm input:focus-visible,.wm a:focus-visible{outline:2px solid #dca06a;outline-offset:2px}
 .wm .wm-pp{background:#ece5db;color:#141210;width:44px;border-radius:50%}
 .wm-cover{width:40px;height:40px;border-radius:8px;object-fit:cover;flex:none;background:#2a2622}
+.wm-room{display:block;margin:10px 4px 2px;padding:10px 12px;border-radius:10px;text-align:center;font-size:13px;color:#C9744E;text-decoration:none;border:1px solid rgba(201,116,78,.35)}
+.wm-room:hover{background:rgba(201,116,78,.1)}
 .wm-title{max-width:200px;padding:0 10px 0 4px!important;justify-content:flex-start!important;gap:10px;overflow:hidden;text-align:left}
 .wm-title .wm-n{display:flex;flex-direction:column;min-width:0}
 .wm-title .wm-n b{font:400 14px "Noto Serif KR",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -181,6 +183,7 @@
   <div class="wm-ctl"><button type="button" data-r="prev" aria-label="이전 곡">⏮</button><button type="button" class="wm-pp" data-r="pp2" aria-label="재생">▶</button><button type="button" data-r="next" aria-label="다음 곡">⏭</button></div>
   <div class="wm-row" data-r="volrow"></div>
   <div class="wm-pl-wrap"><div class="wm-pl" data-r="pl" role="list" aria-label="재생목록"></div></div>
+  <a class="wm-room" href="${HOME}#/music">음악 전시실 · 뮤직비디오 보기 →</a>
   <a class="wm-list" data-r="list" href="#">곡 이야기와 가사 보기 →</a>
 </div>
 <div class="wm-bar">

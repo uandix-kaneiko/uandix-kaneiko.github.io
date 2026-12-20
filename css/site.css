@@ -701,3 +701,10 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 
 /* 휴대폰: 탭바와 겹치는 바닥 메뉴는 숨기고 작가의 방·지난 전시만 */
 @media (max-width:700px){.foot nav a.ft-dup{display:none}}
+
+/* 전시 화면 아래 사진 아카이브로 가는 길 */
+.to-archive{display:flex;flex-direction:column;align-items:center;gap:6px;margin:48px auto 0;max-width:520px;padding:22px 20px;border:1px solid var(--line);border-radius:16px;text-align:center;text-decoration:none;color:inherit;transition:border-color .2s,background .2s}
+.to-archive:hover{border-color:var(--acc,#B5583A);background:rgba(181,88,58,.05)}
+.to-archive .k{font-size:11px;letter-spacing:.2em;color:var(--mute)}
+.to-archive b{font-weight:500;font-size:18px;color:var(--acc,#B5583A)}
+.to-archive em{font-style:normal;font-size:13px;color:var(--mute);word-break:keep-all}
