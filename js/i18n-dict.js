@@ -1,5 +1,8 @@
 /* 영어 화면 문구 사전 (js/i18n.js 가 사용). 한국어 문장 그대로를 왼쪽에, 영어를 오른쪽에 적습니다. */
 window.I18N_DICT = {
+  "전시별로 보기": "By exhibition",
+  "시선별로 보기": "By perspective",
+  "← 사진 아카이브 전체": "← All of the Photo Archive",
   "사진 아카이브 →": "Photo Archive →",
   "익숙한 일상 너머에서 만난 순간을": "Moments met beyond the familiar everyday,",
   "사진·글·노래로 남기는 산책자.": "kept in photos, words and songs by a wanderer.",

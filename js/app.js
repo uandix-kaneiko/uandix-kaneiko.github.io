@@ -54,6 +54,9 @@
 
   /* ── 메뉴 (좁은 화면) ── */
   const top = document.getElementById("top"), menuBtn = top.querySelector(".menu");
+  document.addEventListener("click", e => { const b = e.target.closest("[data-arc]"); if (!b) return; const m = b.dataset.arc;
+    document.querySelectorAll("[data-arc]").forEach(x => x.setAttribute("aria-selected", x === b));
+    document.querySelectorAll(".arc-pane").forEach(p => { p.hidden = p.dataset.pane !== m; }); });
   menuBtn.addEventListener("click", () => { const o = top.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); });
   top.querySelector(".nav").addEventListener("click", e => { if (e.target.closest("a")) { top.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); } });
 
@@ -69,6 +72,8 @@
   ];
   const VIEW = id => VIEWS.find(v => v[0] === id);
   const viewChips = cur => `<div class="chip-group view-group"><div class="cg-k">다섯 가지 시선</div><nav class="chips" aria-label="시선별로 보기"><a class="chip${cur ? "" : " on"}" href="#/photo">전체</a>${VIEWS.map(v => `<a class="chip${cur === v[0] ? " on" : ""}" href="#/photo/${v[0]}">${v[1]}</a>`).join("")}</nav></div>`;
+  const viewCards = cur => `<div class="vcards" role="list">${VIEWS.map(v => { const n = D.photos.photos.filter(p => p.view === v[0]).length; return `<a role="listitem" class="vcard${cur === v[0] ? " on" : ""}" href="#/photo/${v[0]}">${pic(v[4], v[2], { thumb: true })}<span class="vc-in"><b data-noi18n>${v[1]}</b><span>${v[2]}</span><em>${n}점</em></span></a>`; }).join("")}</div>`;
+  const arcSwitch = mode => `<div class="arc-switch" role="tablist"><button type="button" role="tab" data-arc="ex" aria-selected="${mode === "ex"}">전시별로 보기</button><button type="button" role="tab" data-arc="view" aria-selected="${mode === "view"}">시선별로 보기</button></div>`;
   const roomTitle = (no, en, title, lede, extra) => `<section class="room-title"><div class="wrap reveal"><div class="k">ROOM ${no} · ${en}</div><h1>${title}</h1>${lede ? `<p>${lede}</p>` : ""}${extra || ""}</div></section>`;
 
   function workLinks(p) {
@@ -249,7 +254,7 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     const count = all.filter(p => p.no).length;
     document.title = "사진 아카이브 · ATELIER KANEIKO";
     return roomTitle("02", "PHOTO ARCHIVE", "사진 아카이브", `지금까지 계절 기획전에 걸었던 ${count}점을 모두 모아 두었습니다. 전시별로, 혹은 다섯 가지 시선으로 골라 보실 수 있습니다. 전시 이야기 전체는 「지난 전시」에 그대로 남아 있습니다. 작품을 누르면 전체 화면으로 열리고, 같은 날의 글과 음악, 산행 기록으로 이어집니다.`,
-      `<div class="chip-groups" style="margin-top:30px">${viewChips("")}${(() => { const used = new Set(); const groups = [current(), ...D.exhibitions.filter(e => e !== current() && e.status === "archived")].map(e => { const ps = (e.parts || []).map(PART).filter(Boolean); ps.forEach(p => used.add(p.id)); return [e, ps]; }); const rest = parts.filter(p => !used.has(p.id)); if (rest.length) groups.push([null, rest]);
+      `${arcSwitch("ex")}<div class="arc-pane" data-pane="view" hidden>${viewCards("")}</div><div class="chip-groups arc-pane" data-pane="ex" style="margin-top:22px">${(() => { const used = new Set(); const groups = [current(), ...D.exhibitions.filter(e => e !== current() && e.status === "archived")].map(e => { const ps = (e.parts || []).map(PART).filter(Boolean); ps.forEach(p => used.add(p.id)); return [e, ps]; }); const rest = parts.filter(p => !used.has(p.id)); if (rest.length) groups.push([null, rest]);
         return groups.filter(g => g[1].length).map(([e, ps]) => `<div class="chip-group${e && e.status === "archived" ? " past" : ""}">${e ? `<div class="cg-k">${esc(e.season || "")} · 「${esc(e.title)}」${e.status === "archived" ? " · 지난 전시" : ""}</div>` : ""}<nav class="chips" aria-label="장 바로가기">${ps.map(pt => `<button class="chip pchip" type="button" data-part="${pt.id}"${pt.color ? ` style="--c:${pt.color}"` : ""}><i></i>제${pt.no}부 ${esc(pt.title)}${isNew(pt) ? NEWTAG : ""}</button>`).join("")}</nav></div>`).join(""); })()}</div>`)
       + `<div class="wrap" style="padding:0 var(--pad)">${partsHTML(parts.map(p => p.id), all)}</div><div style="height:clamp(60px,8vw,120px)"></div>`;
   }
@@ -258,7 +263,7 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     setExColors(null);
     const v = VIEW(vid), list = D.photos.photos.filter(p => p.view === vid);
     document.title = `${v[1]} · 사진 아카이브 · ATELIER KANEIKO`;
-    return roomTitle("02", "PHOTOGRAPHY · " + v[1], v[2], v[3], `<div class="chip-groups" style="margin-top:30px">${viewChips(vid)}</div>`)
+    return roomTitle("02", "PHOTOGRAPHY · " + v[1], v[2], v[3], `<div style="margin-top:26px">${viewCards(vid)}</div><a class="more" style="display:inline-block;margin-top:14px" href="#/photo">← 사진 아카이브 전체</a>`)
       + `<div class="wrap" style="padding:0 var(--pad)">${list.length ? `<section class="part-block">${wallHTML(list)}</section>` : `<p class="mute view-empty">이 시선의 사진은 다음 전시에서 걸릴 예정입니다.</p>`}</div><div style="height:clamp(60px,8vw,120px)"></div>`;
   }
 
