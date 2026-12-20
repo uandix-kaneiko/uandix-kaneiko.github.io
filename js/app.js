@@ -238,7 +238,7 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     const parts = D.photos.parts, all = D.photos.photos, ex = current();
     const count = all.filter(p => p.no).length;
     document.title = "사진 전시실 · ATELIER KANEIKO";
-    return roomTitle("02", "PHOTOGRAPHY", "사진 전시실", `계절 기획전에서 고른 ${count}점을 ${["","한","두","세","네","다섯","여섯","일곱","여덟"][parts.length] || parts.length} 개의 장으로 나누어 걸었습니다. 작품을 누르면 전체 화면으로 열리고, 같은 날의 글과 음악, 산행 기록으로 이어집니다.`,
+    return roomTitle("02", "PHOTO ARCHIVE", "사진 아카이브", `지금까지 계절 기획전에 걸었던 ${count}점을 모두 모아 두었습니다. 전시별로, 혹은 다섯 가지 시선으로 골라 보실 수 있습니다. 작품을 누르면 전체 화면으로 열리고, 같은 날의 글과 음악, 산행 기록으로 이어집니다.`,
       `<div class="chip-groups" style="margin-top:30px">${viewChips("")}${(() => { const used = new Set(); const groups = [current(), ...D.exhibitions.filter(e => e !== current() && e.status === "archived")].map(e => { const ps = (e.parts || []).map(PART).filter(Boolean); ps.forEach(p => used.add(p.id)); return [e, ps]; }); const rest = parts.filter(p => !used.has(p.id)); if (rest.length) groups.push([null, rest]);
         return groups.filter(g => g[1].length).map(([e, ps]) => `<div class="chip-group${e && e.status === "archived" ? " past" : ""}">${e ? `<div class="cg-k">${esc(e.season || "")} · 「${esc(e.title)}」${e.status === "archived" ? " · 지난 전시" : ""}</div>` : ""}<nav class="chips" aria-label="장 바로가기">${ps.map(pt => `<button class="chip pchip" type="button" data-part="${pt.id}"${pt.color ? ` style="--c:${pt.color}"` : ""}><i></i>제${pt.no}부 ${esc(pt.title)}${isNew(pt) ? NEWTAG : ""}</button>`).join("")}</nav></div>`).join(""); })()}</div>`)
       + `<div class="wrap" style="padding:0 var(--pad)">${partsHTML(parts.map(p => p.id), all)}</div><div style="height:clamp(60px,8vw,120px)"></div>`;
