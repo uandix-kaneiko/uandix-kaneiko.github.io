@@ -577,3 +577,35 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 .toon-credit{font-size:12px;margin:14px 0 0}
 @media (max-width:640px){.toon{grid-template-columns:minmax(0,1fr)}.toon-cover{max-width:260px}}
 .toon-go{display:flex;flex-wrap:wrap;gap:8px 24px}
+/* 작가의 방 · BEYOND THE EVERYDAY */
+.ab-hero{position:relative;height:min(84vh,760px);overflow:hidden;background:#141316;color:#efe7da}
+.ab-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72)}
+.ab-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,19,22,.85),rgba(20,19,22,.2) 60%,transparent),linear-gradient(0deg,rgba(20,19,22,.9),transparent 45%)}
+.ab-k-room{position:absolute;z-index:1;top:28px;left:var(--pad);font-family:var(--en);letter-spacing:.32em;font-size:13px;color:#cdb183}
+.ab-ht{position:absolute;z-index:1;left:0;right:0;padding:0 var(--pad);bottom:clamp(36px,7vw,80px)}
+.ab-ht .k{color:#cdb183}
+.ab-ht h1{font-family:var(--en);font-weight:400;letter-spacing:.18em;font-size:clamp(34px,6vw,76px);line-height:1.05;margin:10px 0 0;color:#f3ece1}
+.ab-ht p{font-family:var(--serif);font-size:clamp(17px,2vw,22px);margin-top:14px;color:#efe7da}
+.ab-rule{display:block;width:40px;height:1px;background:var(--acc);margin:22px 0}.ab-rule.c{margin:22px auto}
+.ab-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,6vw,90px);align-items:center}
+.ab-grid figure{margin:0}.ab-grid figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.ab-grid figcaption{font-size:12px;color:var(--mute);margin-top:10px}
+.ab-tags{font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);letter-spacing:.08em;margin:0}.ab-tags span{color:var(--acc);margin:0 .5em}
+.ab-body{font-family:var(--serif);font-size:clamp(16px,1.5vw,18px);line-height:2.05;margin-top:26px}.ab-body p{margin:0}.ab-body p+p{margin-top:1.1em}
+.ab-ph{background:var(--paper);text-align:center}.ab-ph .ab-body{max-width:680px;margin:0 auto}
+.ab-quote{font-family:var(--serif);font-size:clamp(22px,3vw,34px);line-height:1.7;margin:44px auto 0;max-width:760px}
+.ab-quote span{display:block;font-family:var(--en);font-style:italic;font-size:clamp(15px,1.6vw,19px);color:var(--mute);margin-top:14px}
+.ab-ps{display:flex;flex-direction:column;gap:clamp(56px,8vw,110px);margin-top:56px}
+.ab-p{display:grid;grid-template-columns:7fr 4fr;gap:clamp(24px,4vw,60px);align-items:end}
+.ab-p:nth-child(even){grid-template-columns:4fr 7fr}.ab-p:nth-child(even) figure{order:2}
+.ab-p figure{margin:0}.ab-p figure img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.ab-n{font-family:var(--en);font-size:15px;color:var(--acc);letter-spacing:.2em}
+.ab-p h3{font-family:var(--en);font-weight:400;font-size:clamp(30px,3.6vw,46px);letter-spacing:.14em;margin:6px 0 4px}
+.ab-p h4{font-family:var(--serif);font-weight:400;font-size:clamp(18px,1.8vw,21px);margin:0}
+.ab-p p{color:var(--mute);font-size:14.5px;margin:12px 0 0}
+.ab-p a{display:inline-block;margin-top:18px;color:var(--acc);font-size:13px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.view-group .chip.on{background:var(--ink);color:var(--bg)}
+.view-empty{padding:60px 0;font-family:var(--serif);font-size:17px}
+@media(max-width:760px){.ab-grid,.ab-p,.ab-p:nth-child(even){grid-template-columns:minmax(0,1fr)}.ab-p:nth-child(even) figure{order:0}.ab-grid figure img{aspect-ratio:4/3}.ab-hero{height:72vh}}
+.ab-poem{line-height:2.2}.ab-poem p+p{margin-top:1.6em}
+.ab-h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.6vw,30px);margin:0 0 30px}

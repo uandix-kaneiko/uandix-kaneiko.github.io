@@ -59,6 +59,16 @@
 
   /* ── 공통 조각 ── */
   const head = (title, en, right) => `<div class="head reveal"><h2>${title}${en ? `<span class="en">${en}</span>` : ""}</h2>${right || ""}</div>`;
+  /* 다섯 가지 시선 (작가의 방·사진 전시실) */
+  const VIEWS = [
+    ["nature", "NATURE", "자연이 주는 위로", "산과 숲, 바다, 그리고 계절이 바뀌는 자리.", "tg06-forest-sky"],
+    ["city", "CITY", "도시의 또 다른 얼굴", "익숙한 도시 속에서 문득 만난 낯선 풍경.", "about-city-moon"],
+    ["memory", "MEMORY", "시간이 남긴 흔적", "오래된 공간과 사물, 세월이 쌓인 기억.", "ae03-mossy-steps"],
+    ["moment", "MOMENT", "다시 만나고 싶은 순간", "일출과 낙조, 빛과 그림자가 머문 짧은 시간.", "tn07-last-glow"],
+    ["journey", "JOURNEY", "길 위에서 만난 세상", "새로운 장소와 경험, 발견의 기록.", "g20-winding-deck"]
+  ];
+  const VIEW = id => VIEWS.find(v => v[0] === id);
+  const viewChips = cur => `<div class="chip-group view-group"><div class="cg-k">다섯 가지 시선</div><nav class="chips" aria-label="시선별로 보기"><a class="chip${cur ? "" : " on"}" href="#/photo">전체</a>${VIEWS.map(v => `<a class="chip${cur === v[0] ? " on" : ""}" href="#/photo/${v[0]}">${v[1]}</a>`).join("")}</nav></div>`;
   const roomTitle = (no, en, title, lede, extra) => `<section class="room-title"><div class="wrap reveal"><div class="k">ROOM ${no} · ${en}</div><h1>${title}</h1>${lede ? `<p>${lede}</p>` : ""}${extra || ""}</div></section>`;
 
   function workLinks(p) {
@@ -229,9 +239,17 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     const count = all.filter(p => p.no).length;
     document.title = "사진 전시실 · ATELIER KANEIKO";
     return roomTitle("02", "PHOTOGRAPHY", "사진 전시실", `계절 기획전에서 고른 ${count}점을 ${["","한","두","세","네","다섯","여섯","일곱","여덟"][parts.length] || parts.length} 개의 장으로 나누어 걸었습니다. 작품을 누르면 전체 화면으로 열리고, 같은 날의 글과 음악, 산행 기록으로 이어집니다.`,
-      `<div class="chip-groups" style="margin-top:30px">${(() => { const used = new Set(); const groups = [current(), ...D.exhibitions.filter(e => e !== current() && e.status === "archived")].map(e => { const ps = (e.parts || []).map(PART).filter(Boolean); ps.forEach(p => used.add(p.id)); return [e, ps]; }); const rest = parts.filter(p => !used.has(p.id)); if (rest.length) groups.push([null, rest]);
+      `<div class="chip-groups" style="margin-top:30px">${viewChips("")}${(() => { const used = new Set(); const groups = [current(), ...D.exhibitions.filter(e => e !== current() && e.status === "archived")].map(e => { const ps = (e.parts || []).map(PART).filter(Boolean); ps.forEach(p => used.add(p.id)); return [e, ps]; }); const rest = parts.filter(p => !used.has(p.id)); if (rest.length) groups.push([null, rest]);
         return groups.filter(g => g[1].length).map(([e, ps]) => `<div class="chip-group${e && e.status === "archived" ? " past" : ""}">${e ? `<div class="cg-k">${esc(e.season || "")} · 「${esc(e.title)}」${e.status === "archived" ? " · 지난 전시" : ""}</div>` : ""}<nav class="chips" aria-label="장 바로가기">${ps.map(pt => `<button class="chip pchip" type="button" data-part="${pt.id}"${pt.color ? ` style="--c:${pt.color}"` : ""}><i></i>제${pt.no}부 ${esc(pt.title)}${isNew(pt) ? NEWTAG : ""}</button>`).join("")}</nav></div>`).join(""); })()}</div>`)
       + `<div class="wrap" style="padding:0 var(--pad)">${partsHTML(parts.map(p => p.id), all)}</div><div style="height:clamp(60px,8vw,120px)"></div>`;
+  }
+
+  function photoView(vid) {
+    setExColors(null);
+    const v = VIEW(vid), list = D.photos.photos.filter(p => p.view === vid);
+    document.title = `${v[1]} · 사진 전시실 · ATELIER KANEIKO`;
+    return roomTitle("02", "PHOTOGRAPHY · " + v[1], v[2], v[3], `<div class="chip-groups" style="margin-top:30px">${viewChips(vid)}</div>`)
+      + `<div class="wrap" style="padding:0 var(--pad)">${list.length ? `<section class="part-block">${wallHTML(list)}</section>` : `<p class="mute view-empty">이 시선의 사진은 다음 전시에서 걸릴 예정입니다.</p>`}</div><div style="height:clamp(60px,8vw,120px)"></div>`;
   }
 
   function lost() {
@@ -386,8 +404,20 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
     setExColors(null);
     const a = D.site.artist;
     document.title = "작가의 방 · ATELIER KANEIKO";
-    return roomTitle("07", "ABOUT", "작가의 방")
-      + `<section class="band tight"><div class="wrap artist">
+    return `<section class="ab-hero">${pic("tg10-windmill-cloudsea", "구름 바다 위 바람개비, 태기산", { eager: true })}<div class="ab-k-room">ROOM 07 · ABOUT</div><div class="wrap ab-ht"><div class="k">${esc(D.site.author)}</div><h1>BEYOND<br>THE EVERYDAY</h1><p>일상 너머,<br>나를 발견하는 시간</p></div></section>
+<section class="band ab-id"><div class="wrap ab-grid">
+  <figure class="reveal">${pic("sj01-larch-tunnel", "낙엽송 터널, 선자령")}<figcaption>선자령, 2026년 12월</figcaption></figure>
+  <div class="reveal"><div class="k">ABOUT ME — MY IDENTITY</div><i class="ab-rule"></i><p class="ab-tags">직장인. 여행자. 기록자.</p>
+    <div class="ab-body ab-poem"><p>오랜 시간 책임과 역할에 충실하며 살아왔다.</p><p>이제는 익숙한 일상 너머에서<br>세상의 새로운 풍경을 만나고,<br>그 안에서 나만의 시간을 발견한다.</p></div></div>
+</div></section>
+<section class="band ab-ph"><div class="wrap reveal"><div class="k">MY PHILOSOPHY</div><i class="ab-rule c"></i><h2 class="ab-h2">세상을 바라보는 나의 시선</h2>
+  <div class="ab-body ab-poem"><p>사진은 나에게 기술이나 성취가 아닌<br>삶의 순간을 기억하는 방법이다.</p><p>자연의 고요함과 도시의 오래된 흔적,<br>평범한 일상 속 작은 아름다움까지.</p><p>내가 걸었던 길과 그곳에서 느꼈던 감정을<br>사진이라는 언어로 남기고 싶다.</p></div>
+  <p class="ab-quote">아름다운 사진을 찍기 위해서가 아니라,<br>아름다웠던 삶의 순간을 잊지 않기 위해.<span data-noi18n>Not to take beautiful photographs, but never to forget the beautiful moments of life.</span></p>
+</div></section>
+<section class="band"><div class="wrap"><div class="k">FIVE PERSPECTIVES</div><i class="ab-rule"></i><p class="ab-body">제가 세상을 바라보는 다섯 가지 시선입니다.</p>
+  <div class="ab-ps">${VIEWS.map((v, i) => `<div class="ab-p reveal"><figure>${pic(v[4], v[2])}</figure><div><div class="ab-n">0${i + 1}</div><h3 data-noi18n>${v[1]}</h3><h4>${v[2]}</h4><p>${v[3]}</p><a href="#/photo/${v[0]}">사진 전시실에서 보기 →</a></div></div>`).join("")}</div>
+</div></section>
+<section class="band tight"><div class="wrap artist">
   <div class="reveal"><p class="motto">${esc(a.motto)}</p><p class="mute" style="font-size:13px;margin-top:14px">— ${esc(a.mottoSource)}</p></div>
   <div class="reveal"><div class="k">${esc(D.site.author)} · ${esc(D.site.role)}</div><p class="bio" style="margin-top:16px">${esc(a.bio)}</p>
     <div style="margin-top:34px;padding-top:24px;border-top:1px solid var(--line)"><div class="k">작품집</div><p class="serif" style="font-size:21px;margin:10px 0 6px">${esc(a.book.title)}</p><p class="mute" style="margin:0;font-size:14px">${esc(a.book.kind)} · <a class="more" href="#/literature">문학 전시실에서 보기 →</a></p></div></div>
@@ -464,7 +494,7 @@ ${D.site.making ? `<section class="band tight making"><div class="wrap reveal">
     if (keyHandler) { removeEventListener("keydown", keyHandler); keyHandler = null; }
     document.body.style.overflow = "";
     const views = {
-      "": home, exhibition: () => exhibition(id), photo: () => id ? photoViewer(id) : photoRoom(),
+      "": home, exhibition: () => exhibition(id), photo: () => id ? (VIEW(id) ? photoView(id) : photoViewer(id)) : photoRoom(),
       literature: () => id ? writingView(id) : literature(), music: () => music(id), cinema: () => id ? filmView(id) : cinema(),
       journey, about, archive, traces: () => traces(id)
     };

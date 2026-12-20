@@ -104,7 +104,8 @@
    "part": "september",
    "ratio": "1920/1080",
    "no": 1,
-   "note": "바다 쪽으로 몸을 기울인 소나무가 오늘의 마지막 빛을 먼저 받아 두고 있었다."
+   "note": "바다 쪽으로 몸을 기울인 소나무가 오늘의 마지막 빛을 먼저 받아 두고 있었다.",
+   "view": "moment"
   },
   {
    "id": "taean-sun-horizon",
@@ -117,7 +118,8 @@
    "part": "september",
    "ratio": "1920/1080",
    "no": 2,
-   "note": "해가 물에 닿기 직전, 바다 위로 곧은 빛의 길이 하나 놓였다."
+   "note": "해가 물에 닿기 직전, 바다 위로 곧은 빛의 길이 하나 놓였다.",
+   "view": "moment"
   },
   {
    "id": "taean-pines-sunset",
@@ -130,7 +132,8 @@
    "part": "september",
    "ratio": "1920/1080",
    "no": 3,
-   "note": "솔숲 기둥 사이로 해가 한 칸씩 내려앉았다."
+   "note": "솔숲 기둥 사이로 해가 한 칸씩 내려앉았다.",
+   "view": "moment"
   },
   {
    "id": "taean-low-tide-sky",
@@ -143,7 +146,8 @@
    "part": "september",
    "ratio": "1920/1080",
    "no": 4,
-   "note": "물이 빠진 자리마다 하늘이 고여, 발밑에도 노을이 있었다."
+   "note": "물이 빠진 자리마다 하늘이 고여, 발밑에도 노을이 있었다.",
+   "view": "moment"
   },
   {
    "id": "taean-red-flat",
@@ -156,7 +160,8 @@
    "part": "september",
    "ratio": "1920/1080",
    "no": 5,
-   "note": "해는 이미 졌는데, 갯벌은 한동안 더 붉었다."
+   "note": "해는 이미 졌는데, 갯벌은 한동안 더 붉었다.",
+   "view": "moment"
   },
   {
    "id": "taean-groyne",
@@ -169,7 +174,8 @@
    "part": "september",
    "ratio": "1920/1080",
    "no": 6,
-   "note": "오래된 나무 방파제가 저녁 물결을 가만히 나누고 있었다."
+   "note": "오래된 나무 방파제가 저녁 물결을 가만히 나누고 있었다.",
+   "view": "moment"
   },
   {
    "id": "taean-last-glow",
@@ -182,7 +188,8 @@
    "part": "september",
    "ratio": "1920/1080",
    "no": 7,
-   "note": "구름이 내려앉은 뒤에도 수평선 한 줄은 끝까지 꺼지지 않았다."
+   "note": "구름이 내려앉은 뒤에도 수평선 한 줄은 끝까지 꺼지지 않았다.",
+   "view": "moment"
   },
   {
    "id": "taean-shore-evening",
@@ -195,7 +202,8 @@
    "part": "september",
    "ratio": "1080/1920",
    "no": 8,
-   "note": "파도는 낮아지고, 먼 등대에 불이 들어올 무렵이었다."
+   "note": "파도는 낮아지고, 먼 등대에 불이 들어올 무렵이었다.",
+   "view": "moment"
   },
   {
    "id": "taean-indigo",
@@ -208,7 +216,8 @@
    "part": "september",
    "ratio": "1920/1080",
    "no": 9,
-   "note": "주황이 빠져나간 자리를 남색이 천천히 채웠다. 그제야 돌아설 수 있었다."
+   "note": "주황이 빠져나간 자리를 남색이 천천히 채웠다. 그제야 돌아설 수 있었다.",
+   "view": "moment"
   },
   {
    "id": "dawn-ridge",
@@ -222,7 +231,8 @@
    "note": "해가 오기 전, 고사목의 윤곽만 먼저 깨어 있었다.",
    "walk": "taebaeksan",
    "ratio": "1600/1200",
-   "no": 10
+   "no": 10,
+   "view": "moment"
   },
   {
    "id": "through-the-clouds",
@@ -237,7 +247,8 @@
    "writing": "dawn",
    "walk": "taebaeksan",
    "ratio": "1600/1200",
-   "no": 11
+   "no": 11,
+   "view": "moment"
   },
   {
    "id": "sanjeong-evening",
@@ -253,7 +264,8 @@
    "walk": "sanjeong",
    "song": "light-stays",
    "ratio": "1600/1200",
-   "no": 12
+   "no": 12,
+   "view": "moment"
   },
   {
    "id": "janghwari-sunset",
@@ -267,7 +279,8 @@
    "note": "마니산에서 내려와 갯벌 너머로 해가 지는 것을 끝까지 지켜보았다.",
    "walk": "manisan",
    "ratio": "1920/1085",
-   "no": 13
+   "no": 13,
+   "view": "moment"
   },
   {
    "id": "forest-corridor",
@@ -282,7 +295,8 @@
    "writing": "leaf-road",
    "walk": "ansan",
    "ratio": "1200/1600",
-   "no": 14
+   "no": 14,
+   "view": "nature"
   },
   {
    "id": "sky-trees",
@@ -296,7 +310,8 @@
    "note": "나무 사이에서 고개를 들면 숲은 한 장의 높은 벽이 된다.",
    "walk": "ansan",
    "ratio": "1200/1600",
-   "no": 15
+   "no": 15,
+   "view": "nature"
   },
   {
    "id": "larch-afternoon",
@@ -310,7 +325,8 @@
    "note": "하산길, 노랗게 물든 낙엽송이 오후의 빛을 오래 붙잡고 있었다.",
    "walk": "taebaeksan",
    "ratio": "1600/1200",
-   "no": 16
+   "no": 16,
+   "view": "nature"
   },
   {
    "id": "rainy-forest",
@@ -325,7 +341,8 @@
    "writing": "rain-forest",
    "walk": "gwangneung",
    "ratio": "1600/1200",
-   "no": 17
+   "no": 17,
+   "view": "nature"
   },
   {
    "id": "winding-deck",
@@ -339,7 +356,8 @@
    "note": "곧게 선 전나무 사이로 데크길이 한 번 굽었다. 그 모퉁이에서 단풍 한 그루가 먼저 물들어 있었다.",
    "walk": "gwangneung",
    "ratio": "1440/1920",
-   "no": 18
+   "no": 18,
+   "view": "journey"
   },
   {
    "id": "leaning-trees",
@@ -353,7 +371,8 @@
    "note": "서로 기울어 기댄 줄기들이 길 위에 문을 하나 세웠다. 낙엽 깔린 그 문을 지나 숲으로 들었다.",
    "walk": "gwangneung",
    "ratio": "1440/1920",
-   "no": 19
+   "no": 19,
+   "view": "nature"
   },
   {
    "id": "silver-tidal-flat",
@@ -369,7 +388,8 @@
    "walk": "manisan",
    "song": "later-missing-today",
    "ratio": "1600/1200",
-   "no": 20
+   "no": 20,
+   "view": "nature"
   },
   {
    "id": "island-pines",
@@ -383,7 +403,8 @@
    "note": "소나무 사이로 작은 섬 하나가 떠 있던 아침.",
    "walk": "somuuido",
    "ratio": "1600/1200",
-   "no": 21
+   "no": 21,
+   "view": "nature"
   },
   {
    "id": "rock-cove",
@@ -397,7 +418,8 @@
    "note": "파도가 오래 다듬은 바위 틈에 작은 모래밭이 숨어 있었다.",
    "walk": "hanagae",
    "ratio": "1600/1200",
-   "no": 22
+   "no": 22,
+   "view": "memory"
   },
   {
    "id": "river-bend",
@@ -411,7 +433,8 @@
    "note": "현무암 절벽 사이로 강이 천천히 몸을 돌린다.",
    "walk": "hantangang",
    "ratio": "1600/1200",
-   "no": 23
+   "no": 23,
+   "view": "journey"
   },
   {
    "id": "maple-ceiling",
@@ -426,7 +449,8 @@
    "writing": "maple-ceiling",
    "walk": "myeongseongsan",
    "ratio": "1600/1200",
-   "no": 24
+   "no": 24,
+   "view": "nature"
   },
   {
    "id": "one-red-tree",
@@ -440,7 +464,8 @@
    "note": "파란 하늘 아래 단 한 그루가 계절 전체를 대신하고 있었다.",
    "walk": "taebaeksan",
    "ratio": "1600/1200",
-   "no": 25
+   "no": 25,
+   "view": "nature"
   },
   {
    "id": "maple-in-fog",
@@ -454,7 +479,8 @@
    "note": "비구름이 산허리를 지나는 동안 단풍은 더 짙어졌다.",
    "walk": "seonun-naejang",
    "ratio": "1600/1200",
-   "no": 26
+   "no": 26,
+   "view": "nature"
   },
   {
    "id": "branches-sky",
@@ -468,7 +494,8 @@
    "note": "굽은 가지 하나가 붉은 잎을 하늘 가득 펼쳐 들고 있었다.",
    "walk": "seonun-naejang",
    "ratio": "1600/1200",
-   "no": 27
+   "no": 27,
+   "view": "nature"
   },
   {
    "id": "pink-forest",
@@ -483,7 +510,8 @@
    "writing": "pink-forest",
    "walk": "seonun-naejang",
    "ratio": "1600/1200",
-   "no": 28
+   "no": 28,
+   "view": "nature"
   },
   {
    "id": "lingering-pine-path",
@@ -496,7 +524,8 @@
    "part": "lingering",
    "ratio": "1086/1448",
    "no": 29,
-   "note": "길 위로 팔을 뻗은 소나무가 저무는 하늘빛을 받아 두고 있었다."
+   "note": "길 위로 팔을 뻗은 소나무가 저무는 하늘빛을 받아 두고 있었다.",
+   "view": "journey"
   },
   {
    "id": "lingering-last-red",
@@ -509,7 +538,8 @@
    "part": "lingering",
    "ratio": "1086/1448",
    "no": 30,
-   "note": "다 떠난 줄 알았는데, 단풍 몇 그루가 아직 가을을 붙들고 있었다."
+   "note": "다 떠난 줄 알았는데, 단풍 몇 그루가 아직 가을을 붙들고 있었다.",
+   "view": "nature"
   },
   {
    "id": "lingering-mossy-steps",
@@ -522,7 +552,8 @@
    "part": "lingering",
    "ratio": "1086/1448",
    "no": 31,
-   "note": "오래된 돌계단 위로 낙엽이 쌓이고, 그 틈에서 이끼가 초록을 지키고 있었다."
+   "note": "오래된 돌계단 위로 낙엽이 쌓이고, 그 틈에서 이끼가 초록을 지키고 있었다.",
+   "view": "memory"
   },
   {
    "id": "lingering-railing-down",
@@ -535,7 +566,8 @@
    "part": "lingering",
    "ratio": "1086/1448",
    "no": 32,
-   "note": "앙상한 가지 아래로 돌길이 천천히 굽어 내려갔다."
+   "note": "앙상한 가지 아래로 돌길이 천천히 굽어 내려갔다.",
+   "view": "journey"
   },
   {
    "id": "lingering-rock-branches",
@@ -548,7 +580,8 @@
    "part": "lingering",
    "ratio": "1086/1448",
    "no": 33,
-   "note": "잎을 내려놓은 가지들이 바위 앞에 가는 선을 그어 두었다."
+   "note": "잎을 내려놓은 가지들이 바위 앞에 가는 선을 그어 두었다.",
+   "view": "memory"
   },
   {
    "id": "lingering-toward-pines",
@@ -561,7 +594,8 @@
    "part": "lingering",
    "ratio": "1086/1448",
    "no": 34,
-   "note": "낙엽 밟는 소리를 따라가다 보니 푸른 소나무 앞에 닿았다."
+   "note": "낙엽 밟는 소리를 따라가다 보니 푸른 소나무 앞에 닿았다.",
+   "view": "journey"
   },
   {
    "id": "snow-larch-tunnel",
@@ -574,7 +608,8 @@
    "part": "snow-ridge",
    "ratio": "1086/1448",
    "no": 35,
-   "note": "낙엽송이 지붕처럼 이어진 길로 겨울이 시작됐다."
+   "note": "낙엽송이 지붕처럼 이어진 길로 겨울이 시작됐다.",
+   "view": "journey"
   },
   {
    "id": "snow-forked-path",
@@ -587,7 +622,8 @@
    "part": "snow-ridge",
    "ratio": "1086/1448",
    "no": 36,
-   "note": "고개를 드니 가지마다 눈이 얹혀, 길이 하늘로 갈라져 있었다."
+   "note": "고개를 드니 가지마다 눈이 얹혀, 길이 하늘로 갈라져 있었다.",
+   "view": "journey"
   },
   {
    "id": "snow-fog-gesture",
@@ -600,7 +636,8 @@
    "part": "snow-ridge",
    "ratio": "1448/1086",
    "no": 37,
-   "note": "굽은 가지들이 안개 속에서 저마다의 몸짓으로 서 있었다."
+   "note": "굽은 가지들이 안개 속에서 저마다의 몸짓으로 서 있었다.",
+   "view": "nature"
   },
   {
    "id": "snow-small-person",
@@ -613,7 +650,8 @@
    "part": "snow-ridge",
    "ratio": "1086/1448",
    "no": 38,
-   "note": "눈을 인 가문비나무 아래, 사람은 작게 지나갔다."
+   "note": "눈을 인 가문비나무 아래, 사람은 작게 지나갔다.",
+   "view": "nature"
   },
   {
    "id": "snow-sky-window",
@@ -626,7 +664,8 @@
    "part": "snow-ridge",
    "ratio": "1086/1448",
    "no": 39,
-   "note": "흰 가지 사이로 파란 하늘이 창처럼 열렸다."
+   "note": "흰 가지 사이로 파란 하늘이 창처럼 열렸다.",
+   "view": "nature"
   },
   {
    "id": "snow-sky-opens",
@@ -639,7 +678,8 @@
    "part": "snow-ridge",
    "ratio": "1086/1448",
    "no": 40,
-   "note": "숲 위로 구름이 걷히자 겨울빛이 쏟아졌다."
+   "note": "숲 위로 구름이 걷히자 겨울빛이 쏟아졌다.",
+   "view": "nature"
   },
   {
    "id": "snow-rime-flower",
@@ -652,7 +692,8 @@
    "part": "snow-ridge",
    "ratio": "1448/1086",
    "no": 41,
-   "note": "바람이 지나간 자리마다 하얀 꽃이 피어 있었다."
+   "note": "바람이 지나간 자리마다 하얀 꽃이 피어 있었다.",
+   "view": "nature"
   },
   {
    "id": "snow-blue-path",
@@ -665,7 +706,8 @@
    "part": "snow-ridge",
    "ratio": "1086/1448",
    "no": 42,
-   "note": "상고대 숲길 끝에서 하늘이 가장 깊어졌다."
+   "note": "상고대 숲길 끝에서 하늘이 가장 깊어졌다.",
+   "view": "journey"
   },
   {
    "id": "snow-windmills",
@@ -678,7 +720,8 @@
    "part": "snow-ridge",
    "ratio": "1448/1086",
    "no": 43,
-   "note": "눈 덮인 능선 위로 바람개비가 천천히 돌았다."
+   "note": "눈 덮인 능선 위로 바람개비가 천천히 돌았다.",
+   "view": "nature"
   },
   {
    "id": "snow-sun-cloudsea",
@@ -691,7 +734,8 @@
    "part": "snow-ridge",
    "ratio": "1448/1086",
    "no": 44,
-   "note": "겨울 해가 구름 바다 위에 떠 있었다. 고요가 가장 깊은 곳이었다."
+   "note": "겨울 해가 구름 바다 위에 떠 있었다. 고요가 가장 깊은 곳이었다.",
+   "view": "moment"
   },
   {
    "id": "fog-dawn-fog",
@@ -704,7 +748,8 @@
    "part": "fog-clearing",
    "ratio": "1448/1086",
    "no": 45,
-   "note": "안개 너머로 새벽빛이 엷게 번져 왔다."
+   "note": "안개 너머로 새벽빛이 엷게 번져 왔다.",
+   "view": "moment"
   },
   {
    "id": "fog-fog-forest",
@@ -717,7 +762,8 @@
    "part": "fog-clearing",
    "ratio": "1448/1086",
    "no": 46,
-   "note": "서리를 입은 나무들이 안개 속에 겹겹이 서 있었다."
+   "note": "서리를 입은 나무들이 안개 속에 겹겹이 서 있었다.",
+   "view": "nature"
   },
   {
    "id": "fog-roadside-tree",
@@ -730,7 +776,8 @@
    "part": "fog-clearing",
    "ratio": "1010/1448",
    "no": 47,
-   "note": "길가의 큰 나무가 안개 속에서 먼저 모습을 드러냈다."
+   "note": "길가의 큰 나무가 안개 속에서 먼저 모습을 드러냈다.",
+   "view": "nature"
   },
   {
    "id": "fog-drooping",
@@ -743,7 +790,8 @@
    "part": "fog-clearing",
    "ratio": "1086/1448",
    "no": 48,
-   "note": "서리의 무게를 받아 든 가지들이 길게 드리워 있었다."
+   "note": "서리의 무게를 받아 든 가지들이 길게 드리워 있었다.",
+   "view": "nature"
   },
   {
    "id": "fog-blue-path",
@@ -756,7 +804,8 @@
    "part": "fog-clearing",
    "ratio": "1086/1448",
    "no": 49,
-   "note": "안개가 옅어지자 숲길이 푸른빛으로 물들었다."
+   "note": "안개가 옅어지자 숲길이 푸른빛으로 물들었다.",
+   "view": "journey"
   },
   {
    "id": "fog-forest-sky",
@@ -769,7 +818,8 @@
    "part": "fog-clearing",
    "ratio": "1086/1448",
    "no": 50,
-   "note": "서리 숲 한가운데, 하늘이 둥글게 열렸다."
+   "note": "서리 숲 한가운데, 하늘이 둥글게 열렸다.",
+   "view": "nature"
   },
   {
    "id": "fog-rime-coral",
@@ -782,7 +832,8 @@
    "part": "fog-clearing",
    "ratio": "1448/1086",
    "no": 51,
-   "note": "바람이 지나간 가지마다 산호 같은 서리가 피었다."
+   "note": "바람이 지나간 가지마다 산호 같은 서리가 피었다.",
+   "view": "nature"
   },
   {
    "id": "fog-larch-row",
@@ -795,7 +846,8 @@
    "part": "fog-clearing",
    "ratio": "1448/1086",
    "no": 52,
-   "note": "서리를 입은 낙엽송들이 파란 하늘 아래 나란히 섰다."
+   "note": "서리를 입은 낙엽송들이 파란 하늘 아래 나란히 섰다.",
+   "view": "nature"
   },
   {
    "id": "fog-windmill-frost",
@@ -808,7 +860,8 @@
    "part": "fog-clearing",
    "ratio": "1448/1206",
    "no": 53,
-   "note": "서리 숲 너머로 바람개비가 천천히 돌았다."
+   "note": "서리 숲 너머로 바람개비가 천천히 돌았다.",
+   "view": "nature"
   },
   {
    "id": "fog-windmill-cloudsea",
@@ -821,7 +874,8 @@
    "part": "fog-clearing",
    "ratio": "1448/1086",
    "no": 54,
-   "note": "안개가 걷힌 자리에 구름 바다가 펼쳐져 있었다."
+   "note": "안개가 걷힌 자리에 구름 바다가 펼쳐져 있었다.",
+   "view": "moment"
   }
  ]
 }
