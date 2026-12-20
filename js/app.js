@@ -238,7 +238,7 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     const parts = D.photos.parts, all = D.photos.photos, ex = current();
     const count = all.filter(p => p.no).length;
     document.title = "사진 전시실 · ATELIER KANEIKO";
-    return roomTitle("02", "PHOTO ARCHIVE", "사진 아카이브", `지금까지 계절 기획전에 걸었던 ${count}점을 모두 모아 두었습니다. 전시별로, 혹은 다섯 가지 시선으로 골라 보실 수 있습니다. 작품을 누르면 전체 화면으로 열리고, 같은 날의 글과 음악, 산행 기록으로 이어집니다.`,
+    return roomTitle("02", "PHOTO ARCHIVE", "사진 아카이브", `지금까지 계절 기획전에 걸었던 ${count}점을 모두 모아 두었습니다. 전시별로, 혹은 다섯 가지 시선으로 골라 보실 수 있습니다. 전시 이야기 전체는 「지난 전시」에 그대로 남아 있습니다. 작품을 누르면 전체 화면으로 열리고, 같은 날의 글과 음악, 산행 기록으로 이어집니다.`,
       `<div class="chip-groups" style="margin-top:30px">${viewChips("")}${(() => { const used = new Set(); const groups = [current(), ...D.exhibitions.filter(e => e !== current() && e.status === "archived")].map(e => { const ps = (e.parts || []).map(PART).filter(Boolean); ps.forEach(p => used.add(p.id)); return [e, ps]; }); const rest = parts.filter(p => !used.has(p.id)); if (rest.length) groups.push([null, rest]);
         return groups.filter(g => g[1].length).map(([e, ps]) => `<div class="chip-group${e && e.status === "archived" ? " past" : ""}">${e ? `<div class="cg-k">${esc(e.season || "")} · 「${esc(e.title)}」${e.status === "archived" ? " · 지난 전시" : ""}</div>` : ""}<nav class="chips" aria-label="장 바로가기">${ps.map(pt => `<button class="chip pchip" type="button" data-part="${pt.id}"${pt.color ? ` style="--c:${pt.color}"` : ""}><i></i>제${pt.no}부 ${esc(pt.title)}${isNew(pt) ? NEWTAG : ""}</button>`).join("")}</nav></div>`).join(""); })()}</div>`)
       + `<div class="wrap" style="padding:0 var(--pad)">${partsHTML(parts.map(p => p.id), all)}</div><div style="height:clamp(60px,8vw,120px)"></div>`;
@@ -408,7 +408,7 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
 <section class="band ab-id"><div class="wrap ab-grid">
   <figure class="reveal">${pic("sj01-larch-tunnel", "낙엽송 터널, 선자령")}<figcaption>선자령, 2026년 12월</figcaption></figure>
   <div class="reveal"><div class="k">ABOUT ME — MY IDENTITY</div><i class="ab-rule"></i><p class="ab-tags">직장인. 여행자. 기록자.</p>
-    <div class="ab-body ab-poem"><p>오랜 시간 책임과 역할에 충실하며 살아왔다.</p><p>이제는 익숙한 일상 너머에서<br>세상의 새로운 풍경을 만나고,<br>그 안에서 나만의 시간을 발견한다.</p></div></div>
+    <div class="ab-body ab-poem"><p>오랜 시간 책임과 역할에 충실하며 살아왔다.</p><p>이제는 익숙한 일상 너머에서<br>세상의 새로운 풍경을 만나고,<br>그 안에서 나만의 시간을 발견한다.</p><p>걷다가 멈춘 자리에서 만난 순간을<br>사진과 글, 그리고 노래로 남긴다.</p></div></div>
 </div></section>
 <section class="band ab-ph"><div class="wrap reveal"><div class="k">MY PHILOSOPHY</div><i class="ab-rule c"></i><h2 class="ab-h2">세상을 바라보는 나의 시선</h2>
   <div class="ab-body ab-poem"><p>사진은 나에게 기술이나 성취가 아닌<br>삶의 순간을 기억하는 방법이다.</p><p>자연의 고요함과 도시의 오래된 흔적,<br>평범한 일상 속 작은 아름다움까지.</p><p>내가 걸었던 길과 그곳에서 느꼈던 감정을<br>사진이라는 언어로 남기고 싶다.</p></div>
@@ -460,7 +460,7 @@ ${D.site.making ? `<section class="band tight making"><div class="wrap reveal">
       if (e.status === "upcoming") return `<div class="ex upcoming reveal"><div class="in"><div class="k">${e.colors && e.colors.swatch ? `<i aria-hidden="true" style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:${esc(e.colors.swatch[0])}"></i>` : ""}다음 전시 · ${esc(e.label)}${e.colors && e.colors.season ? " · " + esc(e.colors.season) : ""}</div><h3>${esc(e.title)}</h3><p class="mute" style="margin:0">${esc(e.intro)}</p></div></div>`;
       return `<a class="ex reveal" href="#/exhibition/${e.id}">${c ? pic(c.file, c.title, { thumb: true }) : "<div></div>"}<div class="in"><div class="k">${e.status === "current" ? "지금 열린 전시" : "지난 전시"} · ${esc(e.label)} · ${esc(e.period || "")}</div><h3>${esc(e.title)}</h3><p class="mute" style="margin:0">${esc(e.subtitle || "")}</p><p style="margin:6px 0 0;font-size:14px">사진 ${works}점${ws ? ` · 글 ${ws}편` : ""}${fs ? ` · 영상 ${fs}편` : ""}</p>${e.colors && e.colors.swatch ? `<div class="sw">${e.colors.swatch.map(s => `<i aria-hidden="true" style="background:${esc(s)}"></i>`).join("")}<span class="mute" style="font-size:12px;align-self:center">${esc(e.colors.season || "")}</span></div>` : ""}</div></a>`;
     };
-    return roomTitle("08", "ARCHIVE", "지난 전시", "계절마다 열었던 기획전을 보관합니다. 끝난 전시도 언제든 다시 걸어 들어갈 수 있습니다.")
+    return roomTitle("08", "ARCHIVE", "지난 전시", "계절마다 열었던 기획전을 그때의 모습 그대로 보관합니다. 사진과 함께 걸었던 소개 글, 시, 노래까지 전시 한 편을 다시 걸어 들어갈 수 있습니다. 작품만 모아 보시려면 <a class=\"more\" href=\"#/photo\">사진 아카이브</a>로 가세요.")
       + `<section class="band tight"><div class="wrap">
   <div class="filters" role="group" aria-label="연도">${[["all", "전체"]].concat(years.map(y => [String(y), y + "년"])).map(([k, l]) => `<button class="chip" type="button" data-year="${k}" aria-pressed="${k === archYear}">${l}</button>`).join("")}</div>
   <div class="exlist">${list.map(exCard).join("")}</div>

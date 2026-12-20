@@ -7,6 +7,7 @@ window.I18N_DICT = {
   "자연의 고요함과 도시의 오래된 흔적,": "The stillness of nature, old traces in the city,", "평범한 일상 속 작은 아름다움까지.": "and small beauty in ordinary days.",
   "내가 걸었던 길과 그곳에서 느꼈던 감정을": "The roads I walked and what I felt there —", "사진이라는 언어로 남기고 싶다.": "I want to keep them in the language of photographs.",
   "잘 찍은 사진이 아니라,": "Not well-taken photographs,", "오래 기억하고 싶은 순간을 남긴다.": "but the moments I want to remember for a long time.",
+  "걷다가 멈춘 자리에서 만난 순간을": "The moments I met where I stopped walking,", "사진과 글, 그리고 노래로 남긴다.": "I keep in photographs, words, and songs.",
   "일상 너머,": "Beyond the everyday,", "나를 발견하는 시간": "time to find myself",
   "일상 너머, 나를 발견하는 시간": "Time to find myself beyond the everyday",
   "직장인": "Office worker", "여행자": "Traveler", "기록자": "Recorder",
