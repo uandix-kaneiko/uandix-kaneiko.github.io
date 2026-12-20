@@ -688,3 +688,13 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 .hx-studio{display:flex;gap:22px;align-items:flex-start}
 .hx-studio img{width:110px;aspect-ratio:3/4;flex:none}
 @media(max-width:600px){.hx-hero{min-height:auto;padding-top:18px}.hx-hero h1{font-size:44px;margin-top:10px}.hx-studio img{width:84px}.hx-latest .lt img{width:130px;height:130px}}
+
+/* 글 아래 이전·다음 글 안내 */
+.wnav{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px;border-top:1px solid var(--line);padding-top:22px}
+.wnav .wn{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;transition:border-color .2s,background .2s}
+.wnav .wn:hover{border-color:var(--acc,#B5583A);background:rgba(181,88,58,.05)}
+.wnav .next{text-align:right;align-items:flex-end}
+.wnav .wn-k{font-size:12px;letter-spacing:.08em;color:var(--mute,#8a8178)}
+.wnav b{font-weight:500;font-size:17px;color:var(--acc,#B5583A);line-height:1.4;word-break:keep-all}
+.wnav .wn-m{font-size:12.5px;color:var(--mute,#8a8178)}
+@media (max-width:480px){.wnav{gap:10px}.wnav .wn{padding:14px}.wnav b{font-size:15px}}

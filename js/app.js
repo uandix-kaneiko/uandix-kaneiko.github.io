@@ -324,7 +324,7 @@ ${D.writings.some(w => w.sample) ? '<p class="notice">‘샘플 글’ 표시가
       <div class="links" style="margin-top:36px">${p ? `<a href="#/photo/${p.id}">사진 크게 보기 →</a>` : ""}${wk ? `<a href="${blog(wk.id)}">이 날의 산행 기록 →</a>` : ""}${song ? `<a href="#/music/${song.id}">함께 들을 곡 →</a>` : ""}</div>
     </article>
   </div>
-  <nav class="links" aria-label="다른 글" style="justify-content:space-between;margin-top:72px;border-top:1px solid var(--line);padding-top:20px">${prev ? `<a href="#/literature/${prev.id}">← ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a href="#/literature/${next.id}">${esc(next.title)} →</a>` : ""}</nav>
+  <nav class="wnav" aria-label="다른 글">${prev ? `<a class="wn prev" href="#/literature/${prev.id}"><span class="wn-k">← 이전 글</span><b>${esc(prev.title)}</b><span class="wn-m">${esc(prev.place || "")}<br>${esc(prev.date || "")}</span></a>` : `<a class="wn prev" href="#/literature"><span class="wn-k">← 돌아가기</span><b>문학 전시실</b><span class="wn-m">모든 시와 산문</span></a>`}${next ? `<a class="wn next" href="#/literature/${next.id}"><span class="wn-k">다음 글 →</span><b>${esc(next.title)}</b><span class="wn-m">${esc(next.place || "")}<br>${esc(next.date || "")}</span></a>` : `<a class="wn next" href="#/literature"><span class="wn-k">돌아가기 →</span><b>문학 전시실</b><span class="wn-m">모든 시와 산문</span></a>`}</nav>
 </div></section>`;
   }
 
