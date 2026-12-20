@@ -51,19 +51,23 @@ def build_rss():
         return datetime(int(nums[0]), int(nums[1]), int(nums[2]), 9, 0, tzinfo=KST)
     items = []
     for w in load("writings"):
-        items.append((pd(w.get("date")), f"「{w['title']}」 · {w.get('place','')}", f"{SITE}/literature/{w['id']}/", short(w.get("text"))))
+        img = w.get("photo") and f'<img src="{SITE}/photos/{w["photo"]}.jpg" alt="{esc(w["title"])}"><br>' or ""
+        items.append((pd(w.get("date")), f"「{w['title']}」 · {w.get('place','')}", f"{SITE}/literature/{w['id']}/", img + esc(w.get("text")).replace(chr(10), "<br>"), True))
     for w in load("walks"):
-        items.append((pd(w.get("date")), f"[산행 기록] {w['title']}", f"{SITE}/trail/#{w['id']}", short(w.get("lede") or w.get("course"))))
+        img = w.get("photo") and f'<img src="{SITE}/photos/{w["photo"]}.jpg" alt="{esc(w["title"])}"><br>' or ""
+        facts = " · ".join(x for x in [w.get("course"), w.get("km") and f"{w['km']}km", w.get("time"), w.get("up") and f"오름 {w['up']}m"] if x)
+        items.append((pd(w.get("date")), f"[산행 기록] {w['title']}", f"{SITE}/trail/#{w['id']}", img + esc(w.get("lede") or "") + "<br>" + esc(facts), True))
     for t in load("music")["tracks"]:
         if t.get("date"):
-            items.append((pd(t.get("date")), f"[노래] 「{t['title']}」", f"{SITE}/music/{t['id']}/", short(t.get("intro") or t.get("lyrics"))))
+            img = t.get("cover") and f'<img src="{SITE}/photos/{t["cover"]}.jpg" alt="{esc(t["title"])}"><br>' or ""
+            items.append((pd(t.get("date")), f"[노래] 「{t['title']}」", f"{SITE}/music/{t['id']}/", img + esc(t.get("intro") or "") + "<br><br>" + esc(t.get("lyrics") or "").replace(chr(10), "<br>"), True))
     items = sorted([i for i in items if i[0]], key=lambda i: i[0], reverse=True)[:40]
     out = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0"><channel>',
            '<title>ATELIER KANEIKO · 걷고, 머물고, 쓰다</title>', f'<link>{SITE}/</link>',
            '<description>Kan Eiko의 디지털 전시관 — 산행 기록, 시와 산문, 노래</description>', '<language>ko</language>']
-    for d, title, link, desc in items:
+    for d, title, link, desc, _ in items:
         out.append(f"<item><title>{esc(title)}</title><link>{esc(link)}</link><guid>{esc(link)}</guid>"
-                   f"<pubDate>{format_datetime(d)}</pubDate><description>{esc(desc)}</description></item>")
+                   f"<pubDate>{format_datetime(d)}</pubDate><description><![CDATA[{desc}]]></description></item>")
     out.append("</channel></rss>")
     with open(os.path.join(ROOT, "rss.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(out) + "\n")
