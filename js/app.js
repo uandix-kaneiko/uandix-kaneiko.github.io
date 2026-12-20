@@ -154,7 +154,7 @@
     ${ex.en && ex.en !== ex.title ? `<div class="hx-en" data-noi18n>${esc(ex.en)}</div>` : ""}
     <p class="hx-sub">눈 덮인 산과 길에서 건진 사진, 문장, 노래.</p>
     <p class="hx-meta">${dot(ex.opened)} 개막 · 대관령 선자령 외</p>
-    <div class="hx-act"><a class="hx-btn solid" href="#/exhibition">전시 입장 →</a>${song ? `<button class="hx-play" type="button" data-play="${song.id}"><span data-pl="${song.id}">▶</span> ${esc(song.title)}</button>` : ""}</div>
+    <div class="hx-act"><a class="hx-btn solid" href="#/exhibition">전시 입장 →</a><a class="hx-btn" href="#/photo">사진 아카이브 →</a></div>
   </div>
 </section>
 <section class="hx-greet"><p>익숙한 일상 너머에서 만난 순간을<br>사진·글·노래로 남기는 산책자.</p><p>잘 찍은 사진보다<br>오래 기억하고 싶은 순간을 담는다.</p><a href="#/about"><i></i><b data-noi18n>Kan Eiko</b> · 작가의 방 →</a></section>
