@@ -698,3 +698,6 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 .wnav b{font-weight:500;font-size:17px;color:var(--acc,#B5583A);line-height:1.4;word-break:keep-all}
 .wnav .wn-m{font-size:12.5px;color:var(--mute,#8a8178)}
 @media (max-width:480px){.wnav{gap:10px}.wnav .wn{padding:14px}.wnav b{font-size:15px}}
+
+/* 휴대폰: 탭바와 겹치는 바닥 메뉴는 숨기고 작가의 방·지난 전시만 */
+@media (max-width:700px){.foot nav a.ft-dup{display:none}}
