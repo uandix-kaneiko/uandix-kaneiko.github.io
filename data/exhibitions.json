@@ -142,7 +142,19 @@
       "fog-rime-coral",
       "fog-larch-row",
       "fog-windmill-frost",
-      "fog-windmill-cloudsea"
+      "fog-windmill-cloudsea",
+      "city-crane",
+      "city-lanterns",
+      "city-big-star",
+      "city-round-shelf",
+      "city-newsstand",
+      "city-bear-tree",
+      "city-chandelier",
+      "city-spiral",
+      "city-lamp",
+      "city-moon",
+      "city-pines",
+      "city-shadows"
     ],
     "writings": [
       "where-snow-rests",
@@ -163,7 +175,8 @@
     ],
     "parts": [
       "snow-ridge",
-      "fog-clearing"
+      "fog-clearing",
+      "city-light"
     ],
     "opened": "2026-12-11",
     "newSeasonUntil": "2027-01-01",
