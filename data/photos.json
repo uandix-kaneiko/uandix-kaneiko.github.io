@@ -928,7 +928,8 @@
    "part": "city-light",
    "ratio": "1448/1086",
    "no": 57,
-   "view": "city"
+   "view": "city",
+   "writing": "stars-on-shelves"
   },
   {
    "id": "city-round-shelf",
@@ -1020,7 +1021,8 @@
    "ratio": "1086/1448",
    "no": 64,
    "view": "city",
-   "note": "불 켜진 창들 사이로, 잎을 다 내려놓은 나무가 달을 받치고 있었다."
+   "note": "불 켜진 창들 사이로, 잎을 다 내려놓은 나무가 달을 받치고 있었다.",
+   "writing": "tree-holding-moon"
   },
   {
    "id": "city-pines",
@@ -1047,7 +1049,8 @@
    "ratio": "1086/1448",
    "no": 66,
    "view": "city",
-   "note": "겨울 햇살이 우리를 길게 늘여 놓았다."
+   "note": "겨울 햇살이 우리를 길게 늘여 놓았다.",
+   "writing": "two-shadows"
   }
  ]
 }
