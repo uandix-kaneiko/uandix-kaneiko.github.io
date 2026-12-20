@@ -183,7 +183,7 @@
   <div class="wm-ctl"><button type="button" data-r="prev" aria-label="이전 곡">⏮</button><button type="button" class="wm-pp" data-r="pp2" aria-label="재생">▶</button><button type="button" data-r="next" aria-label="다음 곡">⏭</button></div>
   <div class="wm-row" data-r="volrow"></div>
   <div class="wm-pl-wrap"><div class="wm-pl" data-r="pl" role="list" aria-label="재생목록"></div></div>
-  <a class="wm-room" href="${HOME}#/music">음악 전시실 · 뮤직비디오 보기 →</a>
+  <a class="wm-room" href="${HOME}#/music">음악 전시실 가기 →</a>
   <a class="wm-list" data-r="list" href="#">곡 이야기와 가사 보기 →</a>
 </div>
 <div class="wm-bar">

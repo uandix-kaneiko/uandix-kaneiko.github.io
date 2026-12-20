@@ -12,7 +12,8 @@
       "duration": 314,
       "orient": "landscape",
       "note": "「홀로 빛나는 별」의 뮤직비디오입니다. 유리창 너머 저무는 빛과 고요한 물가, 한 해를 마무리하며 찾은 조용한 자리. 작사 Kan Eiko, AI 보컬.",
-      "song": "solitary-star"
+      "song": "solitary-star",
+      "status": "hidden"
     },
     {
       "id": "mv-later-missing-today",
@@ -26,7 +27,8 @@
       "duration": 197,
       "orient": "landscape",
       "note": "타이틀곡 「나중에 그리울 오늘」의 뮤직비디오입니다. 작사 Kan Eiko, AI 보컬.",
-      "song": "later-missing-today"
+      "song": "later-missing-today",
+      "status": "hidden"
     },
     {
       "id": "snow-autumn-mv",
@@ -40,7 +42,8 @@
       "duration": 153,
       "orient": "landscape",
       "note": "「눈 덮인 가을」의 뮤직비디오입니다. 단풍 위로 첫눈이 내려앉는 길. 작사 Kan Eiko, AI 보컬.",
-      "song": "snow-autumn"
+      "song": "snow-autumn",
+      "status": "hidden"
     },
     {
       "id": "water-light-mv",
@@ -54,14 +57,15 @@
       "duration": 217,
       "orient": "landscape",
       "note": "「물가에 남은 빛」의 뮤직비디오입니다. 늦가을 강가의 잔물결과 지난 오후의 기억. 작사 Kan Eiko, AI 보컬.",
-      "song": "water-light"
+      "song": "water-light",
+      "status": "hidden"
     },
     {
       "id": "poem-film-season",
       "title": "계절 수집",
       "en": "Poem Film",
       "kind": "시와 사진 영상",
-      "status": "planned",
+      "status": "hidden",
       "poster": "ms05-maple"
     }
   ]

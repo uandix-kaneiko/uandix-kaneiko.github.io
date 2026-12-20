@@ -21,14 +21,14 @@
   const W = id => by(D.writings, id);
   const T = id => by(D.music.tracks, id);
   const WK = id => by(D.walks, id);
-  const F = id => by(D.films.films, id);
+  const F = id => { const f = by(D.films.films, id); return f && f.status !== "hidden" ? f : undefined; };
   const EX = id => by(D.exhibitions, id);
   const current = () => EX(D.site.currentExhibition) || D.exhibitions.find(e => e.status === "current") || D.exhibitions[0];
   const portrait = p => { const [w, h] = String(p.ratio || "4/3").split("/").map(Number); return h > w; };
   const blog = id => D.site.links.blogPost + id;
   const isNew = pt => !!(pt && pt.newUntil && new Date().toISOString().slice(0, 10) <= pt.newUntil);
   const NEWTAG = '<em class="newtag">새로 걸림</em>';
-  const readyFilms = () => D.films.films.filter(f => f.status !== "planned");
+  const readyFilms = () => D.films.films.filter(f => f.status !== "planned" && f.status !== "hidden");
   let io0 = null;
   const views0 = ["exhibition", "photo", "literature", "music", "cinema", "journey", "about", "traces", "archive"];
   const draftTag = x => x && (x.sample || x.draftTitle) ? ` <span class="tag draft">${x.sample ? "샘플 글" : "가제"}</span>` : "";
@@ -349,7 +349,7 @@ ${D.writings.some(w => w.sample) ? '<p class="notice">‘샘플 글’ 표시가
       <h1>${esc(t.title)}</h1><p class="mute" style="margin:12px 0 0">작사 ${esc(D.site.author)} · AI 보컬 · ${fmtTime(t.duration)}${t.date ? " · " + esc(t.date) : ""}</p>
       <div class="prog"><input type="range" min="0" max="1000" value="0" data-seek aria-label="재생 위치"><div class="tm"><span data-cur>0:00</span><span data-dur>${fmtTime(t.duration)}</span></div></div>
       <div class="ctl"><button type="button" data-prev aria-label="이전 곡">⏮</button><button class="pp" type="button" data-play="${t.id}" aria-label="재생"><span data-pl="${t.id}">▶</span></button><button type="button" data-next aria-label="다음 곡">⏭</button>${vol}</div>
-      <p class="mute" style="font-size:13px;margin:20px 0 0">음악은 누를 때만 재생됩니다. 다른 전시실로 옮겨도 이어서 들리고, 영상을 틀면 잠시 멈춥니다.</p>
+      <p class="mute" style="font-size:13px;margin:20px 0 0">음악은 누를 때만 재생됩니다. 다른 전시실로 옮겨도 이어서 들립니다.</p>
     </div>
   </div>
 </div></section>
@@ -466,7 +466,7 @@ ${D.site.making ? `<section class="band tight making"><div class="wrap reveal">
     const list = D.exhibitions.filter(e => archYear === "all" || String(e.year) === archYear);
     document.title = "지난 전시 · ATELIER KANEIKO";
     const exCard = e => {
-      const c = e.cover && P(e.cover.photo), works = (e.works || []).length, ws = (e.writings || []).length, fs = (e.films || []).length;
+      const c = e.cover && P(e.cover.photo), works = (e.works || []).length, ws = (e.writings || []).length, fs = (e.films || []).map(F).filter(Boolean).length;
       if (e.status === "upcoming") return `<div class="ex upcoming reveal"><div class="in"><div class="k">${e.colors && e.colors.swatch ? `<i aria-hidden="true" style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:${esc(e.colors.swatch[0])}"></i>` : ""}다음 전시 · ${esc(e.label)}${e.colors && e.colors.season ? " · " + esc(e.colors.season) : ""}</div><h3>${esc(e.title)}</h3><p class="mute" style="margin:0">${esc(e.intro)}</p></div></div>`;
       return `<a class="ex reveal" href="#/exhibition/${e.id}">${c ? pic(c.file, c.title, { thumb: true }) : "<div></div>"}<div class="in"><div class="k">${e.status === "current" ? "지금 열린 전시" : "지난 전시"} · ${esc(e.label)} · ${esc(e.period || "")}</div><h3>${esc(e.title)}</h3><p class="mute" style="margin:0">${esc(e.subtitle || "")}</p><p style="margin:6px 0 0;font-size:14px">사진 ${works}점${ws ? ` · 글 ${ws}편` : ""}${fs ? ` · 영상 ${fs}편` : ""}</p>${e.colors && e.colors.swatch ? `<div class="sw">${e.colors.swatch.map(s => `<i aria-hidden="true" style="background:${esc(s)}"></i>`).join("")}<span class="mute" style="font-size:12px;align-self:center">${esc(e.colors.season || "")}</span></div>` : ""}</div></a>`;
     };
@@ -475,14 +475,14 @@ ${D.site.making ? `<section class="band tight making"><div class="wrap reveal">
   <div class="filters" role="group" aria-label="연도">${[["all", "전체"]].concat(years.map(y => [String(y), y + "년"])).map(([k, l]) => `<button class="chip" type="button" data-year="${k}" aria-pressed="${k === archYear}">${l}</button>`).join("")}</div>
   <div class="exlist">${list.map(exCard).join("")}</div>
   ${head("주제별로 보기", "By Theme")}
-  <div class="threads" style="margin-top:0">${D.photos.parts.map(pt => { const ps = D.photos.photos.filter(p => p.part === pt.id); const first = ps[0]; return ps.length ? `<a href="#/photo/${first.id}" style="--c:${pt.color || "#8A6A4F"}"><div class="k">${pt.pre || ""}제${pt.no}부 · ${esc(pt.en)}</div><b>${esc(pt.title)}</b><span>사진 ${ps.length}점</span></a>` : ""; }).join("")}<a href="#/literature" style="--c:#8A6A4F"><div class="k">문학</div><b>시와 산문</b><span>${D.writings.length}편</span></a><a href="#/music" style="--c:#8A7192"><div class="k">음악</div><b>계절의 음악</b><span>${D.music.tracks.length}곡</span></a><a href="#/cinema" style="--c:#6B6F78"><div class="k">영상</div><b>상영작</b><span>${readyFilms().length}편</span></a></div>
+  <div class="threads" style="margin-top:0">${D.photos.parts.map(pt => { const ps = D.photos.photos.filter(p => p.part === pt.id); const first = ps[0]; return ps.length ? `<a href="#/photo/${first.id}" style="--c:${pt.color || "#8A6A4F"}"><div class="k">${pt.pre || ""}제${pt.no}부 · ${esc(pt.en)}</div><b>${esc(pt.title)}</b><span>사진 ${ps.length}점</span></a>` : ""; }).join("")}<a href="#/literature" style="--c:#8A6A4F"><div class="k">문학</div><b>시와 산문</b><span>${D.writings.length}편</span></a><a href="#/music" style="--c:#8A7192"><div class="k">음악</div><b>계절의 음악</b><span>${D.music.tracks.length}곡</span></a></div>
 </div></section>`;
   }
 
   /* ── 주소 → 화면 ── */
   const LEGACY = { "#exhibition": "#/exhibition", "#works": "#/exhibition", "#writing": "#/literature", "#music": "#/music", "#walk": "#/journey", "#travel": "#/journey", "#artist": "#/about", "#archive": "#/archive" };
   function normalize(h) {
-    if (/^#\/cinema\/?$/.test(h)) return "#/music";
+    if (/^#\/cinema(\/.*)?$/.test(h)) return "#/music";
     if (LEGACY[h]) return LEGACY[h];
     let m;
     if ((m = h.match(/^#ex-(.+)$/))) return "#/exhibition/" + m[1];
