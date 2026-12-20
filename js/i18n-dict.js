@@ -4,7 +4,7 @@ window.I18N_DICT = {
   "ATELIER KANEIKO 처음으로": "ATELIER KANEIKO home",
   "디지털 전시관": "Digital Gallery",
   "메뉴": "Menu", "전시실": "Galleries", "바닥 메뉴": "Footer menu",
-  "전시": "Exhibition", "사진": "Photography", "문학": "Literature",
+  "전시": "Exhibition", "사진": "Photography", "문학": "Literature", "웹툰": "Webtoon",
   "흔적": "Traces",
   "능선": "Trail", "음악": "Music", "영상": "Films",
   "능선 위의 계절": "Seasons on the Ridge", "작가의 방": "The Artist", "머문 흔적": "Traces", "지난 전시": "Archive",
