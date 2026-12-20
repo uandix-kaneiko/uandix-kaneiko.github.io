@@ -418,7 +418,7 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
 <section class="band ab-id"><div class="wrap ab-grid">
   <figure class="reveal">${pic("sj01-larch-tunnel", "낙엽송 터널, 선자령")}<figcaption>선자령, 2026년 12월</figcaption></figure>
   <div class="reveal"><div class="k">ABOUT ME — MY IDENTITY</div><i class="ab-rule"></i><p class="ab-tags">직장인. 여행자. 기록자.</p>
-    <div class="ab-body ab-poem"><p>오랜 시간 책임과 역할에 충실하며 살아왔다.</p><p>이제는 익숙한 일상 너머에서<br>세상의 새로운 풍경을 만나고,<br>그 안에서 나만의 시간을 발견한다.</p><p>걷다가 멈춘 자리에서 만난 순간을<br>사진과 글, 그리고 노래로 남긴다.</p></div></div>
+    <div class="ab-body ab-poem"><p>오랜 시간 책임과 역할에 충실하며 살아왔다.</p><p>이제는 익숙한 일상 너머에서<br>세상의 새로운 풍경을 만나고,<br>그 안에서 나만의 시간을 발견한다.</p><p>걷다가 멈춘 자리에서 만난 순간을<br>사진과 글, 그리고 노래로 남긴다.</p></div><p class="ab-credit" data-noi18n><i></i><b>Kan Eiko</b><span>Youngho Ham</span></p></div>
 </div></section>
 <section class="band ab-ph"><div class="wrap reveal"><div class="k">MY PHILOSOPHY</div><i class="ab-rule c"></i><h2 class="ab-h2">세상을 바라보는 나의 시선</h2>
   <div class="ab-body ab-poem"><p>사진은 나에게 기술이나 성취가 아닌<br>삶의 순간을 기억하는 방법이다.</p><p>자연의 고요함과 도시의 오래된 흔적,<br>평범한 일상 속 작은 아름다움까지.</p><p>내가 걸었던 길과 그곳에서 느꼈던 감정을<br>사진이라는 언어로 남기고 싶다.</p></div>
@@ -426,7 +426,7 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
   <p class="ab-sign" data-noi18n><i></i>Kan Eiko · PHOTO ARCHIVE</p>
 </div></section>
 <section class="band"><div class="wrap"><div class="k">FIVE PERSPECTIVES</div><i class="ab-rule"></i><p class="ab-body">제가 세상을 바라보는 다섯 가지 시선입니다.</p>
-  <div class="ab-ps">${VIEWS.map((v, i) => `<div class="ab-p reveal"><figure>${pic(v[4], v[2])}</figure><div><div class="ab-n">0${i + 1}</div><h3 data-noi18n>${v[1]}</h3><h4>${v[2]}</h4><p>${v[3]}</p><a href="#/photo/${v[0]}">사진 전시실에서 보기 →</a></div></div>`).join("")}</div>
+  <div class="ab-ps">${VIEWS.map((v, i) => `<div class="ab-p reveal"><figure>${pic(v[4], v[2])}</figure><div><div class="ab-n">0${i + 1}</div><h3 data-noi18n>${v[1]}</h3><h4>${v[2]}</h4><p>${v[3]}</p><a href="#/photo/${v[0]}">사진 아카이브에서 보기 →</a></div></div>`).join("")}</div>
 </div></section>
 <section class="band tight"><div class="wrap artist">
   <div class="reveal"><p class="motto">${esc(a.motto)}</p><p class="mute" style="font-size:13px;margin-top:14px">— ${esc(a.mottoSource)}</p></div>

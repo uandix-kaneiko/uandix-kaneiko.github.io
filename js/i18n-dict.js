@@ -1,5 +1,6 @@
 /* 영어 화면 문구 사전 (js/i18n.js 가 사용). 한국어 문장 그대로를 왼쪽에, 영어를 오른쪽에 적습니다. */
 window.I18N_DICT = {
+  "사진 아카이브에서 보기 →": "View in the Photo Archive →",
   "사진 아카이브": "Photo Archive",
   "셋째 장": "Part three",
   "직장인. 여행자. 기록자.": "Office worker. Traveler. Recorder.",
