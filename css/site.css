@@ -613,3 +613,78 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 .ab-sign i{display:block;width:40px;height:1px;background:var(--acc);margin:0 auto 18px;opacity:.7}
 .ab-quote{word-break:keep-all}
 @media(max-width:480px){.ab-quote{font-size:19px;line-height:1.8}}
+
+/* ── 홈 첫 화면 (2026-12-20 개편 · 5단 에디토리얼) ── */
+.hx{--hx-pad:max(var(--pad),calc((100% - 1160px)/2));--hx-mist:color-mix(in srgb,var(--ink) 4%,var(--bg));font-family:var(--serif);font-weight:300;line-height:1.8}
+.hx img{display:block;width:100%;height:auto;object-fit:cover;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.hx a{color:inherit;text-decoration:none}
+.hx h1,.hx h2,.hx h3{font-family:var(--serif);font-weight:400;margin:0}
+.hx-eb{display:block;font:500 11px/1.5 var(--sans);letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+.hx-dash::before{content:"";display:inline-block;width:28px;height:1px;background:var(--mute);vertical-align:middle;margin-right:12px}
+.hx-en{font:italic 400 clamp(19px,2vw,24px)/1.4 var(--en);color:var(--mute)}
+.hx-link{display:inline-block;font:14px var(--sans);border-bottom:1px solid var(--mute);padding-bottom:3px}
+.hx-btn{display:inline-block;border:1px solid var(--ink);padding:12px 24px;font:14px var(--sans);color:var(--ink)}
+.hx-btn.solid{background:var(--ink);color:var(--bg)}
+.hx-cap span:last-child,.hx figcaption span:last-child{white-space:nowrap}
+.hx-cap,.hx figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font:12px var(--sans);color:var(--mute)}
+.hx-sec{padding:clamp(64px,10vw,120px) var(--hx-pad)}
+.hx-mist{background:var(--hx-mist)}
+.hx-h2{font-size:clamp(27px,3.6vw,42px)!important;line-height:1.4;margin:12px 0 36px!important}
+.hx-center{text-align:center}
+.hx-hero{display:grid;gap:clamp(24px,5vw,70px);align-items:center;padding:clamp(24px,6vw,80px) var(--hx-pad) clamp(36px,5vw,60px);min-height:calc(100svh - 90px)}
+.hx-hero figure{margin:0}.hx-hero figure img{aspect-ratio:4/3}
+.hx-hero h1{font-size:clamp(42px,6.4vw,82px);line-height:1.15;margin:16px 0 8px;letter-spacing:.01em}
+.hx-hero .hx-en{font-size:clamp(22px,2.6vw,34px)}
+.hx-sub{font-size:clamp(16px,1.6vw,19px);margin:22px 0 0}
+.hx-meta{font:13px var(--sans);color:var(--mute);margin:8px 0 0}
+.hx-act{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:30px}
+.hx-play{border:0;background:none;color:var(--ink);font:14px var(--sans);cursor:pointer;padding:6px 0}
+@media(min-width:900px){.hx-hero{grid-template-columns:.9fr 1.25fr}.hx-hero figure{order:2}}
+.hx-latest{padding:0 var(--hx-pad)}
+.hx-latest .latest{max-width:none;margin:0;border-top:1px solid var(--line);padding-top:22px}
+.hx-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:30px}
+.hx-top a{font:13px var(--sans);color:var(--mute)}
+.hx-feat{display:grid;gap:clamp(22px,6vw,80px);align-items:center}
+@media(min-width:900px){.hx-feat{grid-template-columns:1.15fr 1fr}}
+.hx-fig{display:block}
+.hx-no{font:500 12px var(--sans);letter-spacing:.16em;color:var(--mute)}
+.hx-feat h2{font-size:clamp(28px,3.4vw,40px);line-height:1.3;margin:12px 0 2px}
+.hx-feat p{font-size:clamp(16px,1.5vw,19px);margin:22px 0 26px}
+.hx-audio{margin-top:clamp(40px,6vw,70px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+.hx-ar{display:flex;align-items:center;gap:16px}
+.hx-pp{width:46px;height:46px;border:1px solid var(--mute);border-radius:50%;background:none;color:var(--ink);display:grid;place-items:center;flex:none;font-size:13px;cursor:pointer}
+.hx-at{flex:1;min-width:0}.hx-at small{display:block;font:11px var(--sans);letter-spacing:.12em;color:var(--mute)}.hx-at b{font-weight:400;font-size:17px}
+.hx-d,.hx-audio summary{font:13px var(--sans);color:var(--mute)}
+.hx-audio summary{list-style:none;cursor:pointer;margin-top:10px}.hx-audio summary::-webkit-details-marker{display:none}
+.hx-audio ol{list-style:none;margin:12px 0 16px;padding:0}
+.hx-audio li{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.hx-audio li button{border:0;background:none;color:var(--ink);font:15px var(--serif);cursor:pointer;text-align:left;padding:4px 0}
+.hx-audio li em{font:normal 12px var(--sans);color:var(--mute)}
+.hx-cards{display:grid;gap:clamp(28px,3vw,40px)}
+@media(min-width:760px){.hx-cards{grid-template-columns:repeat(3,1fr)}.hx-cards img{aspect-ratio:4/5}}
+.hx-cards a{display:block}.hx-cards img{aspect-ratio:16/10}
+.hx-cards h3{font-size:clamp(21px,2.2vw,26px);margin:18px 0 6px}
+.hx-cards p{font-size:14.5px;color:var(--mute);margin:0}
+.hx-cards span{display:block;font:italic 14px var(--en);letter-spacing:.14em;color:var(--mute);margin-top:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.hx-rooms{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,50px) clamp(12px,3vw,40px)}
+.hx-rooms a{display:block}.hx-rooms img{aspect-ratio:16/10}
+.hx-rooms a>div{margin-top:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.hx-rooms h3{font-size:clamp(17px,2.2vw,26px);margin:4px 0 2px}
+.hx-rooms small{display:block;font:12px var(--sans);color:var(--mute)}
+.hx-art{padding-top:clamp(20px,4vw,40px)}
+.hx-artg{display:grid;gap:clamp(30px,6vw,80px);align-items:center}
+@media(min-width:900px){.hx-artg{grid-template-columns:1.3fr 1fr}}
+.hx-artg blockquote{font-size:clamp(27px,3.6vw,46px);line-height:1.6;margin:22px 0 14px}
+.hx-artg .hx-fig img{aspect-ratio:4/5}
+.hx-d2{font-size:15px;color:var(--mute);margin:26px 0 22px}
+.hx-traces{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(28px,4vw,44px) 0;margin-top:clamp(50px,8vw,90px)}
+.hx-traces .hx-h2{margin:8px 0 0!important}
+.hx-cat{display:flex;align-items:center;gap:16px}
+.hx-cat img{width:64px;height:auto;background:none;object-fit:contain;flex:none}
+.hx-next{display:grid;gap:36px;padding:clamp(20px,4vw,40px) var(--hx-pad) clamp(60px,8vw,90px)}
+@media(min-width:900px){.hx-next{grid-template-columns:1fr 1fr}}
+.hx-next h3{font-size:clamp(24px,2.6vw,30px);margin:10px 0 2px}
+.hx-next small{display:block;font:13px var(--sans);color:var(--mute);margin-bottom:18px}
+.hx-studio{display:flex;gap:22px;align-items:flex-start}
+.hx-studio img{width:110px;aspect-ratio:3/4;flex:none}
+@media(max-width:600px){.hx-hero{min-height:auto;padding-top:18px}.hx-hero h1{font-size:44px;margin-top:10px}.hx-studio img{width:84px}.hx-latest .lt img{width:130px;height:130px}}
