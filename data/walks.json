@@ -1,5 +1,20 @@
 [
   {
+    "id": "achasan-yongmasan",
+    "title": "아차산·용마산, 겨울나무가 서 있는 능선",
+    "type": "등산",
+    "date": "2026.12.19",
+    "dateLabel": null,
+    "region": "서울",
+    "km": 6.76,
+    "time": "2시간 36분",
+    "up": 302,
+    "top": 348,
+    "course": "시루봉 – 아차산 – 용마산",
+    "lede": "시루봉 언덕의 겨울나무 한 그루에서 시작해, 잎을 다 내려놓은 숲을 따라 아차산과 용마산까지 걸었다.",
+    "photo": "ay01-lone-tree"
+  },
+  {
     "id": "taegisan",
     "title": "태기산, 안개가 걷히는 자리",
     "type": "등산",

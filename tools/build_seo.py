@@ -39,6 +39,37 @@ def nice_date(d):
     return f"{m.group(1)}. {int(m.group(2))}. {int(m.group(3))}" if m else str(d or "")
 
 
+def build_rss():
+    """새 글·산행 기록·노래를 모아 rss.xml 을 만듭니다 (네이버 서치어드바이저 RSS 제출용)."""
+    from email.utils import format_datetime
+    from datetime import datetime, timezone, timedelta
+    KST = timezone(timedelta(hours=9))
+    def pd(d):
+        nums = re.findall(r"\d+", str(d or ""))
+        if len(nums) < 3:
+            return None
+        return datetime(int(nums[0]), int(nums[1]), int(nums[2]), 9, 0, tzinfo=KST)
+    items = []
+    for w in load("writings"):
+        items.append((pd(w.get("date")), f"「{w['title']}」 · {w.get('place','')}", f"{SITE}/literature/{w['id']}/", short(w.get("text"))))
+    for w in load("walks"):
+        items.append((pd(w.get("date")), f"[산행 기록] {w['title']}", f"{SITE}/trail/#{w['id']}", short(w.get("lede") or w.get("course"))))
+    for t in load("music")["tracks"]:
+        if t.get("date"):
+            items.append((pd(t.get("date")), f"[노래] 「{t['title']}」", f"{SITE}/music/{t['id']}/", short(t.get("intro") or t.get("lyrics"))))
+    items = sorted([i for i in items if i[0]], key=lambda i: i[0], reverse=True)[:40]
+    out = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0"><channel>',
+           '<title>ATELIER KANEIKO · 걷고, 머물고, 쓰다</title>', f'<link>{SITE}/</link>',
+           '<description>Kan Eiko의 디지털 전시관 — 산행 기록, 시와 산문, 노래</description>', '<language>ko</language>']
+    for d, title, link, desc in items:
+        out.append(f"<item><title>{esc(title)}</title><link>{esc(link)}</link><guid>{esc(link)}</guid>"
+                   f"<pubDate>{format_datetime(d)}</pubDate><description>{esc(desc)}</description></item>")
+    out.append("</channel></rss>")
+    with open(os.path.join(ROOT, "rss.xml"), "w", encoding="utf-8") as f:
+        f.write("\n".join(out) + "\n")
+    return len(items)
+
+
 def main():
     template = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     site, photos, writings, music, films, exhibitions = (
@@ -151,7 +182,8 @@ def main():
         f.write("</urlset>\n")
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /moved.html\n\nSitemap: {SITE}/sitemap.xml\n")
-    print(f"검색용 페이지 {len(pages)}개, sitemap 주소 {len(urls)}개를 만들었습니다.")
+    n = build_rss()
+    print(f"검색용 페이지 {len(pages)}개, sitemap 주소 {len(urls)}개, RSS 글 {n}개를 만들었습니다.")
 
 
 if __name__ == "__main__":
