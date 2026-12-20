@@ -139,7 +139,7 @@
     const fRoom = films[0], fPoster = fRoom && (P(fRoom.poster) ? P(fRoom.poster).file : fRoom.poster);
     const tr = D.travel.find(t => t.photo) || { photo: (D.photos.photos.find(p => p.walk && p.part === "light") || {}).file, title: "산행" };
     const past = D.exhibitions.filter(e => e.status === "archived");
-    document.title = "ATELIER KANEIKO · 걷고, 머물고, 쓰다";
+    document.title = "ATELIER KANEIKO 아뜰리에 칸에이코 · 걷고, 머물고, 쓰다";
     const L = D.site.label || {};
     return `
 <section class="entrance"><div class="wrap">

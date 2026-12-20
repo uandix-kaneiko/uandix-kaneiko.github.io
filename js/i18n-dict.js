@@ -1,5 +1,6 @@
 /* 영어 화면 문구 사전 (js/i18n.js 가 사용). 한국어 문장 그대로를 왼쪽에, 영어를 오른쪽에 적습니다. */
 window.I18N_DICT = {
+  "아뜰리에 칸에이코 · Kan Eiko": "Atelier Kaneiko · Kan Eiko",
   "오랜 시간 책임과 역할에 충실하며 살아왔다.": "For a long time, I have lived devoted to my duties and roles.",
   "이제는 익숙한 일상 너머에서": "Now, beyond the familiar everyday,", "세상의 새로운 풍경을 만나고,": "I meet new landscapes of the world,", "그 안에서 나만의 시간을 발견한다.": "and within them, I find time of my own.",
   "세상을 바라보는 나의 시선": "How I look at the world",
