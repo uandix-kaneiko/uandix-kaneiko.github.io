@@ -246,7 +246,7 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     setExColors(null);
     const parts = D.photos.parts, all = D.photos.photos, ex = current();
     const count = all.filter(p => p.no).length;
-    document.title = "사진 전시실 · ATELIER KANEIKO";
+    document.title = "사진 아카이브 · ATELIER KANEIKO";
     return roomTitle("02", "PHOTO ARCHIVE", "사진 아카이브", `지금까지 계절 기획전에 걸었던 ${count}점을 모두 모아 두었습니다. 전시별로, 혹은 다섯 가지 시선으로 골라 보실 수 있습니다. 전시 이야기 전체는 「지난 전시」에 그대로 남아 있습니다. 작품을 누르면 전체 화면으로 열리고, 같은 날의 글과 음악, 산행 기록으로 이어집니다.`,
       `<div class="chip-groups" style="margin-top:30px">${viewChips("")}${(() => { const used = new Set(); const groups = [current(), ...D.exhibitions.filter(e => e !== current() && e.status === "archived")].map(e => { const ps = (e.parts || []).map(PART).filter(Boolean); ps.forEach(p => used.add(p.id)); return [e, ps]; }); const rest = parts.filter(p => !used.has(p.id)); if (rest.length) groups.push([null, rest]);
         return groups.filter(g => g[1].length).map(([e, ps]) => `<div class="chip-group${e && e.status === "archived" ? " past" : ""}">${e ? `<div class="cg-k">${esc(e.season || "")} · 「${esc(e.title)}」${e.status === "archived" ? " · 지난 전시" : ""}</div>` : ""}<nav class="chips" aria-label="장 바로가기">${ps.map(pt => `<button class="chip pchip" type="button" data-part="${pt.id}"${pt.color ? ` style="--c:${pt.color}"` : ""}><i></i>제${pt.no}부 ${esc(pt.title)}${isNew(pt) ? NEWTAG : ""}</button>`).join("")}</nav></div>`).join(""); })()}</div>`)
@@ -256,12 +256,13 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
   function photoView(vid) {
     setExColors(null);
     const v = VIEW(vid), list = D.photos.photos.filter(p => p.view === vid);
-    document.title = `${v[1]} · 사진 전시실 · ATELIER KANEIKO`;
+    document.title = `${v[1]} · 사진 아카이브 · ATELIER KANEIKO`;
     return roomTitle("02", "PHOTOGRAPHY · " + v[1], v[2], v[3], `<div class="chip-groups" style="margin-top:30px">${viewChips(vid)}</div>`)
       + `<div class="wrap" style="padding:0 var(--pad)">${list.length ? `<section class="part-block">${wallHTML(list)}</section>` : `<p class="mute view-empty">이 시선의 사진은 다음 전시에서 걸릴 예정입니다.</p>`}</div><div style="height:clamp(60px,8vw,120px)"></div>`;
   }
 
   function lost() {
+    document.title = "찾을 수 없음 · ATELIER KANEIKO";
     return `<section class="band lost"><div class="wrap"><div class="cat-guide cg-lost"><img src="brand/cats/guide.png" alt="" aria-hidden="true" class="cat"><p class="say">길을 잃으셨나요?<br>등불 들고 입구까지 모셔다 드릴게요.</p><a class="btn solid" href="#/">입구로 →</a></div></div></section>`;
   }
   function photoViewer(id) {
@@ -269,7 +270,7 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     const i = all.findIndex(p => p.id === id), p = all[i];
     if (!p) return photoRoom();
     const prev = all[(i - 1 + all.length) % all.length], next = all[(i + 1) % all.length];
-    document.title = `${p.title} · 사진 전시실 · ATELIER KANEIKO`;
+    document.title = `${p.title} · 사진 아카이브 · ATELIER KANEIKO`;
     document.body.style.overflow = "hidden";
     keyHandler = e => { if (e.key === "ArrowLeft") location.hash = "#/photo/" + prev.id; else if (e.key === "ArrowRight") location.hash = "#/photo/" + next.id; else if (e.key === "Escape") location.hash = "#/photo"; };
     const w = p.writing && W(p.writing);
@@ -371,7 +372,7 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
     const ready = readyFilms(), f = ready[0];
     document.title = "영상 전시실 · ATELIER KANEIKO";
     return `<section class="band stage"><div class="wrap">
-  <div class="k">ROOM 05 · CINEMA</div><h1 style="font-weight:300;font-size:clamp(46px,6vw,84px);margin:16px 0 52px">영상 전시실</h1>
+  <div class="k">ROOM 04 · CINEMA</div><h1 style="font-weight:300;font-size:clamp(46px,6vw,84px);margin:16px 0 52px">영상 전시실</h1>
   ${f ? `<div class="cine">${posterHTML(f, true)}<div><div style="font-size:13px;color:var(--stage-acc)">상영 중 · ${esc(f.kind)}</div><h2 style="font-weight:300;font-size:clamp(34px,4vw,48px);margin-top:14px">${esc(f.title)}</h2>${f.note ? `<p class="serif" style="font-size:18px;line-height:1.9;color:#c9bfb2;margin:20px 0 0;max-width:32em">${esc(f.note)}</p>` : ""}
     <div class="cta"><a class="btn" style="background:var(--stage-ink);color:var(--stage);border-color:transparent" href="#/cinema/${f.id}">▶ 상영하기</a>${f.photo ? `<a class="btn" href="#/photo/${f.photo}">같은 날의 사진 →</a>` : ""}</div>
     <p class="mute" style="font-size:13px;margin-top:22px">영상을 재생하면 배경음악은 잠시 멈추고, 영상을 멈추면 다시 이어집니다.</p></div></div>` : ""}
@@ -413,7 +414,7 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
     setExColors(null);
     const a = D.site.artist;
     document.title = "작가의 방 · ATELIER KANEIKO";
-    return `<section class="ab-hero">${pic("tg10-windmill-cloudsea", "구름 바다 위 바람개비, 태기산", { eager: true })}<div class="ab-k-room">ROOM 07 · ABOUT</div><div class="wrap ab-ht"><div class="k">${esc(D.site.author)}</div><h1>BEYOND<br>THE EVERYDAY</h1><p>일상 너머,<br>나를 발견하는 시간</p></div></section>
+    return `<section class="ab-hero">${pic("tg10-windmill-cloudsea", "구름 바다 위 바람개비, 태기산", { eager: true })}<div class="ab-k-room">ROOM 05 · ABOUT</div><div class="wrap ab-ht"><div class="k">${esc(D.site.author)}</div><h1>BEYOND<br>THE EVERYDAY</h1><p>일상 너머,<br>나를 발견하는 시간</p></div></section>
 <section class="band ab-id"><div class="wrap ab-grid">
   <figure class="reveal">${pic("sj01-larch-tunnel", "낙엽송 터널, 선자령")}<figcaption>선자령, 2026년 12월</figcaption></figure>
   <div class="reveal"><div class="k">ABOUT ME — MY IDENTITY</div><i class="ab-rule"></i><p class="ab-tags">직장인. 여행자. 기록자.</p>
@@ -469,7 +470,7 @@ ${D.site.making ? `<section class="band tight making"><div class="wrap reveal">
       if (e.status === "upcoming") return `<div class="ex upcoming reveal"><div class="in"><div class="k">${e.colors && e.colors.swatch ? `<i aria-hidden="true" style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:${esc(e.colors.swatch[0])}"></i>` : ""}다음 전시 · ${esc(e.label)}${e.colors && e.colors.season ? " · " + esc(e.colors.season) : ""}</div><h3>${esc(e.title)}</h3><p class="mute" style="margin:0">${esc(e.intro)}</p></div></div>`;
       return `<a class="ex reveal" href="#/exhibition/${e.id}">${c ? pic(c.file, c.title, { thumb: true }) : "<div></div>"}<div class="in"><div class="k">${e.status === "current" ? "지금 열린 전시" : "지난 전시"} · ${esc(e.label)} · ${esc(e.period || "")}</div><h3>${esc(e.title)}</h3><p class="mute" style="margin:0">${esc(e.subtitle || "")}</p><p style="margin:6px 0 0;font-size:14px">사진 ${works}점${ws ? ` · 글 ${ws}편` : ""}${fs ? ` · 영상 ${fs}편` : ""}</p>${e.colors && e.colors.swatch ? `<div class="sw">${e.colors.swatch.map(s => `<i aria-hidden="true" style="background:${esc(s)}"></i>`).join("")}<span class="mute" style="font-size:12px;align-self:center">${esc(e.colors.season || "")}</span></div>` : ""}</div></a>`;
     };
-    return roomTitle("08", "ARCHIVE", "지난 전시", "계절마다 열었던 기획전을 그때의 모습 그대로 보관합니다. 사진과 함께 걸었던 소개 글, 시, 노래까지 전시 한 편을 다시 걸어 들어갈 수 있습니다. 작품만 모아 보시려면 <a class=\"more\" href=\"#/photo\">사진 아카이브</a>로 가세요.")
+    return roomTitle("07", "ARCHIVE", "지난 전시", "계절마다 열었던 기획전을 그때의 모습 그대로 보관합니다. 사진과 함께 걸었던 소개 글, 시, 노래까지 전시 한 편을 다시 걸어 들어갈 수 있습니다. 작품만 모아 보시려면 <a class=\"more\" href=\"#/photo\">사진 아카이브</a>로 가세요.")
       + `<section class="band tight"><div class="wrap">
   <div class="filters" role="group" aria-label="연도">${[["all", "전체"]].concat(years.map(y => [String(y), y + "년"])).map(([k, l]) => `<button class="chip" type="button" data-year="${k}" aria-pressed="${k === archYear}">${l}</button>`).join("")}</div>
   <div class="exlist">${list.map(exCard).join("")}</div>
@@ -506,7 +507,7 @@ ${D.site.making ? `<section class="band tight making"><div class="wrap reveal">
     const views = {
       "": home, exhibition: () => exhibition(id), photo: () => id ? (VIEW(id) ? photoView(id) : photoViewer(id)) : photoRoom(),
       literature: () => id ? writingView(id) : literature(), music: () => music(id), cinema: () => id ? filmView(id) : cinema(),
-      journey, about, archive, traces: () => traces(id)
+      journey: () => { location.replace("/trail/"); return ""; }, about, archive, traces: () => traces(id)
     };
     const fn = views[room] || (raw.startsWith("#/") && room ? lost : home);
     document.documentElement.dataset.room = views[room] ? room : "";
@@ -604,7 +605,7 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
     if (id === "admin") return tracesAdmin();
     const L = D.site.label || {};
     const C = (L.seasons || []).map(x => x[2]);
-    return `<style>${TR_CSS}</style>` + roomTitle("09", "TRACES", "머문 흔적", "어떤 풍경 앞에서 잠시 멈추셨나요?<br>마음에 남은 순간을 한 줄 남겨 주세요.<em>당신의 문장도 이 계절의 작품이 됩니다.</em>", `<img class="gb-sit" src="brand/sitter-${(m => m <= 2 || m === 12 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "autumn")(new Date().getMonth() + 1)}.svg?v=20261203c" alt="" aria-hidden="true">`).replace('class="room-title"', 'class="room-title gb-title"') + `
+    return `<style>${TR_CSS}</style>` + roomTitle("06", "TRACES", "머문 흔적", "어떤 풍경 앞에서 잠시 멈추셨나요?<br>마음에 남은 순간을 한 줄 남겨 주세요.<em>당신의 문장도 이 계절의 작품이 됩니다.</em>", `<img class="gb-sit" src="brand/sitter-${(m => m <= 2 || m === 12 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "autumn")(new Date().getMonth() + 1)}.svg?v=20261203c" alt="" aria-hidden="true">`).replace('class="room-title"', 'class="room-title gb-title"') + `
 <section class="gb"><div class="wrap">
   <div class="cat-guide cg-gb"><img src="brand/cats/read.png" alt="" aria-hidden="true" class="cat"><p class="say">여기 한 줄 남겨 주시면<br>작가에게 전해 드릴게요.</p></div>
   <form class="gb-form" id="gbForm" novalidate>
@@ -621,7 +622,7 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
 </div></section>`;
   }
   function tracesAdmin() {
-    return `<style>${TR_CSS}</style>` + roomTitle("09", "TRACES · ADMIN", "머문 흔적 관리", "새로 남겨진 글을 확인하고 승인하는 곳이에요. 이 화면은 작가만 씁니다.") + `
+    return `<style>${TR_CSS}</style>` + roomTitle("06", "TRACES · ADMIN", "머문 흔적 관리", "새로 남겨진 글을 확인하고 승인하는 곳이에요. 이 화면은 작가만 씁니다.") + `
 <section class="gb"><div class="wrap">
   <form class="gb-form" id="gbKey"><label>관리 키<input name="key" type="password" autocomplete="current-password" placeholder="Cloudflare에 넣은 관리 키"></label><button class="ebtn ebtn-solid" type="submit">열기</button><div class="gb-msg" id="gbMsg" role="status"></div></form>
   <div class="gb-k">방문 · 작가 기기 제외</div><div id="gbStats" class="gb-stats"></div>

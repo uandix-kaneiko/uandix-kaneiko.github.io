@@ -194,6 +194,13 @@
     "toneLabel": "Second chapter",
     "poem": "The fog did not hurry.\nOne tree, one branch at a time,\nit slowly gave each form back.",
     "text": "On the morning climb from Yanggudumijae to Taegisan, the forest lay deep in fog.\nFrosted trees appeared one by one, and the sky brightened as I climbed.\nOn the ridge where the fog had lifted, I met a sea of clouds and the windmills."
+   },
+   "city-light": {
+    "title": "Where the Lights Linger",
+    "en": "불빛이 머무는 거리",
+    "poem": "I came down from the mountains and walked the city.\nStars had settled on the bookshelves,\nand the moon hung in the branches of winter trees.",
+    "text": "The weekend after the snowy ridges, I walked through COEX Starfield and the streets of Samseong-dong.\nPast the bright lights, winter trees and the moon were waiting on my way home.\nThe next day, under clear sunlight, our shadows lay long across the crosswalk.",
+    "toneLabel": "Part three"
    }
   },
   "categories": {
@@ -506,6 +513,69 @@
     "title": "Frost Lined Up Beneath the Sky",
     "place": "Taegisan, Hoengseong",
     "note": "Frost-covered larches stood side by side under the blue sky."
+   },
+   "city-crane": {
+    "title": "A Crane Overhead",
+    "en": "올려다본 하늘의 학",
+    "place": "COEX Starfield",
+    "note": "Under the glass roof, a crane was flying among the stars."
+   },
+   "city-lanterns": {
+    "title": "Lanterns and Three Peaks",
+    "en": "등불과 세 봉우리",
+    "place": "COEX Starfield"
+   },
+   "city-big-star": {
+    "title": "Shelves Beneath a Great Star",
+    "en": "큰 별 아래 서가",
+    "place": "COEX Starfield"
+   },
+   "city-round-shelf": {
+    "title": "Lights on the Round Shelves",
+    "en": "둥근 서가의 불빛",
+    "place": "COEX Starfield"
+   },
+   "city-newsstand": {
+    "title": "A Snowy Newsstand",
+    "en": "눈 덮인 가판대",
+    "place": "Samseong-dong"
+   },
+   "city-bear-tree": {
+    "title": "A Tree of Little Bears",
+    "en": "곰 인형 트리",
+    "place": "Samseong-dong"
+   },
+   "city-chandelier": {
+    "title": "A Small Tree Under the Chandelier",
+    "en": "샹들리에 아래 작은 트리",
+    "place": "Samseong-dong"
+   },
+   "city-spiral": {
+    "title": "A Tree of Light with a Star",
+    "en": "별을 얹은 빛의 나무",
+    "place": "COEX Plaza"
+   },
+   "city-lamp": {
+    "title": "Dry Leaves in Lamplight",
+    "en": "가로등이 비춘 마른 잎",
+    "place": "On the way home"
+   },
+   "city-moon": {
+    "title": "The Moon and Winter Trees",
+    "en": "달과 겨울나무",
+    "place": "On the way home",
+    "note": "Between the lit windows, a tree that had let go of every leaf was holding up the moon."
+   },
+   "city-pines": {
+    "title": "Three Pines",
+    "en": "소나무 세 그루",
+    "place": "Neighborhood street"
+   },
+   "city-shadows": {
+    "title": "Two Shadows on the Crosswalk",
+    "en": "횡단보도 위의 두 그림자",
+    "place": "Neighborhood street",
+    "note": "The low winter sun stretched us long across the road."
    }
   }
  },
@@ -628,6 +698,13 @@
    "region": "Gangwon",
    "course": "Yanggudumijae – forest road – Taegisan summit stone (1,261 m)",
    "lede": "Through a frosted forest deep in fog, to a ridge where the sky opened over a sea of clouds."
+  },
+  "achasan-yongmasan": {
+   "title": "Achasan & Yongmasan, a ridge where a winter tree stands",
+   "type": "Hike",
+   "region": "Seoul",
+   "course": "Sirubong – Achasan – Yongmasan",
+   "lede": "Starting from a single winter tree on the hill of Sirubong, I walked through bare forest to Achasan and Yongmasan."
   }
  },
  "music": {
@@ -775,6 +852,21 @@
    "title": "Windmills",
    "place": "Taegisan, Hoengseong",
    "text": "Above a sea of clouds\na few windmills stand\n\nWhen the wind comes, they turn\nWhen the wind rests, they rest too\n\nThe quiet diligence\nof things that never force a turn\n\nToday, I too\nwanted to stand like that"
+  },
+  "stars-on-shelves": {
+   "title": "Stars Settled on the Shelves",
+   "place": "COEX Starfield",
+   "text": "The stars I saw on mountains\nwere always out of reach\n\nThe city's stars\nhad come down to rest among the books\n\nlike sentences not yet read,\nwaiting for someone to open them"
+  },
+  "tree-holding-moon": {
+   "title": "The Tree Holding Up the Moon",
+   "place": "On the way home",
+   "text": "A tree that had let go of every leaf\nwas holding up the moon with bare branches\n\nWhile in each lit window\nsomeone's evening grew deeper\n\nthe tree, with hands that held nothing,\nstood carrying the brightest thing of all"
+  },
+  "two-shadows": {
+   "title": "Two Shadows",
+   "place": "Neighborhood street",
+   "text": "Sunday noon, I stood at the crosswalk waiting for the light.\nThe winter sun hung low, stretching our shadows beyond the white stripes.\n\nFor a long while I looked down at the two shadows lying side by side on the cracked paint.\nNo faces, no expressions, yet I knew at once whose they were.\n\nWhen the light changed and we began to walk, the shadows crossed silently with us.\nOn mountains or in the city, in the end it is things like these that walk beside me."
   }
  }
 }

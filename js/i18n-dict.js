@@ -1,5 +1,13 @@
 /* 영어 화면 문구 사전 (js/i18n.js 가 사용). 한국어 문장 그대로를 왼쪽에, 영어를 오른쪽에 적습니다. */
 window.I18N_DICT = {
+  "사진 아카이브": "Photo Archive",
+  "셋째 장": "Part three",
+  "직장인. 여행자. 기록자.": "Office worker. Traveler. Recorder.",
+  "찾을 수 없음": "Not found",
+  "불빛이 머무는 거리": "Where the Lights Linger",
+  "산에서 내려와 도시를 걸었다.": "I came down from the mountains and walked the city.",
+  "별은 서가 위에 내려앉고,": "Stars had settled on the bookshelves,",
+  "달은 겨울나무 가지에 걸려 있었다.": "and the moon hung in the branches of winter trees.",
   "아뜰리에 칸에이코 · Kan Eiko": "Atelier Kaneiko · Kan Eiko",
   "오랜 시간 책임과 역할에 충실하며 살아왔다.": "For a long time, I have lived devoted to my duties and roles.",
   "이제는 익숙한 일상 너머에서": "Now, beyond the familiar everyday,", "세상의 새로운 풍경을 만나고,": "I meet new landscapes of the world,", "그 안에서 나만의 시간을 발견한다.": "and within them, I find time of my own.",
@@ -119,6 +127,11 @@ window.I18N_DICT = {
 };
 /* 숫자·이름이 섞인 문구는 규칙으로 바꿉니다 (위에서부터 차례로) */
 window.I18N_RULES = [
+  [/^지금까지 계절 기획전에 걸었던 (\d+)점을 모두 모아 두었습니다\. 전시별로, 혹은 다섯 가지 시선으로 골라 보실 수 있습니다\. 전시 이야기 전체는 「지난 전시」에 그대로 남아 있습니다\. 작품을 누르면 전체 화면으로 열리고, 같은 날의 글과 음악, 산행 기록으로 이어집니다\.$/, "All $1 works hung in the seasonal exhibitions are gathered here. Browse by exhibition or by the five perspectives. The full exhibition stories remain in the Archive. Tap a work to view it full screen and follow it to the writing, music and hiking record from the same day."],
+  [/^지금까지 계절 기획전에 걸었던(?: (\d+)점을)?$/, "All $1"],
+  [/^점을 모두 모아 두었습니다\. 전시별로, 혹은 다섯 가지 시선으로 골라 보실 수 있습니다\. 전시 이야기 전체는$/, "works hung in the seasonal exhibitions are gathered here. Browse by exhibition or by the five perspectives. The full exhibition stories remain in"],
+  [/^에 그대로 남아 있습니다\. 작품을 누르면 전체 화면으로 열리고, 같은 날의 글과 음악, 산행 기록으로 이어집니다\.$/, ". Tap a work to view it full screen and follow it to the writing, music and hiking record from the same day."],
+  [/^걷다가 멈춘 곳에서 찍은$/, "Taken where I stopped walking:"], [/^점의 풍경$/, "landscapes"],
   [/^(\d{4}–\d{2}) 겨울 기획전$/, "Winter Exhibition $1"], [/^(.+) 기획전$/, "$1 Exhibition"],
   [/^(\d{4})\. (\d+)\. (\d+) 개막 · 대관령 선자령 외$/, "Opened $2/$3/$1 · Seonjaryeong, a snowy ridge in Daegwallyeong, and more"],
   [/^재생목록 \((\d+)\) \+$/, "Playlist ($1) +"],
