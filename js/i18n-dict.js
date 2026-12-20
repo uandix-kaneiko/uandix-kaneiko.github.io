@@ -1,5 +1,7 @@
 /* 영어 화면 문구 사전 (js/i18n.js 가 사용). 한국어 문장 그대로를 왼쪽에, 영어를 오른쪽에 적습니다. */
 window.I18N_DICT = {
+  "· 계절마다 여는 디지털 전시관": "· A digital gallery opened season by season",
+  "직장인. 여행자. 기록자. 걷다가 멈춘 자리에서 만난 순간을 사진과 글, 노래로 남깁니다.": "Office worker. Traveler. Recorder. I keep the moments met where I stopped walking in photos, words and songs.",
   "전시별로 보기": "By exhibition",
   "시선별로 보기": "By perspective",
   "← 사진 아카이브 전체": "← All of the Photo Archive",

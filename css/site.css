@@ -716,8 +716,13 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 .ab-credit span{font-size:15px;color:var(--mute);font-style:italic}
 .ab-credit span::before{content:"·";margin-right:12px;font-style:normal}
 
-/* 휴대폰 첫 화면 · 작가 인사말 */
-.hx-greet{display:none}
+/* 첫 화면 · 전시관 소개와 작가 인사말 */
+.hx-greet{display:block;margin:72px auto 24px;max-width:620px;padding:0 28px;text-align:center}
+.hx-greet p{margin:0 0 14px;font-family:"Gowun Batang",serif;font-size:18px;line-height:1.95;color:var(--ink);word-break:keep-all}
+.hx-greet p+p{color:var(--mute)}
+.hx-greet a{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:13.5px;color:var(--acc,#B5583A);text-decoration:none;letter-spacing:.04em}
+.hx-greet a i{width:22px;height:1px;background:currentColor;opacity:.7}
+.hx-greet a b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:15px;letter-spacing:.12em}
 @media (max-width:1180px){
  .hx-greet{display:block;margin:34px auto 6px;padding:0 28px;text-align:center}
  .hx-greet p{margin:0 0 14px;font-family:"Gowun Batang",serif;font-size:15.5px;line-height:1.9;color:var(--ink);word-break:keep-all}
@@ -746,3 +751,5 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 @media (max-width:900px){.vcards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--pad)) 0 0;padding:4px var(--pad) 10px 4px;scrollbar-width:none}.vcards::-webkit-scrollbar{display:none}.vcard{flex:0 0 42%;scroll-snap-align:start}}
 @media (max-width:480px){.vcard{flex-basis:46%}}
 .arc-pane[hidden]{display:none!important}
+.hx-greet .hg-k{font-size:12.5px;letter-spacing:.12em;color:var(--mute);margin:0 0 20px}
+.hx-greet .hg-k b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:14px;letter-spacing:.24em;color:var(--ink)}

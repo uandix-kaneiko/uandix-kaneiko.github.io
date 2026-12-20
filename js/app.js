@@ -162,7 +162,7 @@
     <div class="hx-act"><a class="hx-btn solid" href="#/exhibition">전시 입장 →</a><a class="hx-btn" href="#/photo">사진 아카이브 →</a></div>
   </div>
 </section>
-<section class="hx-greet"><p>익숙한 일상 너머에서 만난 순간을<br>사진·글·노래로 남기는 산책자.</p><p>잘 찍은 사진보다<br>오래 기억하고 싶은 순간을 담는다.</p><a href="#/about"><i></i><b data-noi18n>Kan Eiko</b> · 작가의 방 →</a></section>
+<section class="hx-greet"><div class="hg-k"><b data-noi18n>ATELIER KANEIKO</b> · 계절마다 여는 디지털 전시관</div><p>익숙한 일상 너머에서 만난 순간을<br>사진·글·노래로 남기는 산책자.</p><p>잘 찍은 사진보다<br>오래 기억하고 싶은 순간을 담는다.</p><a href="#/about"><i></i><b data-noi18n>Kan Eiko</b> · 작가의 방 →</a></section>
 <section class="hx-latest">${latestStrip()}</section>
 
 <section class="hx-sec" id="rooms">
@@ -199,10 +199,10 @@
 
 <section class="hx-sec hx-art">
   <div class="hx-artg">
-    <div><span class="hx-eb" data-noi18n>BEYOND THE OFFICE</span>
-      <blockquote>숫자를 다루던 손으로<br>걸음과 문장을 남깁니다.</blockquote>
+    <div><span class="hx-eb" data-noi18n>BEYOND THE EVERYDAY</span>
+      <blockquote>일상 너머,<br>나를 발견하는 시간</blockquote>
       <div class="hx-en" data-noi18n>— Kan Eiko</div>
-      <p class="hx-d2">잘 찍은 사진보다, 오래 기억하고 싶은 순간을 남기고 싶습니다.</p>
+      <p class="hx-d2">직장인. 여행자. 기록자. 걷다가 멈춘 자리에서 만난 순간을 사진과 글, 노래로 남깁니다.</p>
       <a class="hx-link" href="#/about">작가의 이야기 →</a></div>
     <a class="hx-fig" href="#/about">${img("fog-windmill-cloudsea", "구름 바다 위 풍력발전기, 태기산")}<span class="hx-cap">길 위에서 · 태기산</span></a>
   </div>
@@ -214,7 +214,7 @@
 
 <section class="hx-next">
   ${nx ? `<div><span class="hx-eb">다음 계절 · ${esc(nx.season)}</span><h3>${esc(nx.title)}</h3><small>${esc(nx.season)} 전시 · 가제</small><a class="hx-link" href="#/archive">지난 전시 보관실 →</a></div>` : `<div><a class="hx-link" href="#/archive">지난 전시 보관실 →</a></div>`}
-  ${wt ? `<a class="hx-studio" href="${esc((wt.episodes && wt.episodes[0] ? wt.episodes[0].href : "/webtoon/").replace(/\d+\/$/, ""))}"><img src="${esc(wt.cover)}" alt="${esc(wt.title)}" loading="lazy"><div><span class="hx-eb" data-noi18n>STORY STUDIO</span><h3>《${esc(wt.title)}》</h3><small>또 다른 세계의 이야기 · 웹툰</small><span aria-hidden="true">→</span></div></a>` : ""}
+  
 </section>
 </div>`;
   }
