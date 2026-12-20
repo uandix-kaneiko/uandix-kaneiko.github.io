@@ -412,7 +412,7 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
 </div></section>
 <section class="band ab-ph"><div class="wrap reveal"><div class="k">MY PHILOSOPHY</div><i class="ab-rule c"></i><h2 class="ab-h2">세상을 바라보는 나의 시선</h2>
   <div class="ab-body ab-poem"><p>사진은 나에게 기술이나 성취가 아닌<br>삶의 순간을 기억하는 방법이다.</p><p>자연의 고요함과 도시의 오래된 흔적,<br>평범한 일상 속 작은 아름다움까지.</p><p>내가 걸었던 길과 그곳에서 느꼈던 감정을<br>사진이라는 언어로 남기고 싶다.</p></div>
-  <p class="ab-quote">잘 찍은 사진이 아니라,<br>오래 기억하고 싶은 순간을 남긴다.<span data-noi18n>Not well-taken photographs, but moments I want to remember for a long time.</span></p>
+  <p class="ab-quote">잘 찍은 사진이 아니라,<br>오래 기억하고 싶은 순간을 남긴다.<span data-noi18n>Not the well-taken shot, but the moment worth remembering.</span></p>
   <p class="ab-sign" data-noi18n><i></i>Kan Eiko · PHOTO ARCHIVE</p>
 </div></section>
 <section class="band"><div class="wrap"><div class="k">FIVE PERSPECTIVES</div><i class="ab-rule"></i><p class="ab-body">제가 세상을 바라보는 다섯 가지 시선입니다.</p>
