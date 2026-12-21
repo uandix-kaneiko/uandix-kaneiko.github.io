@@ -753,3 +753,18 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 .arc-pane[hidden]{display:none!important}
 .hx-greet .hg-k{font-size:12.5px;letter-spacing:.12em;color:var(--mute);margin:0 0 20px}
 .hx-greet .hg-k b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:14px;letter-spacing:.24em;color:var(--ink)}
+
+/* 탭바: 전시관 소품 아이콘, 지금 있는 방만 그 방의 색 */
+.tabbar svg{stroke-width:1.5}
+.tabbar a.on[data-tab="exhibition"]{color:#B5583A;background:color-mix(in srgb,#B5583A 15%,transparent)}
+[data-light="dark"] .tabbar a.on[data-tab="exhibition"]{color:#D9845E;background:color-mix(in srgb,#D9845E 18%,transparent)}
+.tabbar a.on[data-tab="literature"]{color:#4F6E92;background:color-mix(in srgb,#4F6E92 15%,transparent)}
+[data-light="dark"] .tabbar a.on[data-tab="literature"]{color:#8FAED0;background:color-mix(in srgb,#8FAED0 18%,transparent)}
+.tabbar a.on[data-tab="trail"]{color:#5F7E54;background:color-mix(in srgb,#5F7E54 15%,transparent)}
+[data-light="dark"] .tabbar a.on[data-tab="trail"]{color:#9DBB8E;background:color-mix(in srgb,#9DBB8E 18%,transparent)}
+.tabbar a.on[data-tab="music"]{color:#7D5E92;background:color-mix(in srgb,#7D5E92 15%,transparent)}
+[data-light="dark"] .tabbar a.on[data-tab="music"]{color:#B89BCC;background:color-mix(in srgb,#B89BCC 18%,transparent)}
+.tabbar a.on[data-tab="about"]{color:#8C6A4E;background:color-mix(in srgb,#8C6A4E 15%,transparent)}
+[data-light="dark"] .tabbar a.on[data-tab="about"]{color:#C9A584;background:color-mix(in srgb,#C9A584 18%,transparent)}
+.tabbar a.on[data-tab="traces"]{color:#B07A2E;background:color-mix(in srgb,#B07A2E 15%,transparent)}
+[data-light="dark"] .tabbar a.on[data-tab="traces"]{color:#DDB06A;background:color-mix(in srgb,#DDB06A 18%,transparent)}
