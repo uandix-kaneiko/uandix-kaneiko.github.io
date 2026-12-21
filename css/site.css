@@ -768,3 +768,32 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 [data-light="dark"] .tabbar a.on[data-tab="about"]{color:#C9A584;background:color-mix(in srgb,#C9A584 18%,transparent)}
 .tabbar a.on[data-tab="traces"]{color:#B07A2E;background:color-mix(in srgb,#B07A2E 15%,transparent)}
 [data-light="dark"] .tabbar a.on[data-tab="traces"]{color:#DDB06A;background:color-mix(in srgb,#DDB06A 18%,transparent)}
+
+/* 첫 화면 · 전시관 정체성 한 줄 */
+.hx-id{margin:0 0 26px;padding-bottom:20px;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:15px;line-height:1.85;color:var(--mute);word-break:keep-all}
+.hx-id b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:14px;letter-spacing:.3em;color:var(--ink);margin-bottom:6px}
+/* 작가의 방 · 전시관 이야기 */
+.ab-phil .wrap,.st-how .wrap{max-width:760px}
+.ab-phil .ab-k,.st-how .ab-k{font-family:"Cormorant Garamond",serif;letter-spacing:.3em;font-size:13px;color:#B59A6B;margin-bottom:22px}
+.ab-pbody p{font-family:var(--serif);font-size:clamp(16px,1.5vw,18px);line-height:2.05;margin:0 0 22px;word-break:keep-all}
+.ab-pbody .lead{font-size:clamp(18px,1.8vw,21px)}
+.ab-pbody .verse{padding-left:18px;border-left:1px solid #B59A6B;opacity:.85}
+.ab-pbody .sign{font-family:"Cormorant Garamond",serif;font-style:italic;opacity:.7}
+
+/* 전시관 이야기 */
+.st-hero{position:relative;height:min(62vh,560px);overflow:hidden;color:#fff}
+.st-hero img{width:100%;height:100%;object-fit:cover}
+.st-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,16,12,.62),rgba(20,16,12,.08) 60%)}
+.st-ht{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:44px}
+.st-k{font-family:"Cormorant Garamond",serif;letter-spacing:.32em;font-size:13px;color:#e3cfa6}
+.st-ht h1{margin:12px 0 6px;font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,56px)}
+.st-ht p{margin:0;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;opacity:.85}
+.st-how .wrap{max-width:760px}
+.st-steps{list-style:none;padding:0;margin:0 0 40px}
+.st-steps li{display:flex;gap:22px;padding:24px 0;border-top:1px solid var(--line)}
+.st-steps b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:20px;color:#B59A6B;min-width:30px}
+.st-steps h3{margin:0 0 8px;font-family:var(--serif);font-weight:400;font-size:19px}
+.st-steps p{margin:0;font-family:var(--serif);font-size:16px;line-height:1.95;opacity:.85;word-break:keep-all}
+.st-next{display:flex;gap:28px;flex-wrap:wrap;font-family:var(--serif);font-size:15.5px}
+.st-next a{color:var(--acc,#B5583A);border-bottom:1px solid currentColor;padding-bottom:3px;text-decoration:none}
+@media (max-width:700px){.ab-pbody p:not(.verse) br{display:none}}

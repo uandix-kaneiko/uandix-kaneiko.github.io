@@ -154,15 +154,16 @@
 <section class="hx-hero">
   <figure>${pic(hero.file, hero.title + " · " + hero.place, { eager: true })}<figcaption><span>${esc(hero.title)} · ${esc((hero.place || "").replace("대관령 ", ""))}</span><span>${dot(hero.date)}</span></figcaption></figure>
   <div class="hx-in">
+    <p class="hx-id"><b data-noi18n>ATELIER KANEIKO</b>일상 너머의 풍경과 생각, 감정을<br>사진과 글, 음악으로 기록하는 독립 디지털 전시관</p>
     <div class="hx-eb hx-dash">${esc(ex.label)} 기획전</div>
     <h1>${esc(ex.title)}</h1>
     ${ex.en && ex.en !== ex.title ? `<div class="hx-en" data-noi18n>${esc(ex.en)}</div>` : ""}
-    <p class="hx-sub">눈 덮인 산과 길에서 건진 사진, 문장, 노래.</p>
+    <p class="hx-sub">눈 덮인 산과 길에서 만난 사진, 문장, 노래.</p>
     <p class="hx-meta">${dot(ex.opened)} 개막 · 대관령 선자령 외</p>
     <div class="hx-act"><a class="hx-btn solid" href="#/exhibition">전시 입장 →</a><a class="hx-btn" href="#/photo">사진 아카이브 →</a></div>
   </div>
 </section>
-<section class="hx-greet"><div class="hg-k"><b data-noi18n>ATELIER KANEIKO</b> · 계절마다 여는 디지털 전시관</div><p>익숙한 일상 너머에서 만난 순간을<br>사진·글·노래로 남기는 산책자.</p><p>잘 찍은 사진보다<br>오래 기억하고 싶은 순간을 담는다.</p><a href="#/about"><i></i><b data-noi18n>Kan Eiko</b> · 작가의 방 →</a></section>
+<section class="hx-greet"><div class="hg-k" data-noi18n>OUR PHILOSOPHY</div><p>우리는 바쁜 일상 속에서<br>수많은 순간을 그냥 지나치곤 합니다.</p><p>때로는 그 소중한 순간들의 아름다움을<br>미처 알아차리지 못한 채 흘려보내기도 하죠.</p><a href="#/story"><i></i>전시관 이야기 →</a></section>
 <section class="hx-latest">${latestStrip()}</section>
 
 <section class="hx-sec" id="rooms">
@@ -415,6 +416,29 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
 ` : "") + `<section class="band tight"><div class="wrap">${head("산행 기록", "Walks", `<a class="more" href="${esc(D.site.links.blog)}">산행 블로그 전체 →</a>`)}<div class="walks">${D.walks.map(walkCard).join("")}</div></div></section>`;
   }
 
+  /* ── 전시관 이야기 ── */
+  function story() {
+    setExColors(null);
+    document.title = "전시관 이야기 · ATELIER KANEIKO";
+    return `<section class="st-hero">${pic("sj10-sun-cloudsea", "구름 바다 위의 해, 선자령", { eager: true })}<div class="st-ht"><div class="st-k" data-noi18n>ABOUT THE ATELIER</div><h1>전시관 이야기</h1><p data-noi18n>Every season, a story.</p></div></section>
+<section class="band ab-phil"><div class="wrap"><div class="ab-k" data-noi18n>OUR PHILOSOPHY</div>
+<h2 class="ab-h2">기록한다는 것,<br>삶을 다시 바라본다는 것.</h2>
+<div class="ab-pbody"><p class="lead">우리는 바쁜 일상 속에서 수많은 순간을 그냥 지나치곤 합니다.<br>때로는 그 소중한 순간들의 아름다움을 미처 알아차리지 못한 채 흘려보내기도 하죠.</p>
+<p>아뜰리에 칸에이코는 일상 너머에서 마주한 풍경과 생각, 감정을<br>사진과 글, 노래로 담아두는 저만의 작은 기록 공간입니다.</p>
+<p class="verse">길을 걸으며 마주한 고요한 자연,<br>낯선 도시에서 발견한 작은 아름다움,<br>계절이 남긴 흔적과 마음속에 머문 이야기들.</p>
+<p>저에게 기록은 흘러가는 시간을 억지로 붙잡는 게 아니라,<br>지금 살아가는 순간을 조금 더 깊이 들여다보는 일입니다.</p>
+<p>이곳이 누군가에게도 잠시 머물며<br>자신의 일상을 가만히 돌아볼 수 있는 조용한 공간이 되기를 바랍니다.</p>
+<p class="sign" data-noi18n>Every season, a story. — Kan Eiko (Ham Youngho)</p></div></div></section>
+<section class="band st-how"><div class="wrap"><div class="ab-k" data-noi18n>HOW TO WALK THIS ATELIER</div><h2 class="ab-h2">이곳을 걷는 방법</h2>
+<ol class="st-steps">
+<li><b>01</b><div><h3>계절마다 열리는 기획전</h3><p>봄, 여름, 가을, 겨울. 계절마다 한 편의 전시를 열고, 지난 전시는 그 모습 그대로 보관합니다.</p></div></li>
+<li><b>02</b><div><h3>사진, 글, 노래가 한 전시로</h3><p>같은 날의 사진과 문장, 그 계절의 노래가 서로 이어져 있습니다. 사진을 보다가 글로, 글을 읽다가 노래로 건너가 보세요.</p></div></li>
+<li><b>03</b><div><h3>마음에 남은 한 줄</h3><p>천천히 둘러보시다가 마음에 남는 장면이 있으면 「머문 흔적」에 한 줄 남겨 주세요.</p></div></li>
+</ol>
+<div class="st-next"><a href="#/exhibition">이번 전시 →</a><a href="#/about">작가의 방 →</a><a href="#/traces">머문 흔적 →</a></div>
+</div></section>`;
+  }
+
   /* ── 7. 작가의 방 ── */
   function about() {
     setExColors(null);
@@ -513,7 +537,7 @@ ${D.site.making ? `<section class="band tight making"><div class="wrap reveal">
     const views = {
       "": home, exhibition: () => exhibition(id), photo: () => id ? (VIEW(id) ? photoView(id) : photoViewer(id)) : photoRoom(),
       literature: () => id ? writingView(id) : literature(), music: () => music(id), cinema: () => id ? filmView(id) : cinema(),
-      journey: () => { location.replace("/trail/"); return ""; }, about, archive, traces: () => traces(id)
+      journey: () => { location.replace("/trail/"); return ""; }, story, about, archive, traces: () => traces(id)
     };
     const fn = views[room] || (raw.startsWith("#/") && room ? lost : home);
     document.documentElement.dataset.room = views[room] ? room : "";
@@ -645,7 +669,7 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
       const call = (path, opt = {}) => fetch("/api/traces" + path, { ...opt, headers: { authorization: "Bearer " + key, ...(opt.headers || {}) }, cache: "no-store" }).then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "연결하지 못했어요."); return j; });
       const fmtPath = p => {
         const [r, i] = p.split("/");
-        const name = { home: "입구", exhibition: "전시", photo: "사진", literature: "시와 산문", music: "음악", cinema: "뮤직비디오", journey: "여정", about: "작가의 방", traces: "머문 흔적", archive: "지난 전시", trail: "산행 블로그" }[r] || r;
+        const name = { home: "입구", exhibition: "전시", photo: "사진", literature: "시와 산문", music: "음악", cinema: "뮤직비디오", journey: "여정", about: "작가의 방", story: "전시관 이야기", traces: "머문 흔적", archive: "지난 전시", trail: "산행 블로그" }[r] || r;
         if (!i) return name;
         const f = r === "photo" ? D.photos.photos.find(x => x.id === i) : r === "literature" ? D.writings.find(x => x.id === i) : r === "music" ? D.music.tracks.find(x => x.id === i) : r === "cinema" ? D.films.films.find(x => x.id === i) : null;
         return name + " · " + (f ? f.title : i);
