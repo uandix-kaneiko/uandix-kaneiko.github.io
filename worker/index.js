@@ -57,6 +57,46 @@ export class Traces extends DurableObject {
   hide(id) { this.sql.exec("UPDATE traces SET status = 'pending' WHERE id = ?", id); return { ok: true }; }
   setReply(id, reply) { this.sql.exec("UPDATE traces SET reply = ? WHERE id = ?", reply || null, id); return { ok: true }; }
   remove(id) { this.sql.exec("DELETE FROM traces WHERE id = ?", id); return { ok: true }; }
+  // ── 가족 방명록 (family/yufuin) : 가족 키를 아는 사람만 ──
+  famInit() {
+    if (this._fam) return; this._fam = true;
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS fam_posts(id INTEGER PRIMARY KEY AUTOINCREMENT, trip TEXT NOT NULL, who TEXT NOT NULL, day INTEGER NOT NULL DEFAULT 0, msg TEXT NOT NULL DEFAULT '', likes INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS fam_photos(id INTEGER PRIMARY KEY AUTOINCREMENT, post INTEGER NOT NULL, mime TEXT NOT NULL, data BLOB NOT NULL)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS fam_fail(who TEXT NOT NULL, at INTEGER NOT NULL)`);
+  }
+  famFailed(who) { this.famInit(); this.sql.exec("INSERT INTO fam_fail(who, at) VALUES (?, ?)", who, Date.now()); return { ok: true }; }
+  famBlocked(who) {
+    this.famInit(); const since = Date.now() - 10 * 60 * 1000;
+    this.sql.exec("DELETE FROM fam_fail WHERE at < ?", since);
+    return this.sql.exec("SELECT COUNT(*) AS c FROM fam_fail WHERE who = ?", who).one().c >= 10;
+  }
+  famList(trip) {
+    this.famInit();
+    const posts = this.sql.exec("SELECT id, who, day, msg, likes, created FROM fam_posts WHERE trip = ? ORDER BY created DESC LIMIT 500", trip).toArray();
+    const ph = this.sql.exec("SELECT p.id, p.post FROM fam_photos p JOIN fam_posts f ON f.id = p.post WHERE f.trip = ? ORDER BY p.id", trip).toArray();
+    for (const x of posts) x.photos = ph.filter(y => y.post === x.id).map(y => y.id);
+    return { posts };
+  }
+  famAdd(trip, who, day, msg, photos) {
+    this.famInit();
+    const recent = this.sql.exec("SELECT COUNT(*) AS c FROM fam_posts WHERE trip = ? AND created > ?", trip, Date.now() - 60 * 1000).one().c;
+    if (recent >= 10) return { error: "잠시 뒤에 다시 올려 주세요." };
+    const id = this.sql.exec("INSERT INTO fam_posts(trip, who, day, msg, created) VALUES (?, ?, ?, ?, ?) RETURNING id", trip, who, day, msg, Date.now()).one().id;
+    for (const p of photos) this.sql.exec("INSERT INTO fam_photos(post, mime, data) VALUES (?, ?, ?)", id, p.mime, p.data);
+    return { ok: true, id };
+  }
+  famPhoto(trip, id) {
+    this.famInit();
+    const r = this.sql.exec("SELECT p.mime, p.data FROM fam_photos p JOIN fam_posts f ON f.id = p.post WHERE p.id = ? AND f.trip = ?", id, trip).toArray()[0];
+    return r || null;
+  }
+  famLike(trip, id) { this.famInit(); this.sql.exec("UPDATE fam_posts SET likes = likes + 1 WHERE id = ? AND trip = ?", id, trip); return { ok: true }; }
+  famRemove(trip, id) {
+    this.famInit();
+    const ok = this.sql.exec("SELECT COUNT(*) AS c FROM fam_posts WHERE id = ? AND trip = ?", id, trip).one().c;
+    if (!ok) return { error: "없는 글이에요." };
+    this.sql.exec("DELETE FROM fam_photos WHERE post = ?", id); this.sql.exec("DELETE FROM fam_posts WHERE id = ?", id); return { ok: true };
+  }
   // 백업: 방명록 글 전체 (IP 흔적 'who'는 빼고) + 날짜별 방문 수
   exportAll() {
     return {
@@ -83,6 +123,15 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
 async function hash(s) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
   return [...new Uint8Array(b)].slice(0, 12).map(x => x.toString(16).padStart(2, "0")).join("");
+}
+
+function famAuthed(req, env) {
+  const key = env.FAMILY_KEY;
+  if (!key) return null; // 가족 키가 아직 없음
+  const got = req.headers.get("x-family-key") || "";
+  if (got.length !== key.length) return false;
+  let diff = 0; for (let i = 0; i < key.length; i++) diff |= key.charCodeAt(i) ^ got.charCodeAt(i);
+  return diff === 0;
 }
 
 function authed(req, env) {
@@ -123,6 +172,47 @@ export default {
         return json({ ok: true });
       }
       return json(await store.stats(kst(0), kst(6), kst(29)));
+    }
+    // 가족 방명록 — /api/family/<여행>/...  (가족 키 필요, 사진은 이 저장소에만 보관)
+    if (url.pathname.startsWith("/api/family/")) {
+      const parts = url.pathname.split("/").slice(3);            // [trip, ...]
+      const trip = (parts[0] || "").replace(/[^a-z0-9-]/g, "").slice(0, 30);
+      if (!trip) return json({ error: "없는 주소예요." }, 404);
+      const ip = await hash("fam" + (req.headers.get("cf-connecting-ip") || "x"));
+      if (await store.famBlocked(ip)) return json({ error: "비밀번호를 여러 번 틀렸어요. 10분 뒤에 다시 해 주세요." }, 429);
+      const ok = famAuthed(req, env);
+      if (ok === null) return json({ error: "가족 키가 아직 설정되지 않았어요." }, 503);
+      if (!ok) { await store.famFailed(ip); return json({ error: "가족 비밀번호가 맞지 않아요." }, 401); }
+      const sub = parts.slice(1).join("/");
+      if (req.method === "GET" && sub === "posts") return json(await store.famList(trip));
+      if (req.method === "POST" && sub === "posts") {
+        let b; try { b = await req.json(); } catch { return json({ error: "잘못된 요청이에요." }, 400); }
+        const who = clean(b.who).slice(0, 12), msg = clean(b.msg).slice(0, 500);
+        const dv = parseInt(b.day, 10), day = dv >= 0 && dv <= 9 ? dv : 0;
+        const photos = [];
+        for (const d of (Array.isArray(b.photos) ? b.photos : []).slice(0, 4)) {
+          const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(d || ""));
+          if (!m) continue;
+          const bin = Uint8Array.from(atob(m[2]), c => c.charCodeAt(0));
+          if (bin.byteLength > 1800000) return json({ error: "사진이 너무 커요." }, 413);
+          photos.push({ mime: m[1], data: bin.buffer });
+        }
+        if (!who) return json({ error: "이름을 골라 주세요." }, 400);
+        if (!msg && !photos.length) return json({ error: "글이나 사진을 하나 이상 넣어 주세요." }, 400);
+        const r = await store.famAdd(trip, who, day, msg, photos);
+        return json(r, r.error ? 429 : 200);
+      }
+      const ph = sub.match(/^photo\/(\d+)$/);
+      if (req.method === "GET" && ph) {
+        const r = await store.famPhoto(trip, Number(ph[1]));
+        if (!r) return json({ error: "없는 사진이에요." }, 404);
+        return new Response(r.data, { headers: { "content-type": r.mime, "cache-control": "private, max-age=86400" } });
+      }
+      const lk = sub.match(/^posts\/(\d+)\/like$/);
+      if (req.method === "POST" && lk) return json(await store.famLike(trip, Number(lk[1])));
+      const dl = sub.match(/^posts\/(\d+)$/);
+      if (req.method === "DELETE" && dl) return json(await store.famRemove(trip, Number(dl[1])));
+      return json({ error: "없는 주소예요." }, 404);
     }
     if (!url.pathname.startsWith("/api/traces")) return env.ASSETS.fetch(req);
     const rest = url.pathname.replace(/^\/api\/traces\/?/, "");

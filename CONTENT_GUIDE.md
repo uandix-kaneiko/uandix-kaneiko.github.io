@@ -151,6 +151,8 @@
 - 내용은 가족 비밀번호로 암호화(PBKDF2-SHA256 60만 회 + AES-256-GCM)되어 저장소에는 암호문만 있습니다. 비밀번호는 저장소에 적지 않습니다.
 - 수정할 때는 원본을 고친 뒤 같은 방식으로 다시 암호화해서 `family/yufuin/index.html` 을 바꿉니다.
 - 결제 금액은 이 페이지에 넣지 않습니다.
+- 방명록(글·사진): `worker/index.js` 의 `/api/family/<여행>/...` 가 처리하고, 방명록 「머문 흔적」과 같은 Durable Object(SQLite)에 `fam_posts`·`fam_photos` 표로 저장합니다. 사진은 화면용(긴 쪽 1280px)으로 줄여서 올라갑니다.
+- 방명록 열쇠: Cloudflare → Workers & Pages → kaneiko → Settings → Variables and Secrets 의 `FAMILY_KEY`(Secret, 가족 비밀번호와 같은 값). 저장소에는 넣지 않습니다. 10분에 10번 틀리면 잠시 막힙니다.
 
 ## 방명록 「머문 흔적」 (2026-12-01)
 - 주소: https://atelierkaneiko.com/#/traces · 관리: https://atelierkaneiko.com/#/traces/admin
