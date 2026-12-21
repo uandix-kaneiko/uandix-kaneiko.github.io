@@ -797,3 +797,14 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 .st-next{display:flex;gap:28px;flex-wrap:wrap;font-family:var(--serif);font-size:15.5px}
 .st-next a{color:var(--acc,#B5583A);border-bottom:1px solid currentColor;padding-bottom:3px;text-decoration:none}
 @media (max-width:700px){.ab-pbody p:not(.verse) br{display:none}}
+
+/* 머리글 숨김 · 재생 중 알약 */
+@media (max-width:1180px){
+ .top{transition:transform .32s ease}
+ body.hdr-hide .top{transform:translateY(-101%)}
+}
+.np-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:901;display:flex;align-items:center;gap:9px;max-width:78vw;padding:8px 16px 8px 12px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--paper,#f6f1ea) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 22px color-mix(in srgb,var(--shadow,#000) 40%,transparent);font:14px var(--serif);color:var(--ink);cursor:pointer;animation:npIn .25s ease}
+.np-pill[hidden]{display:none}
+.np-pill .np-i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:9px;letter-spacing:-1px}
+.np-pill .np-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes npIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}

@@ -791,4 +791,33 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
   Promise.all(FILES.map(f => fetch(`data/${f}.json`, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(f); return r.json(); })))
     .then(arr => { FILES.forEach((f, i) => D[f] = arr[i]); if (D.exhibitions.some(e => e.status === "archived")) document.querySelectorAll("[data-archive]").forEach(a => a.hidden = false); addEventListener("hashchange", render); render(); })
     .catch(err => { view.innerHTML = `<section class="band"><div class="wrap"><p>전시 정보를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p><p class="mute" style="font-size:13px">${esc(err.message)}</p></div></section>`; });
+
+  /* 휴대폰·태블릿: 내릴 때 머리글 숨김, 올릴 때 다시 · 재생 중이면 작은 알약 */
+  (() => {
+    const mq = matchMedia("(max-width:1180px)"), top = document.getElementById("top");
+    if (!top) return;
+    const pill = document.createElement("button");
+    pill.type = "button"; pill.className = "np-pill"; pill.hidden = true;
+    pill.innerHTML = '<span class="np-i">❚❚</span><span class="np-t"></span>';
+    document.body.appendChild(pill);
+    let lastY = scrollY, hidden = false, st = { playing: false };
+    const titleOf = id => { const t = (window.WalkMusic && WalkMusic.tracks || []).find(x => x.id === id); return t ? t.title : ""; };
+    const paint = () => {
+      document.body.classList.toggle("hdr-hide", hidden);
+      pill.hidden = !(hidden && st.playing);
+      pill.querySelector(".np-t").textContent = titleOf(st.id);
+    };
+    addEventListener("scroll", () => {
+      const y = scrollY;
+      if (!mq.matches || document.body.classList.contains("menu-open")) { hidden = false; }
+      else if (y < 120) hidden = false;
+      else if (y > lastY + 6) hidden = true;
+      else if (y < lastY - 6) hidden = false;
+      lastY = y; paint();
+    }, { passive: true });
+    addEventListener("hashchange", () => { hidden = false; lastY = 0; paint(); });
+    pill.addEventListener("click", () => window.WalkMusic && WalkMusic.pause());
+    const hook = () => { if (!window.WalkMusic) return setTimeout(hook, 300); st = WalkMusic.state(); WalkMusic.on(x => { st = x; paint(); }); };
+    hook();
+  })();
 })();
