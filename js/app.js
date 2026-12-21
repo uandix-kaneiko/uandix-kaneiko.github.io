@@ -424,7 +424,7 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
 <section class="band ab-id"><div class="wrap ab-grid">
   <figure class="reveal">${pic("sj01-larch-tunnel", "낙엽송 터널, 선자령")}<figcaption>선자령, 2026년 12월</figcaption></figure>
   <div class="reveal"><div class="k">ABOUT ME — MY IDENTITY</div><i class="ab-rule"></i><p class="ab-tags">직장인. 여행자. 기록자.</p>
-    <div class="ab-body ab-poem"><p>주말이면 익숙한 일상 너머에서<br>세상의 새로운 풍경을 만나고,<br>그 안에서 나만의 시간을 발견한다.</p><p>걷다가 멈춘 자리에서 만난 순간을<br>사진과 글, 그리고 노래로 남긴다.</p></div><p class="ab-credit" data-noi18n><i></i><b>Kan Eiko</b><span>Youngho Ham</span></p></div>
+    <div class="ab-body ab-poem"><p>주말이면 익숙한 일상 너머에서<br>세상의 새로운 풍경을 만나고,<br>그 안에서 나만의 시간을 발견한다.</p><p>걷다가 멈춘 자리에서 만난 순간을<br>사진과 글, 그리고 노래로 남긴다.</p></div><p class="ab-credit" data-noi18n><i></i><b>Kan Eiko</b><span>Ham Youngho</span></p></div>
 </div></section>
 <section class="band ab-ph"><div class="wrap reveal"><div class="k">MY PHILOSOPHY</div><i class="ab-rule c"></i><h2 class="ab-h2">세상을 바라보는 나의 시선</h2>
   <div class="ab-body ab-poem"><p>사진은 나에게 기술이나 성취가 아닌<br>삶의 순간을 기억하는 방법이다.</p><p>자연의 고요함과 도시의 오래된 흔적,<br>평범한 일상 속 작은 아름다움까지.</p><p>내가 걸었던 길과 그곳에서 느꼈던 감정을<br>사진이라는 언어로 남기고 싶다.</p></div>
