@@ -1,123 +1,142 @@
 {
-  "tracks": [
-    {
-      "id": "later-missing-today",
-      "title": "나중에 그리울 오늘",
-      "file": "music/tracks/later-missing-today.mp3",
-      "duration": 197,
-      "date": "2026. 11. 29",
-      "season": "2026-autumn",
-      "cover": "cover-later",
-      "color": "#5a3d2b",
-      "intro": "ATELIER KANEIKO의 타이틀곡입니다. 반쯤 식은 커피와 휴대폰 속 오래된 사진에서 시작해, 별일 없던 오늘이 언젠가 가장 그리운 날이 되리라는 마음을 노래합니다.",
-      "note": "“어쩌면 지금의 우리가 가장 보고 싶은 우리일 테니.” 전시 「계절 수집」을 여는 첫 곡입니다.",
-      "lyrics": "커피는 반쯤 식어 있고\n창밖엔 익숙한 거리\n어제와 비슷한 하루인데\n오늘은 조금 걷고 싶어\n휴대폰 속 오래된 사진\n한참을 넘기다 보니\n그때는 몰랐던 표정들이\n이제야 눈에 들어와\n\n우리는 늘 어딘가로\n가는 중이라고 생각했지\n가끔은 멈춰 있어도\n시간은 충분히 아름다운데\n\n나중에 그리울 오늘이\n지금 지나가고 있나 봐\n별다른 이유도 없이 웃던\n그런 날들이 좋았나 봐\n조금 느린 걸음으로\n이 계절을 지나고 싶어\n어쩌면 지금의 우리가\n가장 보고 싶은 우리일 테니\n\n같이 듣던 노래가 나오면\n문득 생각나는 이름\n잘 지내냐는 말 대신\n그 노래를 끝까지 들어\n해가 지는 골목 끝에서\n괜히 하늘을 올려다봐\n사진에 담기지 않는 것들이\n오늘따라 더 예뻤어\n\n나중에 그리울 오늘이\n지금 지나가고 있나 봐\n아무렇지 않게 건넸던 말도\n오래 마음에 남았나 봐\n조금 느린 걸음으로\n이 계절을 지나고 싶어\n어쩌면 지금의 우리가\n가장 보고 싶은 우리일 테니\n\n아직 모르는 게 많고\n가끔은 마음이 흐려도\n내일의 내가 오늘을\n좋아해 주면 좋겠어\n\n나중에 그리울 오늘을\n조금 더 오래 바라볼래\n사라지는 해의 마지막 빛도\n마음속에 남겨 둘래\n어디쯤 와 있는지는\n아직 잘 모르겠지만\n지금 걷고 있는 이 길이\n꽤 마음에 들어\n\n별일 없던 오늘이\n오래 기억되면 좋겠어",
-      "related": {
-        "exhibition": "2026-autumn",
-        "writing": "chamseongdan",
-        "walk": "manisan"
-      }
-    },
-    {
-      "id": "light-stays",
-      "title": "빛이 머무는 자리",
-      "file": "music/tracks/light-stays.mp3",
-      "duration": 171,
-      "date": "2026. 11. 29",
-      "season": "2026-autumn",
-      "cover": "cover-light",
-      "related": {
-        "exhibition": "2026-autumn",
-        "writing": "lake-evening",
-        "walk": "sanjeong"
-      },
-      "lyrics": "오래된 벽돌 틈에 스민 햇살\n말없이 자리를 지킨 그림자\n고요한 골목길을 채운 침묵\n작은 초록이 벽 사이 피어나\n\n빛이 머무는 자리\n빛과 어둠이 서로를 안을 때\n잊힌 하루도 눈부시게 피어나\n우리의 시간은 여기 머물러\n\n금 간 벽돌 사이 번진 온기\n웅덩이에 담긴 하늘의 표정\n다시 흐려지고 선명해져\n잡지 못한 순간도 살아나\n\n빛이 머무는 자리\n빛과 어둠이 서로를 안을 때\n잊힌 하루도 눈부시게 피어나\n우리의 삶은 그렇게 흘러가\n\n고요하게 눈을 감아도 보여\n빛이 머무는 자리, 아름다운 날들",
-      "intro": "오래된 벽돌 틈에 스민 햇살, 웅덩이에 담긴 하늘처럼 빛이 잠시 머물다 가는 자리를 노래합니다. 빛과 어둠이 서로를 안을 때 잊힌 하루도 다시 피어납니다.",
-      "note": "“고요하게 눈을 감아도 보여.” 저녁 호수에 비친 하늘을 바라보던 시간과 닮은 곡입니다."
-    },
-    {
-      "id": "snow-autumn",
-      "title": "눈 덮인 가을",
-      "file": "music/tracks/snow-autumn.mp3",
-      "duration": 154,
-      "date": "2026. 11. 30",
-      "season": "2026-winter",
-      "cover": "cover-snow",
-      "intro": "가을이 채 가지 못한 가지 끝에 눈이 먼저 내려앉은 날. 갈색 잎과 첫눈이 한 장면에 머문 순간을 노래합니다.",
-      "note": "“갈색 잎 하나, 눈 속에 남아 가을의 마지막 인사를 하네.” 늦가을 전시를 닫고 겨울로 넘어가는 곡입니다.",
-      "lyrics": "가을이 채 가지 못한 가지 끝에\n갈색 잎 몇 장 조용히 매달려\n눈은 먼저 내려와 길을 덮고\n가로등 하나 희미하게 서 있네\n\n검은 후드 위로 하얀 계절\n두 손을 모은 얼굴, 숨은 온기\n차가운 오늘도 이상하게 따뜻해\n눈 덮인 가을, 오래 남겠지\n\n나뭇가지마다 서리가 피고\n검은 천 위엔 작은 별이 쌓여\n흐린 하늘 아래 멈춘 한 장면\n말없이도 겨울을 닮아 가네\n\n검은 후드 위로 하얀 계절\n검은 후드 위로 하얀 계절\n두 손을 모은 얼굴, 숨은 온기\n차가운 오늘도 이상하게 따뜻해\n눈 덮인 가을, 오래 남겠지\n\n갈색 잎 하나, 눈 속에 남아\n가을의 마지막 인사를 하네",
-      "related": {
-        "exhibition": "2026-winter"
-      }
-    },
-    {
-      "id": "water-light",
-      "title": "물가에 남은 빛",
-      "en": "Light Left by the Water",
-      "file": "music/tracks/water-light.mp3?v=2",
-      "duration": 217,
-      "date": "2026. 12. 2",
-      "season": "2026-autumn",
-      "cover": "cover-water-3",
-      "intro": "늦가을 강가, 햇살에 반짝이는 잔물결 앞에 앉아 지난 오후를 떠올립니다. 흐르는 물은 돌아오지 않아도 그 자리에 남은 빛을 노래합니다.",
-      "note": "“흐르는 물은 돌아오지 않아도 그 자리는 내 안에 남아 있네.” 늦가을 전시 「계절 수집」의 네 번째 곡입니다.",
-      "lyrics": "빛바랜 물결 앞에 앉아\n하얀 옷자락 바람에 흔들려\n말없이 건넌 그 오후는\n나무 그림자 속에 잠들었네\n\n그날의 빛이 아직 나를 부르면\n나는 다시 그 돌 위에 앉아\n잔물결 너머 웃던 얼굴처럼\n조용한 시간을 품고 있네\n\n마른 가지 사이로 번진 하늘\n멀리 선 전봇대도 노래가 되고\n사진 속 한 사람, 한순간이\n오래된 계절을 붙잡아 두네\n\n그날의 빛이 아직 나를 부르면\n나는 다시 그 돌 위에 앉아\n잔물결 너머 웃던 얼굴처럼\n조용한 시간을 품고 있네\n\n흐르는 물은 돌아오지 않아도\n그 자리는 내 안에 남아 있네",
-      "related": {
-        "exhibition": "2026-autumn"
-      }
-    },
-    {
-      "id": "solitary-star",
-      "title": "홀로 빛나는 별",
-      "en": "The Solitary Star",
-      "file": "music/tracks/solitary-star.mp3",
-      "duration": 314,
-      "date": "2026. 12. 6",
-      "season": "2026-winter",
-      "cover": "cover-star-3",
-      "intro": "한 해를 마무리하며, 분주함을 잠시 내려놓을 수 있는 곳을 생각했습니다. 저무는 빛과 고요한 물, 안개 너머의 봉우리처럼 세상이 닿지 못하는 조용하고 정제된 공간 안에서, 마음은 맑아지고 가벼워집니다. 그 고요 속에서 되찾는 평화와 자유를 노래합니다.",
-      "note": "“In the stillness we find who we are.” 바쁜 날들 사이에 잠시 고요한 길을 걷습니다. 그 고요 속에서 마음은 다시 맑아지고, 나는 조금 더 단단해져 일상으로 돌아옵니다. 겨울 전시 「고요의 깊이」에 함께 걸린 곡입니다.",
-      "lyrics": "Glass walls frame the fading light\nStill water reflects the endless sky\nMisty peaks in the distance rise\nHere is where all shadows die\nCandles burn in a quiet space\nTime is lost in this embrace\nSerif words on a screen remain\nWashing away all the driving pain\n\nFind the peace in the silence tonight\nWhere the world cannot touch or divide\nIn this sanctuary so bright and so clear\nWe are free from the things that we fear\n\nStone walls guard the velvet dark\nIron gates and an old landmark\nWhispers speak of an inner peace\nWhere the endless questions cease\nPouring out from a flawless screen\nWorlds apart that we have seen\nIn the lines of the elegant font\nLies the answer that we want\n\nFind the peace in the silence tonight\nWhere the world cannot touch or divide\nIn this sanctuary so bright and so clear\nWe are free from the things that we fear\n\nIn the stillness we find who we are\nGuided home by a solitary star"
-    },
-    {
-      "id": "seonjaryeong-white",
-      "title": "선자령의 하얀 기록",
-      "en": "A White Record of Seonjaryeong",
-      "file": "music/tracks/seonjaryeong-white.mp3",
-      "duration": 212,
-      "date": "2026. 12. 11",
-      "season": "2026-winter",
-      "cover": "cover-seonjaryeong",
-      "intro": "선자령 눈꽃 산행을 노래로 옮겼습니다. 눈 덮인 숲에 들어서자 발소리마저 가라앉던 고요, 갈라진 가지 사이로 열리던 파란 하늘, 바람개비 너머의 능선과 구름 바다 위의 해까지. 그날 걸은 순서대로 가사를 적었습니다.",
-      "note": "걷고, 머물고, 쓰다. 작은 보폭으로 닿은 능선 위에서 그날의 걸음을 하얀 기록으로 남깁니다. 겨울 전시 「고요의 깊이」의 타이틀곡으로, 제1부 「눈이 머문 능선」과 함께 들으면 좋은 곡입니다.",
-      "lyrics": "하얀 눈이 쌓인 숲길로 발을 들이며\n겨울 산의 고요 속으로 천천히 걸어가\n가지마다 얹힌 눈꽃 아래 멈춰 서면\n발소리마저 눈 속으로 가라앉아\n\n설원 위로 곧게 선 나무들 사이\n잠시 멈춰 서서 숨을 고르자\n눈 무게를 견디며 휘어진 가지들이\n안개와 설경 속에서 저마다의 선을 그려\n\n걷고 머물고 쓰는 우리들의 계절\n바람이 스쳐 지난 자리마다 눈꽃이 피어나\n작은 보폭으로 걸어 닿은 능선 위에서\n여기가 우리들의 하얀 기록이야\n\n빽빽하던 나뭇가지가 양옆으로 갈라질 때\n눈 덮인 가지 틈으로 푸른 하늘이 열려\n길 끝에서 마주한 서늘한 쪽빛과\n바람개비 너머로 흐르는 구름 띠\n\n걷고 머물고 쓰는 우리들의 계절\n바람이 스쳐 지난 자리마다 눈꽃이 피어나\n작은 보폭으로 걸어 닿은 능선 위에서\n여기가 우리들의 하얀 기록이야\n\n눈밭 위에 길게 늘어진 그림자를 보며\n차가운 공기 속에 내려앉은 빛을 따라가\n조금씩 빨라지던 숨결도 능선 끝에 서면\n맑은 겨울 햇살 아래 가만히 잦아들어\n\n걷고 머물고 쓰는 우리들의 계절\n바람이 스쳐 지난 자리마다 눈꽃이 피어나\n작은 보폭으로 걸어 닿은 능선 위에서\n여기가 우리들의 하얀 기록이야\n\n구름 바다 위로 해가 환히 걸려 있고\n그날의 걸음을 조용히 갈무리해\n하얀 눈이 머문 능선\n나의 겨울 기록",
-      "related": {
-        "walk": "seonjaryeong",
-        "writing": "where-snow-rests"
-      },
-      "theme": true
-    }
-  ],
-  "playlists": [
-    {
-      "id": "2026-winter",
-      "label": "2026–27 겨울",
-      "title": "고요의 깊이",
-      "tracks": [
-        "seonjaryeong-white",
-        "solitary-star",
-        "snow-autumn"
-      ]
-    },
-    {
-      "id": "2026-autumn",
-      "label": "2026 늦가을",
-      "title": "계절 수집",
-      "tracks": [
-        "later-missing-today",
-        "light-stays",
-        "water-light"
-      ]
-    }
-  ]
+ "tracks": [
+  {
+   "id": "later-missing-today",
+   "title": "나중에 그리울 오늘",
+   "file": "music/tracks/later-missing-today.mp3",
+   "duration": 197,
+   "date": "2026. 11. 29",
+   "season": "2026-autumn",
+   "cover": "cover-later",
+   "color": "#5a3d2b",
+   "intro": "ATELIER KANEIKO의 타이틀곡입니다. 반쯤 식은 커피와 휴대폰 속 오래된 사진에서 시작해, 별일 없던 오늘이 언젠가 가장 그리운 날이 되리라는 마음을 노래합니다.",
+   "note": "“어쩌면 지금의 우리가 가장 보고 싶은 우리일 테니.” 전시 「계절 수집」을 여는 첫 곡입니다.",
+   "lyrics": "커피는 반쯤 식어 있고\n창밖엔 익숙한 거리\n어제와 비슷한 하루인데\n오늘은 조금 걷고 싶어\n휴대폰 속 오래된 사진\n한참을 넘기다 보니\n그때는 몰랐던 표정들이\n이제야 눈에 들어와\n\n우리는 늘 어딘가로\n가는 중이라고 생각했지\n가끔은 멈춰 있어도\n시간은 충분히 아름다운데\n\n나중에 그리울 오늘이\n지금 지나가고 있나 봐\n별다른 이유도 없이 웃던\n그런 날들이 좋았나 봐\n조금 느린 걸음으로\n이 계절을 지나고 싶어\n어쩌면 지금의 우리가\n가장 보고 싶은 우리일 테니\n\n같이 듣던 노래가 나오면\n문득 생각나는 이름\n잘 지내냐는 말 대신\n그 노래를 끝까지 들어\n해가 지는 골목 끝에서\n괜히 하늘을 올려다봐\n사진에 담기지 않는 것들이\n오늘따라 더 예뻤어\n\n나중에 그리울 오늘이\n지금 지나가고 있나 봐\n아무렇지 않게 건넸던 말도\n오래 마음에 남았나 봐\n조금 느린 걸음으로\n이 계절을 지나고 싶어\n어쩌면 지금의 우리가\n가장 보고 싶은 우리일 테니\n\n아직 모르는 게 많고\n가끔은 마음이 흐려도\n내일의 내가 오늘을\n좋아해 주면 좋겠어\n\n나중에 그리울 오늘을\n조금 더 오래 바라볼래\n사라지는 해의 마지막 빛도\n마음속에 남겨 둘래\n어디쯤 와 있는지는\n아직 잘 모르겠지만\n지금 걷고 있는 이 길이\n꽤 마음에 들어\n\n별일 없던 오늘이\n오래 기억되면 좋겠어",
+   "related": {
+    "exhibition": "2026-autumn",
+    "writing": "chamseongdan",
+    "walk": "manisan"
+   }
+  },
+  {
+   "id": "light-stays",
+   "title": "빛이 머무는 자리",
+   "file": "music/tracks/light-stays.mp3",
+   "duration": 171,
+   "date": "2026. 11. 29",
+   "season": "2026-autumn",
+   "cover": "cover-light",
+   "related": {
+    "exhibition": "2026-autumn",
+    "writing": "lake-evening",
+    "walk": "sanjeong"
+   },
+   "lyrics": "오래된 벽돌 틈에 스민 햇살\n말없이 자리를 지킨 그림자\n고요한 골목길을 채운 침묵\n작은 초록이 벽 사이 피어나\n\n빛이 머무는 자리\n빛과 어둠이 서로를 안을 때\n잊힌 하루도 눈부시게 피어나\n우리의 시간은 여기 머물러\n\n금 간 벽돌 사이 번진 온기\n웅덩이에 담긴 하늘의 표정\n다시 흐려지고 선명해져\n잡지 못한 순간도 살아나\n\n빛이 머무는 자리\n빛과 어둠이 서로를 안을 때\n잊힌 하루도 눈부시게 피어나\n우리의 삶은 그렇게 흘러가\n\n고요하게 눈을 감아도 보여\n빛이 머무는 자리, 아름다운 날들",
+   "intro": "오래된 벽돌 틈에 스민 햇살, 웅덩이에 담긴 하늘처럼 빛이 잠시 머물다 가는 자리를 노래합니다. 빛과 어둠이 서로를 안을 때 잊힌 하루도 다시 피어납니다.",
+   "note": "“고요하게 눈을 감아도 보여.” 저녁 호수에 비친 하늘을 바라보던 시간과 닮은 곡입니다."
+  },
+  {
+   "id": "snow-autumn",
+   "title": "눈 덮인 가을",
+   "file": "music/tracks/snow-autumn.mp3",
+   "duration": 154,
+   "date": "2026. 11. 30",
+   "season": "2026-winter",
+   "cover": "cover-snow",
+   "intro": "가을이 채 가지 못한 가지 끝에 눈이 먼저 내려앉은 날. 갈색 잎과 첫눈이 한 장면에 머문 순간을 노래합니다.",
+   "note": "“갈색 잎 하나, 눈 속에 남아 가을의 마지막 인사를 하네.” 늦가을 전시를 닫고 겨울로 넘어가는 곡입니다.",
+   "lyrics": "가을이 채 가지 못한 가지 끝에\n갈색 잎 몇 장 조용히 매달려\n눈은 먼저 내려와 길을 덮고\n가로등 하나 희미하게 서 있네\n\n검은 후드 위로 하얀 계절\n두 손을 모은 얼굴, 숨은 온기\n차가운 오늘도 이상하게 따뜻해\n눈 덮인 가을, 오래 남겠지\n\n나뭇가지마다 서리가 피고\n검은 천 위엔 작은 별이 쌓여\n흐린 하늘 아래 멈춘 한 장면\n말없이도 겨울을 닮아 가네\n\n검은 후드 위로 하얀 계절\n검은 후드 위로 하얀 계절\n두 손을 모은 얼굴, 숨은 온기\n차가운 오늘도 이상하게 따뜻해\n눈 덮인 가을, 오래 남겠지\n\n갈색 잎 하나, 눈 속에 남아\n가을의 마지막 인사를 하네",
+   "related": {
+    "exhibition": "2026-winter"
+   }
+  },
+  {
+   "id": "water-light",
+   "title": "물가에 남은 빛",
+   "en": "Light Left by the Water",
+   "file": "music/tracks/water-light.mp3?v=2",
+   "duration": 217,
+   "date": "2026. 12. 2",
+   "season": "2026-autumn",
+   "cover": "cover-water-3",
+   "intro": "늦가을 강가, 햇살에 반짝이는 잔물결 앞에 앉아 지난 오후를 떠올립니다. 흐르는 물은 돌아오지 않아도 그 자리에 남은 빛을 노래합니다.",
+   "note": "“흐르는 물은 돌아오지 않아도 그 자리는 내 안에 남아 있네.” 늦가을 전시 「계절 수집」의 네 번째 곡입니다.",
+   "lyrics": "빛바랜 물결 앞에 앉아\n하얀 옷자락 바람에 흔들려\n말없이 건넌 그 오후는\n나무 그림자 속에 잠들었네\n\n그날의 빛이 아직 나를 부르면\n나는 다시 그 돌 위에 앉아\n잔물결 너머 웃던 얼굴처럼\n조용한 시간을 품고 있네\n\n마른 가지 사이로 번진 하늘\n멀리 선 전봇대도 노래가 되고\n사진 속 한 사람, 한순간이\n오래된 계절을 붙잡아 두네\n\n그날의 빛이 아직 나를 부르면\n나는 다시 그 돌 위에 앉아\n잔물결 너머 웃던 얼굴처럼\n조용한 시간을 품고 있네\n\n흐르는 물은 돌아오지 않아도\n그 자리는 내 안에 남아 있네",
+   "related": {
+    "exhibition": "2026-autumn"
+   }
+  },
+  {
+   "id": "solitary-star",
+   "title": "홀로 빛나는 별",
+   "en": "The Solitary Star",
+   "file": "music/tracks/solitary-star.mp3",
+   "duration": 314,
+   "date": "2026. 12. 6",
+   "season": "2026-winter",
+   "cover": "cover-star-3",
+   "intro": "한 해를 마무리하며, 분주함을 잠시 내려놓을 수 있는 곳을 생각했습니다. 저무는 빛과 고요한 물, 안개 너머의 봉우리처럼 세상이 닿지 못하는 조용하고 정제된 공간 안에서, 마음은 맑아지고 가벼워집니다. 그 고요 속에서 되찾는 평화와 자유를 노래합니다.",
+   "note": "“In the stillness we find who we are.” 바쁜 날들 사이에 잠시 고요한 길을 걷습니다. 그 고요 속에서 마음은 다시 맑아지고, 나는 조금 더 단단해져 일상으로 돌아옵니다. 겨울 전시 「고요의 깊이」에 함께 걸린 곡입니다.",
+   "lyrics": "Glass walls frame the fading light\nStill water reflects the endless sky\nMisty peaks in the distance rise\nHere is where all shadows die\nCandles burn in a quiet space\nTime is lost in this embrace\nSerif words on a screen remain\nWashing away all the driving pain\n\nFind the peace in the silence tonight\nWhere the world cannot touch or divide\nIn this sanctuary so bright and so clear\nWe are free from the things that we fear\n\nStone walls guard the velvet dark\nIron gates and an old landmark\nWhispers speak of an inner peace\nWhere the endless questions cease\nPouring out from a flawless screen\nWorlds apart that we have seen\nIn the lines of the elegant font\nLies the answer that we want\n\nFind the peace in the silence tonight\nWhere the world cannot touch or divide\nIn this sanctuary so bright and so clear\nWe are free from the things that we fear\n\nIn the stillness we find who we are\nGuided home by a solitary star"
+  },
+  {
+   "id": "seonjaryeong-white",
+   "title": "선자령의 하얀 기록",
+   "en": "A White Record of Seonjaryeong",
+   "file": "music/tracks/seonjaryeong-white.mp3",
+   "duration": 212,
+   "date": "2026. 12. 11",
+   "season": "2026-winter",
+   "cover": "cover-seonjaryeong",
+   "intro": "선자령 눈꽃 산행을 노래로 옮겼습니다. 눈 덮인 숲에 들어서자 발소리마저 가라앉던 고요, 갈라진 가지 사이로 열리던 파란 하늘, 바람개비 너머의 능선과 구름 바다 위의 해까지. 그날 걸은 순서대로 가사를 적었습니다.",
+   "note": "걷고, 머물고, 쓰다. 작은 보폭으로 닿은 능선 위에서 그날의 걸음을 하얀 기록으로 남깁니다. 겨울 전시 「고요의 깊이」의 타이틀곡으로, 제1부 「눈이 머문 능선」과 함께 들으면 좋은 곡입니다.",
+   "lyrics": "하얀 눈이 쌓인 숲길로 발을 들이며\n겨울 산의 고요 속으로 천천히 걸어가\n가지마다 얹힌 눈꽃 아래 멈춰 서면\n발소리마저 눈 속으로 가라앉아\n\n설원 위로 곧게 선 나무들 사이\n잠시 멈춰 서서 숨을 고르자\n눈 무게를 견디며 휘어진 가지들이\n안개와 설경 속에서 저마다의 선을 그려\n\n걷고 머물고 쓰는 우리들의 계절\n바람이 스쳐 지난 자리마다 눈꽃이 피어나\n작은 보폭으로 걸어 닿은 능선 위에서\n여기가 우리들의 하얀 기록이야\n\n빽빽하던 나뭇가지가 양옆으로 갈라질 때\n눈 덮인 가지 틈으로 푸른 하늘이 열려\n길 끝에서 마주한 서늘한 쪽빛과\n바람개비 너머로 흐르는 구름 띠\n\n걷고 머물고 쓰는 우리들의 계절\n바람이 스쳐 지난 자리마다 눈꽃이 피어나\n작은 보폭으로 걸어 닿은 능선 위에서\n여기가 우리들의 하얀 기록이야\n\n눈밭 위에 길게 늘어진 그림자를 보며\n차가운 공기 속에 내려앉은 빛을 따라가\n조금씩 빨라지던 숨결도 능선 끝에 서면\n맑은 겨울 햇살 아래 가만히 잦아들어\n\n걷고 머물고 쓰는 우리들의 계절\n바람이 스쳐 지난 자리마다 눈꽃이 피어나\n작은 보폭으로 걸어 닿은 능선 위에서\n여기가 우리들의 하얀 기록이야\n\n구름 바다 위로 해가 환히 걸려 있고\n그날의 걸음을 조용히 갈무리해\n하얀 눈이 머문 능선\n나의 겨울 기록",
+   "related": {
+    "walk": "seonjaryeong",
+    "writing": "where-snow-rests"
+   },
+   "theme": true
+  },
+  {
+   "id": "city-lights",
+   "title": "불빛이 머무는 거리",
+   "en": "Where the Lights Linger",
+   "file": "music/tracks/city-lights.mp3",
+   "duration": 230,
+   "date": "2026. 12. 21",
+   "season": "2026-winter",
+   "cover": "cover-city-lights",
+   "color": "#3c4a6b",
+   "intro": "눈 덮인 능선에서 내려와 도시를 걸은 주말을 노래로 옮겼습니다. 코엑스 별마당의 서가에 내려앉은 별, 집으로 가는 길에 달을 받치고 선 겨울나무, 그리고 다음 날 횡단보도 위에 나란히 누운 두 그림자까지. 재즈 피아노와 브러시 드럼 위로 겨울밤의 온기를 담았습니다.",
+   "note": "겨울 전시 「고요의 깊이」 제3부 「불빛이 머무는 거리」와 함께 들으면 좋은 곡입니다. 산에서도, 도시에서도, 결국 곁을 걷는 것들에 대한 노래입니다.",
+   "lyrics": "눈 덮인 능선을 지나\n도시로 돌아온 저녁\n별은 서가 위에 내려앉고\n불빛은 조용히 길을 비추네\n\n천천히 걸어도 괜찮아\n오늘은 서두를 일 없으니\n\n불빛이 머무는 거리에서\n나는 잠시 멈춰 서 있어\n지나온 산길도, 오늘 밤도\n모두 이 겨울에 담아 둘게\n\n집으로 가는 길 위에\n잎을 다 내려놓은 나무\n빈 가지로 달을 받치고\n아무 말 없이 날 기다리네\n\n손에 쥔 것 하나 없어도\n가장 밝은 걸 들고 있었지\n\n불빛이 머무는 거리에서\n나는 잠시 멈춰 서 있어\n지나온 산길도, 오늘 밤도\n모두 이 겨울에 담아 둘게\n\n일요일 낮 횡단보도 위\n나란히 누운 두 그림자\n얼굴도 표정도 없는데\n누구인지 금세 알 수 있었어\n\n불빛이 머무는 거리에서\n우리는 함께 걷고 있어\n산에서도, 이 도시에서도\n내 곁을 걷는 건 너였어",
+   "related": {
+    "exhibition": "2026-winter",
+    "writing": "two-shadows"
+   }
+  }
+ ],
+ "playlists": [
+  {
+   "id": "2026-winter",
+   "label": "2026–27 겨울",
+   "title": "고요의 깊이",
+   "tracks": [
+    "seonjaryeong-white",
+    "city-lights",
+    "solitary-star",
+    "snow-autumn"
+   ]
+  },
+  {
+   "id": "2026-autumn",
+   "label": "2026 늦가을",
+   "title": "계절 수집",
+   "tracks": [
+    "later-missing-today",
+    "light-stays",
+    "water-light"
+   ]
+  }
+ ]
 }

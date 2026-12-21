@@ -902,7 +902,8 @@
    "ratio": "1086/1448",
    "no": 55,
    "view": "city",
-   "note": "유리 천장 아래, 학 한 마리가 별 사이를 날고 있었다."
+   "note": "유리 천장 아래, 학 한 마리가 별 사이를 날고 있었다.",
+   "song": "city-lights"
   },
   {
    "id": "city-lanterns",
@@ -915,7 +916,8 @@
    "part": "city-light",
    "ratio": "1448/1086",
    "no": 56,
-   "view": "city"
+   "view": "city",
+   "song": "city-lights"
   },
   {
    "id": "city-big-star",
@@ -929,7 +931,8 @@
    "ratio": "1448/1086",
    "no": 57,
    "view": "city",
-   "writing": "stars-on-shelves"
+   "writing": "stars-on-shelves",
+   "song": "city-lights"
   },
   {
    "id": "city-round-shelf",
@@ -942,7 +945,8 @@
    "part": "city-light",
    "ratio": "1448/1086",
    "no": 58,
-   "view": "city"
+   "view": "city",
+   "song": "city-lights"
   },
   {
    "id": "city-newsstand",
@@ -955,7 +959,8 @@
    "part": "city-light",
    "ratio": "1448/1086",
    "no": 59,
-   "view": "city"
+   "view": "city",
+   "song": "city-lights"
   },
   {
    "id": "city-bear-tree",
@@ -968,7 +973,8 @@
    "part": "city-light",
    "ratio": "1086/1448",
    "no": 60,
-   "view": "city"
+   "view": "city",
+   "song": "city-lights"
   },
   {
    "id": "city-chandelier",
@@ -981,7 +987,8 @@
    "part": "city-light",
    "ratio": "1086/1448",
    "no": 61,
-   "view": "city"
+   "view": "city",
+   "song": "city-lights"
   },
   {
    "id": "city-spiral",
@@ -994,7 +1001,8 @@
    "part": "city-light",
    "ratio": "1086/1448",
    "no": 62,
-   "view": "city"
+   "view": "city",
+   "song": "city-lights"
   },
   {
    "id": "city-lamp",
@@ -1007,7 +1015,8 @@
    "part": "city-light",
    "ratio": "1086/1448",
    "no": 63,
-   "view": "city"
+   "view": "city",
+   "song": "city-lights"
   },
   {
    "id": "city-moon",
@@ -1022,7 +1031,8 @@
    "no": 64,
    "view": "city",
    "note": "불 켜진 창들 사이로, 잎을 다 내려놓은 나무가 달을 받치고 있었다.",
-   "writing": "tree-holding-moon"
+   "writing": "tree-holding-moon",
+   "song": "city-lights"
   },
   {
    "id": "city-pines",
@@ -1035,7 +1045,8 @@
    "part": "city-light",
    "ratio": "1086/1448",
    "no": 65,
-   "view": "city"
+   "view": "city",
+   "song": "city-lights"
   },
   {
    "id": "city-shadows",
@@ -1050,7 +1061,20 @@
    "no": 66,
    "view": "city",
    "note": "겨울 햇살이 우리를 길게 늘여 놓았다.",
-   "writing": "two-shadows"
+   "writing": "two-shadows",
+   "song": "city-lights"
+  },
+  {
+   "id": "city-empty-road",
+   "file": "ct13-empty-road",
+   "title": "아무도 없는 길",
+   "en": "The Empty Road",
+   "place": "동네 길",
+   "cat": "city",
+   "ratio": "1448/1196",
+   "view": "city",
+   "note": "일정을 마치고 돌아가는 길, 늘 붐비던 길이 잠시 비어 있었다.",
+   "date": "2026-12-20"
   }
  ]
 }
