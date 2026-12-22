@@ -1,5 +1,6 @@
 /* 영어 화면 문구 사전 (js/i18n.js 가 사용). 한국어 문장 그대로를 왼쪽에, 영어를 오른쪽에 적습니다. */
 window.I18N_DICT = {
+  "전시관": "Gallery",
   "우리는 바쁜 일상 속에서": "In our busy days",
   "수많은 순간을 그냥 지나치곤 합니다.": "we often pass countless moments by.",
   "때로는 그 소중한 순간들의 아름다움을": "Sometimes we let the beauty of those precious moments",

@@ -787,6 +787,13 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
     .then(arr => { FILES.forEach((f, i) => D[f] = arr[i]); if (D.exhibitions.some(e => e.status === "archived")) document.querySelectorAll("[data-archive]").forEach(a => a.hidden = false); addEventListener("hashchange", render); render(); })
     .catch(err => { view.innerHTML = `<section class="band"><div class="wrap"><p>전시 정보를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p><p class="mute" style="font-size:13px">${esc(err.message)}</p></div></section>`; });
 
+
+  /* 탭바: 지금 있는 방 탭을 다시 누르면 맨 위로 */
+  document.addEventListener("click", e => {
+    const a = e.target.closest(".tabbar a.on"); if (!a) return;
+    const h = a.getAttribute("href");
+    if (h === location.hash || (h === "#/" && (location.hash === "" || location.hash === "#/"))) { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); }
+  });
   /* 휴대폰·태블릿: 내릴 때 머리글 숨김, 올릴 때 다시 · 재생 중이면 작은 알약 */
   (() => {
     const mq = matchMedia("(max-width:1180px)"), top = document.getElementById("top");
