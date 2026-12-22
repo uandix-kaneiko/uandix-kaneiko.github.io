@@ -172,11 +172,6 @@
     <a class="hx-fig" href="#/photo/${ft.id}">${pic(ft.file, ft.title, { style: `aspect-ratio:${ft.ratio || "4/3"}` })}<span class="hx-cap">${esc(ft.place)} · ${dot(ft.date)}</span></a>
     <div><div class="hx-no" data-noi18n>NO. 01</div><h2>${esc(ft.title)}</h2>${ft.en && ft.en !== ft.title ? `<div class="hx-en" data-noi18n>${esc(ft.en)}</div>` : ""}${ft.note ? `<p>${esc(ft.note)}</p>` : ""}<a class="hx-link" href="#/photo/${ft.id}">작품에 머물기 →</a></div>
   </div>
-  ${song ? `<div class="hx-audio">
-    <div class="hx-ar"><button class="hx-pp" type="button" data-play="${song.id}" aria-label="재생"><span data-pl="${song.id}">▶</span></button>
-      <div class="hx-at"><small>이 계절의 음악</small><b>${esc(song.title)}</b></div><span class="hx-d">${dur(song.duration)}</span></div>
-    ${pl.length ? `<details><summary>재생목록 (${pl.length}) +</summary><ol>${pl.map(t => `<li><button type="button" data-play="${t.id}"><span data-pl="${t.id}">▶</span> ${esc(t.title)}</button><em>${dur(t.duration)}</em></li>`).join("")}</ol><a class="hx-link" href="#/music">음악 전시실 →</a></details>` : ""}
-  </div>` : ""}
 </section>
 
 <section class="hx-sec hx-mist">
