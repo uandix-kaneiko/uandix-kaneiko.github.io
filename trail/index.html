@@ -184,6 +184,18 @@ footer .homelink{color:var(--ink);border-bottom:1px solid var(--mute)}
 .top{isolation:isolate}.top::after{content:"";position:absolute;z-index:-1;right:0;bottom:-1px;width:min(240px,46vw);height:100%;max-height:110px;background:url(/brand/wash-br.png) 100% 100%/300px auto no-repeat;opacity:.55;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 70% 90% at 80% 75%,#000 20%,transparent 100%);mask-image:radial-gradient(ellipse 70% 90% at 80% 75%,#000 20%,transparent 100%)}
 .lm{isolation:isolate}.lm::before{content:"";position:absolute;z-index:-1;left:-24px;top:-24px;width:124px;height:90px;background:url(/brand/wash-tl.png) 0 0/200px auto no-repeat;opacity:.9;filter:saturate(1.2);pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 100%)}
 </style>
+<style>
+/* 메인 사이트와 같은 탭바 (휴대폰·태블릿) */
+.tabbar{display:none}
+@media(max-width:1180px){
+.tabbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:900;background:color-mix(in srgb,#FBF8F3 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #E4DCD0;border-radius:30px;padding:6px;box-shadow:0 10px 28px rgba(60,45,30,.14)}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font:11px "IBM Plex Sans KR","Noto Sans KR",sans-serif;color:#7a7067;text-decoration:none;padding:6px 0;border-radius:22px}
+.tabbar svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a.on{color:#5F7E54;background:color-mix(in srgb,#5F7E54 15%,transparent)}
+body{padding-bottom:92px}
+.top .home{display:none}
+}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -386,5 +398,6 @@ renderList();show();
  el.innerHTML='<img src="'+src+'" alt="">';
  fetch(src).then(r=>r.text()).then(t=>{if(t.indexOf("<svg")>-1)el.innerHTML=t}).catch(()=>{});})();
 </script>
+<nav class="tabbar" aria-label="빠른 이동"><a href="/" data-tab="exhibition"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1"/><rect x="6.5" y="7.5" width="11" height="9"/><path d="M6.5 15l3-3 2.5 2.5 2-2 3.5 3.5"/></svg>전시관</a><a href="/#/literature" data-tab="literature"><svg viewBox="0 0 24 24"><path d="M12 3c3 3 5 6.5 5 9.5L12 21l-5-8.5C7 9.5 9 6 12 3z"/><path d="M12 21v-6"/><circle cx="12" cy="12" r="1.3"/></svg>문학</a><a href="/trail/" data-tab="trail" class="on" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="16.5" cy="7" r="2"/><path d="M2.5 19l5.5-8 3.5 5 2.5-3 7.5 6"/></svg>능선</a><a href="/#/music" data-tab="music"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 6.5a5.5 5.5 0 0 1 5.5 5.5"/></svg>음악</a><a href="/#/about" data-tab="about"><svg viewBox="0 0 24 24"><path d="M3 17h18"/><path d="M6.5 17c0-6 2.5-9.5 5.5-9.5s5.5 3.5 5.5 9.5"/><path d="M7.2 13.2h9.6"/></svg>작가</a><a href="/#/traces" data-tab="traces"><svg viewBox="0 0 24 24"><ellipse cx="8.2" cy="8" rx="2.6" ry="3.9"/><path d="M6.6 13.8h3.2"/><ellipse cx="15.8" cy="14.2" rx="2.6" ry="3.9"/><path d="M14.2 20h3.2"/></svg>흔적</a></nav>
 </body>
 </html>

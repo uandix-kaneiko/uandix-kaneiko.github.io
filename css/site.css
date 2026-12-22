@@ -808,3 +808,8 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 .np-pill .np-i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:9px;letter-spacing:-1px}
 .np-pill .np-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @keyframes npIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* 음악 방 · 재생 버튼 크기 다듬기 */
+.ctl{gap:14px}
+.ctl button{width:42px;height:42px;display:inline-grid;place-items:center;font-size:14px}
+.ctl .pp{width:58px;height:58px;font-size:17px}

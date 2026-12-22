@@ -180,7 +180,7 @@
   <div class="wm-k">MUSIC · 계절의 음악</div>
   <div class="wm-t" data-r="t">—</div>
   <div class="wm-row"><span class="wm-time" data-r="c">0:00</span><input type="range" data-r="s" min="0" max="100" step="0.1" value="0" aria-label="재생 위치"><span class="wm-time" data-r="d" style="text-align:right">0:00</span></div>
-  <div class="wm-ctl"><button type="button" data-r="prev" aria-label="이전 곡">⏮</button><button type="button" class="wm-pp" data-r="pp2" aria-label="재생">▶</button><button type="button" data-r="next" aria-label="다음 곡">⏭</button></div>
+  <div class="wm-ctl"><button type="button" data-r="prev" aria-label="이전 곡"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M7 5v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18 6L9.5 12 18 18z" fill="currentColor"/></svg></button><button type="button" class="wm-pp" data-r="pp2" aria-label="재생">▶</button><button type="button" data-r="next" aria-label="다음 곡"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M17 5v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 6l8.5 6L6 18z" fill="currentColor"/></svg></button></div>
   <div class="wm-row" data-r="volrow"></div>
   <div class="wm-pl-wrap"><div class="wm-pl" data-r="pl" role="list" aria-label="재생목록"></div></div>
   <a class="wm-room" href="${HOME}#/music">음악 전시실 가기 →</a>

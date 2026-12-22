@@ -350,7 +350,7 @@ ${D.writings.some(w => w.sample) ? '<p class="notice">‘샘플 글’ 표시가
     <div><div style="font-size:13px;color:var(--stage-acc)">${t.theme ? "타이틀곡" : "계절의 음악"}</div>
       <h1>${esc(t.title)}</h1><p class="mute" style="margin:12px 0 0">작사 ${esc(D.site.author)} · AI 보컬 · ${fmtTime(t.duration)}${t.date ? " · " + esc(t.date) : ""}</p>
       <div class="prog"><input type="range" min="0" max="1000" value="0" data-seek aria-label="재생 위치"><div class="tm"><span data-cur>0:00</span><span data-dur>${fmtTime(t.duration)}</span></div></div>
-      <div class="ctl"><button type="button" data-prev aria-label="이전 곡">⏮</button><button class="pp" type="button" data-play="${t.id}" aria-label="재생"><span data-pl="${t.id}">▶</span></button><button type="button" data-next aria-label="다음 곡">⏭</button>${vol}</div>
+      <div class="ctl"><button type="button" data-prev aria-label="이전 곡"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M7 5v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18 6L9.5 12 18 18z" fill="currentColor"/></svg></button><button class="pp" type="button" data-play="${t.id}" aria-label="재생"><span data-pl="${t.id}">▶</span></button><button type="button" data-next aria-label="다음 곡"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M17 5v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 6l8.5 6L6 18z" fill="currentColor"/></svg></button>${vol}</div>
       <p class="mute" style="font-size:13px;margin:20px 0 0">음악은 누를 때만 재생됩니다. 다른 전시실로 옮겨도 이어서 들립니다.</p>
     </div>
   </div>
