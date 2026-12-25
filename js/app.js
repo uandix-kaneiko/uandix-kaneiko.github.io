@@ -166,6 +166,8 @@
     <div class="hx-act"><a class="hx-btn solid" href="#/exhibition">전시 입장 →</a><a class="hx-btn" href="#/photo">사진 아카이브 →</a></div>
   </div>
 </section>
+${(() => { const L = (ex.parts || []).map(id => by(D.photos.parts, id)).filter(Boolean).map(pt => [pt, P(pt.face) || photos.find(p => p.part === pt.id)]).filter(x => x[1]);
+      return L.length > 1 ? `<nav class="hx-parts" aria-label="전시 구성">${L.map(([pt, f]) => `<a href="#/exhibition" onclick="setTimeout(function(){var t=document.getElementById('part-${pt.id}');if(t)t.scrollIntoView({behavior:'smooth'});},700)">${pic(f.file, pt.title, { thumb: true })}<small>제${pt.no}부</small><b>${esc(pt.title)}</b></a>`).join("")}</nav>` : ""; })()}
 <section class="hx-greet"><div class="hg-k" data-noi18n>OUR PHILOSOPHY</div><p>우리는 바쁜 일상 속에서<br>수많은 순간을 그냥 지나치곤 합니다.</p><p>때로는 그 소중한 순간들의 아름다움을<br>미처 알아차리지 못한 채 흘려보내기도 하죠.</p><a href="#/story"><i></i>전시관 이야기 →</a></section>
 <section class="hx-latest">${latestStrip()}</section>
 

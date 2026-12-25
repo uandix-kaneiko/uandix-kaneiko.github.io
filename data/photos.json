@@ -10,7 +10,8 @@
    "text": "대관령에서 선자령까지, 밤사이 내린 눈이 숲을 덮었다. 흐린 낙엽송 숲을 지나 능선에 오르자 하늘이 짙은 파랑으로 열리고, 바람이 빚은 상고대 사이를 걸으며 소리가 사라진 자리의 고요를 남겼다.",
    "tone": "deep",
    "toneLabel": "첫 장",
-   "color": "#5E7FA3"
+   "color": "#5E7FA3",
+   "face": "snow-rime-flower"
   },
   {
    "id": "fog-clearing",
@@ -23,7 +24,8 @@
    "tone": "deep",
    "toneLabel": "둘째 장",
    "color": "#7C8FB0",
-   "newUntil": "2026-12-26"
+   "newUntil": "2026-12-26",
+   "face": "fog-forest-sky"
   },
   {
    "id": "city-light",
@@ -36,7 +38,8 @@
    "tone": "original",
    "toneLabel": "셋째 장",
    "color": "#C9A36A",
-   "newUntil": "2027-01-03"
+   "newUntil": "2027-01-03",
+   "face": "city-big-star"
   },
   {
    "id": "birch-light",
@@ -49,7 +52,8 @@
    "tone": "original",
    "toneLabel": "넷째 장",
    "color": "#8FA3B5",
-   "newUntil": "2027-01-08"
+   "newUntil": "2027-01-08",
+   "face": "birch-curves"
   },
   {
    "id": "september",
