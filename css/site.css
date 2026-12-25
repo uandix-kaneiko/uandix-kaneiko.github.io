@@ -820,3 +820,9 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 .ctl{gap:14px}
 .ctl button{width:42px;height:42px;display:inline-grid;place-items:center;font-size:14px}
 .ctl .pp{width:58px;height:58px;font-size:17px}
+/* 작가의 방 첫 화면: 세로 여덟 폭 */
+.ab-folds{position:absolute;inset:0;display:grid;grid-template:minmax(0,1fr)/repeat(8,minmax(0,1fr));gap:3px;background:#efe7da}
+.ab-hero .ab-folds img{position:static;min-width:0;min-height:0;filter:brightness(.86) saturate(.9)}
+.ab-hero:after{background:linear-gradient(0deg,rgba(20,19,22,.86),rgba(20,19,22,.45) 38%,rgba(20,19,22,.08) 62%,rgba(20,19,22,.38))}
+.ab-ht h1,.ab-ht p{text-shadow:0 1px 14px rgba(0,0,0,.45)}
+@media(max-width:760px){.ab-folds{grid-template:repeat(2,minmax(0,1fr))/repeat(4,minmax(0,1fr))}}

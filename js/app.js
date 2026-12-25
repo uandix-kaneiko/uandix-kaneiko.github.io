@@ -445,8 +445,10 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
   function about() {
     setExColors(null);
     const a = D.site.artist;
+    // 첫 화면: 세로 여덟 폭 (사진 id, 보이는 자리)
+    const folds = [["dawn-ridge", "50% 40%"], ["taean-bent-pine", "50% 50%"], ["one-red-tree", "50% 60%"], ["forest-corridor", "50% 70%"], ["fog-windmill-cloudsea", "50% 60%"], ["city-shadows", "50% 65%"], ["birch-white-silence", "50% 45%"], ["birch-way-back", "50% 78%"]];
     document.title = "작가의 방 · ATELIER KANEIKO";
-    return `<section class="ab-hero">${pic("tg10-windmill-cloudsea", "구름 바다 위 바람개비, 태기산", { eager: true })}<div class="ab-k-room">ROOM 05 · ABOUT</div><div class="wrap ab-ht"><div class="k">${esc(D.site.author)}</div><h1>BEYOND<br>THE EVERYDAY</h1><p>일상 너머,<br>나를 발견하는 시간</p></div></section>
+    return `<section class="ab-hero"><div class="ab-folds">${folds.map(([id, pos]) => pic("strip-" + id, (P(id) || {}).title, { eager: true, style: `object-position:${pos}` })).join("")}</div><div class="ab-k-room">ROOM 05 · ABOUT</div><div class="wrap ab-ht"><div class="k">${esc(D.site.author)}</div><h1>BEYOND<br>THE EVERYDAY</h1><p>일상 너머,<br>나를 발견하는 시간</p></div></section>
 <section class="band ab-id"><div class="wrap ab-grid">
   <figure class="reveal">${pic("sj01-larch-tunnel", "낙엽송 터널, 선자령")}<figcaption>선자령, 2026년 12월</figcaption></figure>
   <div class="reveal"><div class="k">ABOUT ME — MY IDENTITY</div><i class="ab-rule"></i><p class="ab-tags">직장인. 여행자. 기록자.</p>
