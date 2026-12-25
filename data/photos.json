@@ -26,6 +26,32 @@
    "newUntil": "2026-12-26"
   },
   {
+   "id": "city-light",
+   "no": 3,
+   "pre": "겨울 ",
+   "title": "불빛이 머무는 거리",
+   "en": "Where the Lights Linger",
+   "poem": "산에서 내려와 도시를 걸었다.\n별은 서가 위에 내려앉고,\n달은 겨울나무 가지에 걸려 있었다.",
+   "text": "눈 덮인 능선을 지나 도시로 돌아온 주말, 코엑스 별마당과 삼성동 거리를 걸었다. 화려한 불빛 사이를 지나 집으로 가는 길에는 겨울나무와 달이 기다리고 있었고, 다음 날 맑은 햇살 아래 횡단보도 위로 우리의 그림자가 길게 누웠다.",
+   "tone": "original",
+   "toneLabel": "셋째 장",
+   "color": "#C9A36A",
+   "newUntil": "2027-01-03"
+  },
+  {
+   "id": "birch-light",
+   "no": 4,
+   "pre": "겨울 ",
+   "title": "빛이 스미는 숲",
+   "en": "Where the Light Seeps In",
+   "poem": "잎을 다 내려놓은 숲은\n비어 있지 않았다.\n흰 기둥 사이로 빛이 지나가고 있었다.",
+   "text": "성탄절, 인제 자작나무숲을 걸었다. 떠나지 못한 잎 몇 장이 눈 위에 가을을 붙들고 있었고, 고개를 들면 가지들이 하늘에 그림을 그렸다. 숲을 보러 간 길이었는데, 돌아오는 길에는 내가 보였다.",
+   "tone": "original",
+   "toneLabel": "넷째 장",
+   "color": "#8FA3B5",
+   "newUntil": "2027-01-08"
+  },
+  {
    "id": "september",
    "no": 1,
    "title": "구월의 수평선",
@@ -84,32 +110,6 @@
    "tone": "deep",
    "toneLabel": "마지막 장",
    "color": "#8E5B3E"
-  },
-  {
-   "id": "city-light",
-   "no": 3,
-   "pre": "겨울 ",
-   "title": "불빛이 머무는 거리",
-   "en": "Where the Lights Linger",
-   "poem": "산에서 내려와 도시를 걸었다.\n별은 서가 위에 내려앉고,\n달은 겨울나무 가지에 걸려 있었다.",
-   "text": "눈 덮인 능선을 지나 도시로 돌아온 주말, 코엑스 별마당과 삼성동 거리를 걸었다. 화려한 불빛 사이를 지나 집으로 가는 길에는 겨울나무와 달이 기다리고 있었고, 다음 날 맑은 햇살 아래 횡단보도 위로 우리의 그림자가 길게 누웠다.",
-   "tone": "original",
-   "toneLabel": "셋째 장",
-   "color": "#C9A36A",
-   "newUntil": "2027-01-03"
-  },
-  {
-   "id": "birch-light",
-   "no": 4,
-   "pre": "겨울 ",
-   "title": "빛이 스미는 숲",
-   "en": "Where the Light Seeps In",
-   "poem": "잎을 다 내려놓은 숲은\n비어 있지 않았다.\n흰 기둥 사이로 빛이 지나가고 있었다.",
-   "text": "성탄절, 인제 자작나무숲을 걸었다. 떠나지 못한 잎 몇 장이 눈 위에 가을을 붙들고 있었고, 고개를 들면 가지들이 하늘에 그림을 그렸다. 숲을 보러 간 길이었는데, 돌아오는 길에는 내가 보였다.",
-   "tone": "original",
-   "toneLabel": "넷째 장",
-   "color": "#8FA3B5",
-   "newUntil": "2027-01-08"
   }
  ],
  "categories": {
@@ -145,7 +145,8 @@
    "ratio": "1920/1080",
    "no": 2,
    "note": "해가 물에 닿기 직전, 바다 위로 곧은 빛의 길이 하나 놓였다.",
-   "view": "moment"
+   "view": "moment",
+   "writing": "september-horizon"
   },
   {
    "id": "taean-pines-sunset",
@@ -243,7 +244,8 @@
    "ratio": "1920/1080",
    "no": 9,
    "note": "주황이 빠져나간 자리를 남색이 천천히 채웠다. 그제야 돌아설 수 있었다.",
-   "view": "moment"
+   "view": "moment",
+   "writing": "colors-of-sunset"
   },
   {
    "id": "dawn-ridge",
@@ -565,7 +567,8 @@
    "ratio": "1086/1448",
    "no": 30,
    "note": "다 떠난 줄 알았는데, 단풍 몇 그루가 아직 가을을 붙들고 있었다.",
-   "view": "nature"
+   "view": "nature",
+   "writing": "where-autumn-lingers"
   },
   {
    "id": "lingering-mossy-steps",
@@ -621,7 +624,8 @@
    "ratio": "1086/1448",
    "no": 34,
    "note": "낙엽 밟는 소리를 따라가다 보니 푸른 소나무 앞에 닿았다.",
-   "view": "journey"
+   "view": "journey",
+   "writing": "among-tall-trees"
   },
   {
    "id": "snow-larch-tunnel",
@@ -691,7 +695,8 @@
    "ratio": "1086/1448",
    "no": 39,
    "note": "흰 가지 사이로 파란 하늘이 창처럼 열렸다.",
-   "view": "nature"
+   "view": "nature",
+   "writing": "where-snow-rests"
   },
   {
    "id": "snow-sky-opens",
@@ -719,7 +724,8 @@
    "ratio": "1448/1086",
    "no": 41,
    "note": "바람이 지나간 자리마다 하얀 꽃이 피어 있었다.",
-   "view": "nature"
+   "view": "nature",
+   "writing": "wind-flower"
   },
   {
    "id": "snow-blue-path",
@@ -845,7 +851,8 @@
    "ratio": "1086/1448",
    "no": 50,
    "note": "서리 숲 한가운데, 하늘이 둥글게 열렸다.",
-   "view": "nature"
+   "view": "nature",
+   "writing": "where-fog-lifts"
   },
   {
    "id": "fog-rime-coral",
@@ -901,7 +908,8 @@
    "ratio": "1448/1086",
    "no": 54,
    "note": "안개가 걷힌 자리에 구름 바다가 펼쳐져 있었다.",
-   "view": "moment"
+   "view": "moment",
+   "writing": "windmill-quiet"
   },
   {
    "id": "city-crane",
@@ -1219,14 +1227,14 @@
   },
   {
    "id": "birch-autumn-on-snow",
-   "file": "bw09-autumn-on-snow",
+   "file": "bw25-autumn-on-snow",
    "title": "눈 위의 가을",
    "en": "Autumn on Snow",
    "date": "2026-12-25",
    "place": "인제 자작나무숲",
    "cat": "forest",
    "part": "birch-light",
-   "ratio": "1086/1448",
+   "ratio": "1152/1536",
    "no": 76,
    "view": "moment",
    "note": "마른 잎 사이로 겨울 햇살이 길게 눕는다.",

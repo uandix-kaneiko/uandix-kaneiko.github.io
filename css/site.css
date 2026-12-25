@@ -125,6 +125,8 @@ img.fade{opacity:0;transition:opacity .7s}img.fade.in{opacity:1}
 .note-card p{font-family:var(--serif);font-weight:300;font-size:19px;line-height:1.9;margin:14px 0 0}
 
 .part-block{padding-top:clamp(64px,8vw,110px)}
+.part-lit{margin-top:clamp(40px,5vw,64px)}
+.part-lit h3{font-weight:400;font-size:clamp(21px,2.4vw,26px);margin:0 0 20px}
 .part{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px clamp(32px,5vw,72px);align-items:end;border-top:1px solid var(--ink);padding-top:26px;margin-bottom:clamp(40px,5vw,64px)}
 .part .pno{font-size:12px;letter-spacing:.18em;color:var(--mute)}
 .part h2{font-weight:300;font-size:clamp(34px,4vw,54px);letter-spacing:-.02em;margin-top:12px}

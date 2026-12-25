@@ -107,10 +107,13 @@
   }
 
   const PART = id => by(D.photos.parts, id);
-  function partsHTML(ids, list) {
+  /* 글이 걸릴 부: 글에 part 가 있으면 그 부, 없으면 함께 걸린 사진의 부 */
+  const partOfWriting = w => w.part || (D.photos.photos.find(p => p.file === w.photo) || {}).part;
+  function partsHTML(ids, list, ws) {
     return ids.map(PART).filter(Boolean).map(pt => {
       const ps = list.filter(p => p.part === pt.id); if (!ps.length) return "";
-      return `<section class="part-block" id="part-${pt.id}"><div class="part reveal"><div><div class="pno">${pt.pre || ""}제${pt.no}부 · Part ${pt.no}${pt.toneLabel ? ` · ${esc(pt.toneLabel)}` : ""}</div><h2>${esc(pt.title)}</h2><div class="en">${esc(pt.en)}</div></div><div class="ptxt">${pt.poem ? `<p class="pt-poem">${esc(pt.poem).replace(/\n/g, "<br>")}</p>` : ""}<p>${esc(pt.text).replace(/\n/g, "<br>")}</p></div></div>${wallHTML(ps)}</section>`;
+      const pw = (ws || []).filter(w => partOfWriting(w) === pt.id);
+      return `<section class="part-block" id="part-${pt.id}"><div class="part reveal"><div><div class="pno">${pt.pre || ""}제${pt.no}부 · Part ${pt.no}${pt.toneLabel ? ` · ${esc(pt.toneLabel)}` : ""}</div><h2>${esc(pt.title)}</h2><div class="en">${esc(pt.en)}</div></div><div class="ptxt">${pt.poem ? `<p class="pt-poem">${esc(pt.poem).replace(/\n/g, "<br>")}</p>` : ""}<p>${esc(pt.text).replace(/\n/g, "<br>")}</p></div></div>${wallHTML(ps)}${pw.length ? `<div class="part-lit"><h3 class="reveal">이 장의 글</h3><div class="cards">${pw.map(writingCard).join("")}</div></div>` : ""}</section>`;
     }).join("");
   }
 
@@ -221,6 +224,8 @@
     const works = (ex.works || []).map(P).filter(Boolean);
     const ws = (ex.writings || []).map(W).filter(Boolean), wk = (ex.walks || []).map(WK).filter(Boolean);
     const fs = (ex.films || []).map(F).filter(Boolean), song = ex.song && T(ex.song);
+    const hung = (ex.parts || []).filter(id => works.some(p => p.part === id));
+    const restW = ws.filter(w => !hung.includes(partOfWriting(w))); // 어느 부에도 걸리지 않은 글만 따로
     document.title = `${ex.title} · ${ex.label} · ATELIER KANEIKO`;
     return `
 <section class="hero"><div class="wrap">
@@ -236,8 +241,8 @@
       return `<a class="ex-next" href="#/exhibition/${esc(nx.id)}"><i aria-hidden="true" style="background:${esc(c)}"></i><span>다음 전시 · ${esc(nx.label)}</span><b>「${esc(nx.title)}」</b><em>${(nx.works || []).length ? "제1부 먼저 보기 →" : "곧 열립니다"}</em></a>`; })()}
   </div>` : `<div class="reveal in" style="font-size:14px;line-height:2;opacity:.85">작품 ${works.length}점${ws.length ? `<br>글 ${ws.length}편` : ""}${fs.length ? `<br>영상 ${fs.length}편` : ""}${wk.length ? `<br>산행 ${wk.length}회` : ""}</div>`}
 </div></section>
-${works.length ? `<section class="band"><div class="wrap">${head("사진 작품", "Works", `<span class="mute" style="font-size:14px">${works.length}점</span>`)}${ex.parts ? partsHTML(ex.parts, works) : wallHTML(works)}<a class="to-archive reveal" href="#/photo"><span class="k">PHOTO ARCHIVE</span><b>사진 아카이브 전체 보기 →</b><em>지금까지 걸었던 ${D.photos.photos.filter(p => p.no).length}점 · 전시별로, 시선별로</em></a></div></section>` : `<section class="band"><div class="wrap"><p class="mute">작품이 모이면 이곳에 걸립니다.</p></div></section>`}
-${ws.length ? `<section class="band tight"><div class="wrap">${head("이 계절의 글", "Literature")}<div class="cards">${ws.map(writingCard).join("")}</div></div></section>` : ""}
+${works.length ? `<section class="band"><div class="wrap">${head("사진 작품", "Works", `<span class="mute" style="font-size:14px">${works.length}점</span>`)}${ex.parts ? partsHTML(ex.parts, works, ws) : wallHTML(works)}<a class="to-archive reveal" href="#/photo"><span class="k">PHOTO ARCHIVE</span><b>사진 아카이브 전체 보기 →</b><em>지금까지 걸었던 ${D.photos.photos.filter(p => p.no).length}점 · 전시별로, 시선별로</em></a></div></section>` : `<section class="band"><div class="wrap"><p class="mute">작품이 모이면 이곳에 걸립니다.</p></div></section>`}
+${restW.length ? `<section class="band tight"><div class="wrap">${head("이 계절의 글", "Literature")}<div class="cards">${restW.map(writingCard).join("")}</div></div></section>` : ""}
 ${fs.length ? `<section class="band stage"><div class="wrap">${head("이 계절의 영상", "Cinema")}<div class="posters">${fs.map(f => posterHTML(f)).join("")}</div></div></section>` : ""}
 ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "Journey")}<div class="walks">${wk.map(walkCard).join("")}</div></div></section>` : ""}
 <section class="band tight"><div class="wrap" style="text-align:center"><div class="k" style="margin-bottom:12px">EXIT · TRACES</div><p style="font-family:var(--serif,'Gowun Batang',serif);font-size:18px;line-height:1.9;margin:0 0 22px">전시를 다 보셨나요?<br>나가시는 길에 한 줄 남겨 주세요.</p><a class="ebtn" href="#/traces" style="display:inline-flex;border:1px solid currentColor;min-width:220px">머문 흔적 남기기 →</a></div></section>`;

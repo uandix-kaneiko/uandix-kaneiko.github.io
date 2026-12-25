@@ -95,7 +95,8 @@
   "season": "2026-autumn",
   "photo": "hw-leaf-steps",
   "walk": "bukhansan-huingureum",
-  "text": "나뭇잎은 떨어졌지만\n숲은 아직 가을을 기억하고 있었다\n\n오래된 돌계단 위로\n낙엽이 지난 계절을 덮어 주고\n남은 단풍 몇 그루가\n마지막 붉은빛을 붙들고 있었다\n\n나는 그 길을 천천히 걸으며\n사라져 가는 것들의 아름다움을\n한 줄씩 마음에 옮겨 적었다"
+  "text": "나뭇잎은 떨어졌지만\n숲은 아직 가을을 기억하고 있었다\n\n오래된 돌계단 위로\n낙엽이 지난 계절을 덮어 주고\n남은 단풍 몇 그루가\n마지막 붉은빛을 붙들고 있었다\n\n나는 그 길을 천천히 걸으며\n사라져 가는 것들의 아름다움을\n한 줄씩 마음에 옮겨 적었다",
+  "part": "lingering"
  },
  {
   "id": "among-tall-trees",
@@ -105,7 +106,8 @@
   "season": "2026-autumn",
   "photo": "hw-walking-tall-trees-a",
   "walk": "bukhansan-huingureum",
-  "text": "높은 나무들은\n잎을 다 내려놓고도\n하늘을 떠받치고 서 있었다\n\n나는 그 아래를\n작게, 천천히 지나갔다\n\n계절이 떠난 자리에도\n길은 남아\n걷는 사람을 기다리고 있었다"
+  "text": "높은 나무들은\n잎을 다 내려놓고도\n하늘을 떠받치고 서 있었다\n\n나는 그 아래를\n작게, 천천히 지나갔다\n\n계절이 떠난 자리에도\n길은 남아\n걷는 사람을 기다리고 있었다",
+  "part": "lingering"
  },
  {
   "id": "where-snow-rests",
@@ -189,7 +191,7 @@
   "place": "인제 자작나무숲",
   "date": "2026. 12. 25",
   "season": "2026-winter",
-  "photo": "bw09-autumn-on-snow",
+  "photo": "bw25-autumn-on-snow",
   "text": "모두 내려놓은 숲에서\n갈색 잎 몇 장이\n아직 가지를 쥐고 있었다\n\n눈은 재촉하지 않았다\n그 아래 하얗게 쌓여\n내려올 자리를 펴 두었다\n\n조금 더 머물러도 괜찮다고\n눈이 대신\n말해 주는 것 같았다"
  },
  {

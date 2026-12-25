@@ -132,7 +132,7 @@ window.I18N_DICT = {
   "계절마다 하나의 기획전을 엽니다. 제목은 가제이며 바뀔 수 있어요.": "One exhibition opens each season. Titles are working titles and may change.",
   "곧 열립니다": "Opening soon", "가제": "Working title",
   /* 전시 */
-  "다른 계절 보기": "Other seasons", "사진 작품": "Photographs", "이 계절의 글": "Writings of the Season", "이 계절의 영상": "Films of the Season",
+  "다른 계절 보기": "Other seasons", "사진 작품": "Photographs", "이 계절의 글": "Writings of the Season", "이 장의 글": "Writings from this part", "이 계절의 영상": "Films of the Season",
   "걸어온 길": "The Paths Walked", "전시를 다 보셨나요?": "Have you seen the whole exhibition?", "나가시는 길에 한 줄 남겨 주세요.": "Please leave a line on your way out.",
   "머문 흔적 남기기 →": "Leave a trace →", "작품이 모이면 이곳에 걸립니다.": "Works will hang here once they are gathered.",
   /* 사진 */
