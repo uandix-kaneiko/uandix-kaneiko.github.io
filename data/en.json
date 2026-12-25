@@ -710,6 +710,12 @@
     "en": "눈이 남긴 계단",
     "place": "Inje Birch Forest",
     "note": "The stones the snow could not cover show the way up."
+   },
+   "birch-pausing": {
+    "title": "Pausing Before the Forest",
+    "en": "숲 앞에 멈춰 서서",
+    "place": "Inje Birch Forest",
+    "note": "The path went on, but my steps stopped first."
    }
   }
  },

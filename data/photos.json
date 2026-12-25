@@ -1142,7 +1142,7 @@
   },
   {
    "id": "birch-white-silence",
-   "file": "bw03-white-silence",
+   "file": "bw26-white-silence",
    "title": "백색의 침묵",
    "en": "White Silence",
    "date": "2026-12-25",
@@ -1381,6 +1381,18 @@
    "no": 86,
    "view": "journey",
    "note": "숲을 보러 온 길 끝에 내가 서 있다."
+  },
+  {
+   "id": "birch-pausing",
+   "file": "bw27-pausing",
+   "title": "숲 앞에 멈춰 서서",
+   "en": "Pausing Before the Forest",
+   "date": "2026-12-25",
+   "place": "인제 자작나무숲",
+   "cat": "forest",
+   "ratio": "1086/1448",
+   "view": "journey",
+   "note": "길은 이어지는데, 걸음이 먼저 멈추었다."
   }
  ]
 }
