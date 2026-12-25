@@ -1,5 +1,6 @@
 /* 영어 화면 문구 사전 (js/i18n.js 가 사용). 한국어 문장 그대로를 왼쪽에, 영어를 오른쪽에 적습니다. */
 window.I18N_DICT = {
+  "계절마다, 하나의 이야기.": "Every season, a story of its own.", "걷고, 머물고, 쓰다": "Walk, linger, write",
   "걷고, 머물고, 쓰다.": "Walk, linger, write.", "일상 너머의 풍경을 사진과 글, 음악으로 기록합니다.": "Scenes beyond the everyday, kept in photographs, words and music.",
   "머무는 동안, 음악이 함께 걷습니다.": "While you linger, the music walks with you.",
   "전시를 거닐며, 음악과 함께 머물러 보세요.": "Wander the exhibition and linger with the music.",
@@ -192,7 +193,7 @@ window.I18N_DICT = {
   "눈 덮인 산과 길에서 건진 사진, 문장, 노래.": "Photographs, words and songs gathered on snowy mountains and paths.", "현재 전시 · 대표 작품": "Current exhibition · Featured work", "전체 전시 보기 →": "See the full exhibition →", "작품에 머물기 →": "Stay with this work →", "이 계절의 음악": "Music of the season", "음악 전시실 →": "Music room →", "오늘은 어떤 길을 걸어볼까요?": "Which path shall we walk today?", "천천히 보기": "Look slowly", "대표작 5점과 짧은 노트에 머뭅니다.": "Stay with five key works and their short notes.", "귀로 따라가기": "Follow by ear", "길의 기록 보기": "See the trail", "계절을 담은 네 개의 방": "Four rooms that hold the seasons", "사진의 방": "Photography", "문장의 방": "Words", "음악의 방": "Music", "숫자를 다루던 손으로": "With hands that once worked with numbers,", "걸음과 문장을 남깁니다.": "I now leave footsteps and sentences.", "잘 찍은 사진보다, 오래 기억하고 싶은 순간을 남기고 싶습니다.": "Not the well-taken shot, but the moment worth remembering.", "작가의 이야기 →": "The artist's story →", "마음에 남은 풍경이 있었나요?": "Did a scene stay with you?", "마음에 남은 한 줄 남기기 →": "Leave a line that stayed with you →", "지난 전시 보관실 →": "Past exhibitions →", "또 다른 세계의 이야기 · 웹툰": "Another world's story · webtoon", "길 위에서 · 태기산": "On the trail · Taegisan", "능선 위의 계절": "Seasons on the Ridge"
 };
 /* 숫자·이름이 섞인 문구는 규칙으로 바꿉니다 (위에서부터 차례로) */
-window.I18N_RULES = [
+window.I18N_RULES = [[/^SEASON RECORDS의 노래 (\d+)곡 듣기 →$/, "Listen to $1 songs from SEASON RECORDS →"], 
   [/^지금까지 계절 기획전에 걸었던 (\d+)점을 모두 모아 두었습니다\. 전시별로, 혹은 다섯 가지 시선으로 골라 보실 수 있습니다\. 전시 이야기 전체는 「지난 전시」에 그대로 남아 있습니다\. 작품을 누르면 전체 화면으로 열리고, 같은 날의 글과 음악, 산행 기록으로 이어집니다\.$/, "All $1 works hung in the seasonal exhibitions are gathered here. Browse by exhibition or by the five perspectives. The full exhibition stories remain in the Archive. Tap a work to view it full screen and follow it to the writing, music and hiking record from the same day."],
   [/^지금까지 계절 기획전에 걸었던(?: (\d+)점을)?$/, "All $1"],
   [/^점을 모두 모아 두었습니다\. 전시별로, 혹은 다섯 가지 시선으로 골라 보실 수 있습니다\. 전시 이야기 전체는$/, "works hung in the seasonal exhibitions are gathered here. Browse by exhibition or by the five perspectives. The full exhibition stories remain in"],

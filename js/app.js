@@ -474,16 +474,18 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
   <a class="reveal" href="#/literature"><div class="k">문학</div><b>그 앞에서 떠오른 문장</b><span>시와 산문, 그리고 산문시집</span></a>
   <a class="reveal" href="#/music"><div class="k">음악</div><b>계절을 부르는 노래</b><span>작사 Kan Eiko · ${D.music.tracks.length}곡</span></a>
 </div></section>
-${D.site.label ? `<section class="band"><div class="wrap">
-  ${head(esc(D.site.label.name), "Every season, a story.")}
-  <div class="artist">
-    <figure class="frame reveal" style="margin:0;padding:0;background:#FAF5EC"><img src="brand/logo-square.jpg" alt="걷고, 머물고, 쓰다 · SEASON RECORDS 로고" style="display:block;width:100%;height:auto"></figure>
-    <div class="reveal"><p class="motto" style="font-size:clamp(24px,2.6vw,34px)">${esc(D.site.label.tagline)}</p>
-      <p class="brand-def">${esc(D.site.label.definition || "")}</p>
-      <div class="k" style="margin-top:30px">브랜드의 의미</div>
-      <dl class="brandlist">${D.site.label.meaning.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
-      <div class="k" style="margin-top:26px">사계절의 색</div>
-      <ul class="seasons">${D.site.label.seasons.map(([s, n, c, m]) => `<li><i aria-hidden="true" style="background:${esc(c)}"></i><b>${esc(s)}</b> ${esc(n)} <span class="mute">— ${esc(m)}</span></li>`).join("")}</ul>
+${D.site.label ? `<section class="srg" aria-label="SEASON RECORDS"><div class="wrap">
+  <div class="srg-head reveal"><h2 data-noi18n>${esc(D.site.label.name)}</h2><p data-noi18n>Every season, a story.</p></div>
+  <div class="srg-body">
+    <figure class="srg-art reveal"><div class="srg-print"><img src="brand/logo-square-walker.jpg" alt="걷고, 머물고, 쓰다 · SEASON RECORDS 시그니처"></div>
+      <figcaption class="srg-cap"><span>걷고, 머물고, 쓰다</span><i data-noi18n>Kan Eiko · 2026</i></figcaption></figure>
+    <div class="srg-txt reveal">
+      <p class="lead">계절마다, 하나의 이야기.</p>
+      <p class="verse">걷는 길은 <b>사진</b>으로,<br>머문 순간은 <b>문장</b>으로,<br>남은 마음은 <b>음악</b>으로 기록합니다.</p>
+      <div class="srg-rule"></div>
+      <dl class="srg-mean">${D.site.label.meaning.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
+      <ul class="srg-seasons">${D.site.label.seasons.map(([s, n, c]) => `<li><i style="background:${esc(c)}" aria-hidden="true"></i><b>${esc(s)}</b>${esc(n)}</li>`).join("")}</ul>
+      <a class="srg-go" href="#/music">SEASON RECORDS의 노래 ${D.music.tracks.filter(t => t.status !== "hidden").length}곡 듣기 →</a>
     </div>
   </div>
 </div></section>` : ""}
