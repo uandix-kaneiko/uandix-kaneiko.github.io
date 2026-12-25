@@ -820,22 +820,19 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
     pill.type = "button"; pill.className = "np-pill"; pill.hidden = true;
     pill.innerHTML = '<span class="np-i">❚❚</span><span class="np-t"></span>';
     document.body.appendChild(pill);
-    let lastY = scrollY, hidden = false, st = { playing: false };
+    let hidden = false, st = { playing: false };
     const titleOf = id => { const t = (window.WalkMusic && WalkMusic.tracks || []).find(x => x.id === id); return t ? t.title : ""; };
-    const paint = () => {
-      document.body.classList.toggle("hdr-hide", hidden);
-      pill.hidden = !(hidden && st.playing) || /^#\/music/.test(location.hash);
-      pill.querySelector(".np-t").textContent = titleOf(st.id);
+    const paint = () => { pill.hidden = true; pill.querySelector(".np-t").textContent = titleOf(st.id); };
+    /* 스크롤하면 머리글이 얇은 한 줄로 작아집니다 (모든 화면) */
+    let mini = false;
+    const onScroll = () => {
+      const y = scrollY, open = document.body.classList.contains("menu-open") || top.classList.contains("open");
+      const m = open ? mini : (mini ? y > 40 : y > 110);
+      if (m !== mini) { mini = m; document.body.classList.toggle("hdr-mini", mini); }
     };
-    addEventListener("scroll", () => {
-      const y = scrollY;
-      if (!mq.matches || document.body.classList.contains("menu-open")) { hidden = false; }
-      else if (y < 120) hidden = false;
-      else if (y > lastY + 6) hidden = true;
-      else if (y < lastY - 6) hidden = false;
-      lastY = y; paint();
-    }, { passive: true });
-    addEventListener("hashchange", () => { hidden = false; lastY = 0; paint(); });
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("hashchange", () => { requestAnimationFrame(onScroll); paint(); });
+    onScroll();
     pill.addEventListener("click", () => window.WalkMusic && WalkMusic.pause());
     const hook = () => { if (!window.WalkMusic) return setTimeout(hook, 300); st = WalkMusic.state(); WalkMusic.on(x => { st = x; paint(); }); };
     hook();

@@ -44,7 +44,7 @@ html[data-lang=en] .light::before{content:"Light"}
 .light button{white-space:nowrap;border:0;background:none;cursor:pointer;min-height:36px;padding:0 12px;border-radius:999px;font-size:12px;letter-spacing:.03em;color:var(--ink)}
 .light button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .menu{display:none;border:0;background:none;min-height:44px;min-width:44px;cursor:pointer;font-size:14px}
-@media(max-width:1080px){
+@media (max-width:700px),(max-width:1180px) and (orientation:portrait){
  .menu{display:inline-flex;align-items:center;gap:6px}
  .nav{display:none;order:3;width:100%;flex-direction:column;gap:0;padding:6px 0 10px}
  .nav a{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
@@ -327,7 +327,7 @@ img.fade{opacity:0;transition:opacity .7s}img.fade.in{opacity:1}
 /* 머리글 음악 (타이틀곡 · 재생목록) */
 .brand{order:0}.nav{order:1}.brk{order:2;flex-basis:100%;height:0}.wm-slot{order:3;min-width:0;margin-right:auto}.light{order:4}
 .menu{font-size:20px}
-@media(max-width:1080px){
+@media (max-width:700px),(max-width:1180px) and (orientation:portrait){
  .top .bar{gap:12px 10px}
  .brand{flex-basis:100%}
  .menu{order:1;min-width:40px;justify-content:center}
@@ -549,7 +549,7 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 .intro-more[open] .more{display:none}
 /* 하단 탭 바 (휴대폰) */
 .tabbar{display:none}
-@media(max-width:700px){
+@media (max-width:700px),(max-width:1180px) and (orientation:portrait){
  .tabbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:900;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:30px;padding:6px;box-shadow:0 10px 28px color-mix(in srgb,var(--shadow) 55%,transparent)}
  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mute);text-decoration:none;padding:6px 0;border-radius:22px;transition:background .2s,color .2s}
  .tabbar svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -707,7 +707,7 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 @media (max-width:480px){.wnav{gap:10px}.wnav .wn{padding:14px}.wnav b{font-size:15px}}
 
 /* 휴대폰: 탭바와 겹치는 바닥 메뉴는 숨기고 작가의 방·지난 전시만 */
-@media (max-width:700px){.foot nav a.ft-dup{display:none}}
+@media (max-width:700px),(max-width:1180px) and (orientation:portrait){.foot nav a.ft-dup{display:none}}
 
 /* 전시 화면 아래 사진 아카이브로 가는 길 */
 .to-archive{display:flex;flex-direction:column;align-items:center;gap:6px;margin:48px auto 0;max-width:520px;padding:22px 20px;border:1px solid var(--line);border-radius:16px;text-align:center;text-decoration:none;color:inherit;transition:border-color .2s,background .2s}
@@ -806,7 +806,7 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 @media (max-width:700px){.ab-pbody p:not(.verse) br{display:none}}
 
 /* 머리글 숨김 · 재생 중 알약 */
-@media (max-width:1180px){
+@media (max-width:700px),(max-width:1180px) and (orientation:portrait){
  .top{transition:transform .32s ease}
  body.hdr-hide .top{transform:translateY(-101%)}
 }
@@ -865,3 +865,46 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 .snd .ctl .pp{width:62px;height:62px;border:0;box-shadow:0 0 0 4px var(--stage),0 0 0 5px var(--stage-ink)}
 .snd-note{text-align:center}
 @media (max-width:480px){.snd-row{flex-wrap:nowrap}.snd .prog{order:0}}
+
+/* 태블릿: 탭바를 가운데 적당한 폭으로 */
+@media (min-width:701px) and (max-width:1180px) and (orientation:portrait){.tabbar{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(580px,calc(100% - 48px))}.tabbar a{font-size:12px}.np-pill{bottom:calc(100px + env(safe-area-inset-bottom))}}
+
+/* 머리글 다듬기 (2026-12-26): 작은 재생기 · 빛의 온도 아이콘 · 태블릿 방향 · 스크롤 시 작아지는 머리글 */
+.light button{display:inline-grid;place-items:center;min-height:30px;min-width:34px;padding:0 9px}
+.light button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.wm-dock button{height:30px;min-width:30px}
+.wm-dock .wm-bar{padding:2px 10px 2px 2px}
+.wm-dock .wm-bar .wm-pp{width:27px;height:27px;min-width:27px;font-size:9px}
+.wm-dock .wm-title .wm-n b{font-size:12px}
+.top .bar{transition:padding .3s ease}
+.brand .mark,.brand b{transition:width .3s ease,font-size .3s ease}
+/* 태블릿 가로: 브랜드 / 메뉴 / 감상 환경 세 줄 */
+@media (min-width:701px) and (max-width:1180px) and (orientation:landscape){
+ .top .bar{gap:0 20px}
+ .brand{flex-basis:100%;padding-bottom:14px}
+ .nav{flex-basis:100%;justify-content:space-between;gap:8px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14.5px}
+ .brk{display:none}
+ .wm-slot{padding-top:12px}.light{margin-top:12px}
+}
+/* 휴대폰·태블릿 세로: 빛의 온도는 아이콘만 */
+@media (max-width:700px),(max-width:1180px) and (orientation:portrait){.light::before{display:none}}
+/* 스크롤하면 얇은 한 줄로 */
+body.hdr-mini .top .bar{flex-wrap:nowrap;padding-top:8px;padding-bottom:8px;gap:0 18px}
+body.hdr-mini .brand{flex-basis:auto;padding-bottom:0}
+body.hdr-mini .brand .mark{width:38px}
+body.hdr-mini .brand .mark::before,body.hdr-mini .brand .bt small,body.hdr-mini .light::before,body.hdr-mini .brk{display:none}
+body.hdr-mini .brand b{font-size:15px}
+body.hdr-mini .top::after{opacity:0}
+body.hdr-mini .nav{flex-basis:auto;flex:1;justify-content:center;border:0;padding:0;gap:clamp(12px,1.6vw,24px);font-size:13.5px;white-space:nowrap}
+body.hdr-mini .wm-slot,body.hdr-mini .light{margin:0;padding:0;flex:none}
+body.hdr-mini .wm-dock .wm-title{display:none}
+body.hdr-mini .wm-dock .wm-bar{padding:2px;border-color:transparent}
+@media (min-width:701px) and (max-width:1180px) and (orientation:landscape){body.hdr-mini .brand .bt{display:none}}
+@media (max-width:700px),(max-width:1180px) and (orientation:portrait){
+ body.hdr-mini .brand .bt{display:none}
+ body.hdr-mini .wm-slot{order:2;flex:1 1 0}
+ body.hdr-mini .light{order:3}
+ body.hdr-mini .menu{order:4}
+ body.hdr-mini .top.open .bar{flex-wrap:wrap}
+}
+.wm-slot{display:flex;align-items:center}
