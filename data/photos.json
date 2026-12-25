@@ -942,7 +942,8 @@
    "ratio": "1448/1086",
    "no": 56,
    "view": "city",
-   "song": "city-lights"
+   "song": "city-lights",
+   "note": "어둠이 내려앉은 거리 위로 세 봉우리의 윤곽과 따뜻한 등불이 나란히 걸려 있었다."
   },
   {
    "id": "city-big-star",
@@ -957,7 +958,8 @@
    "no": 57,
    "view": "city",
    "writing": "stars-on-shelves",
-   "song": "city-lights"
+   "song": "city-lights",
+   "note": "높은 별빛 아래 빼곡한 책들이 저마다의 문장을 품은 채 조용히 숨 쉬고 있었다."
   },
   {
    "id": "city-round-shelf",
@@ -971,7 +973,8 @@
    "ratio": "1448/1086",
    "no": 58,
    "view": "city",
-   "song": "city-lights"
+   "song": "city-lights",
+   "note": "원형으로 감긴 서가마다 켜진 불빛이 산에서 내려온 걸음의 온도를 밝혀 주었다."
   },
   {
    "id": "city-newsstand",
@@ -985,7 +988,8 @@
    "ratio": "1448/1086",
    "no": 59,
    "view": "city",
-   "song": "city-lights"
+   "song": "city-lights",
+   "note": "소란이 잦아든 모퉁이, 하얀 눈을 이고 선 가판대가 겨울밤의 정물처럼 멈춰 있었다."
   },
   {
    "id": "city-bear-tree",
@@ -999,7 +1003,8 @@
    "ratio": "1086/1448",
    "no": 60,
    "view": "city",
-   "song": "city-lights"
+   "song": "city-lights",
+   "note": "계절의 끝자락에서 작은 불빛과 인형들이 모여 도시의 겨울을 가볍게 건네고 있었다."
   },
   {
    "id": "city-chandelier",
@@ -1013,7 +1018,8 @@
    "ratio": "1086/1448",
    "no": 61,
    "view": "city",
-   "song": "city-lights"
+   "song": "city-lights",
+   "note": "천장의 빛 아래 자리 잡은 작은 나무가 지나가는 시선마다 짧은 온기를 남겼다."
   },
   {
    "id": "city-spiral",
@@ -1027,7 +1033,8 @@
    "ratio": "1086/1448",
    "no": 62,
    "view": "city",
-   "song": "city-lights"
+   "song": "city-lights",
+   "note": "꼭대기의 별 하나가 겨울 거리의 방향을 조용히 일러 주듯 반짝이고 있었다."
   },
   {
    "id": "city-lamp",
@@ -1041,7 +1048,8 @@
    "ratio": "1086/1448",
    "no": 63,
    "view": "city",
-   "song": "city-lights"
+   "song": "city-lights",
+   "note": "차가운 불빛 아래 웅크린 마른 잎이 계절이 남긴 마지막 결을 비추고 있었다."
   },
   {
    "id": "city-moon",
@@ -1071,7 +1079,8 @@
    "ratio": "1086/1448",
    "no": 65,
    "view": "city",
-   "song": "city-lights"
+   "song": "city-lights",
+   "note": "도심의 틈에서도 푸름을 잃지 않은 세 그루가 산의 기억을 한 줄로 이어 두고 있었다."
   },
   {
    "id": "city-shadows",

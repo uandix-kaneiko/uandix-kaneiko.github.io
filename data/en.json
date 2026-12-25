@@ -531,42 +531,50 @@
    "city-lanterns": {
     "title": "Lanterns and Three Peaks",
     "en": "등불과 세 봉우리",
-    "place": "COEX Starfield"
+    "place": "COEX Starfield",
+    "note": "Above a street where darkness had settled, the outline of three peaks and warm lanterns hung side by side."
    },
    "city-big-star": {
     "title": "Shelves Beneath a Great Star",
     "en": "큰 별 아래 서가",
-    "place": "COEX Starfield"
+    "place": "COEX Starfield",
+    "note": "Under high starlight, close-packed books breathed quietly, each holding its own sentences."
    },
    "city-round-shelf": {
     "title": "Lights on the Round Shelves",
     "en": "둥근 서가의 불빛",
-    "place": "COEX Starfield"
+    "place": "COEX Starfield",
+    "note": "Lights along the circling shelves lit the warmth of steps that had come down from the mountains."
    },
    "city-newsstand": {
     "title": "A Snowy Newsstand",
     "en": "눈 덮인 가판대",
-    "place": "Samseong-dong"
+    "place": "Samseong-dong",
+    "note": "At a corner where the noise had faded, a newsstand capped with white snow stood still like a winter-night still life."
    },
    "city-bear-tree": {
     "title": "A Tree of Little Bears",
     "en": "곰 인형 트리",
-    "place": "Samseong-dong"
+    "place": "Samseong-dong",
+    "note": "At the edge of the season, small lights and bears gathered to hand over the city’s winter, lightly."
    },
    "city-chandelier": {
     "title": "A Small Tree Under the Chandelier",
     "en": "샹들리에 아래 작은 트리",
-    "place": "Samseong-dong"
+    "place": "Samseong-dong",
+    "note": "A small tree beneath the ceiling light left a brief warmth in every passing glance."
    },
    "city-spiral": {
     "title": "A Tree of Light with a Star",
     "en": "별을 얹은 빛의 나무",
-    "place": "COEX Plaza"
+    "place": "COEX Plaza",
+    "note": "A single star at the top shone as if quietly pointing the way through the winter street."
    },
    "city-lamp": {
     "title": "Dry Leaves in Lamplight",
     "en": "가로등이 비춘 마른 잎",
-    "place": "On the way home"
+    "place": "On the way home",
+    "note": "Dry leaves curled under the cold light showed the last grain the season had left."
    },
    "city-moon": {
     "title": "The Moon and Winter Trees",
@@ -577,7 +585,8 @@
    "city-pines": {
     "title": "Three Pines",
     "en": "소나무 세 그루",
-    "place": "Neighborhood street"
+    "place": "Neighborhood street",
+    "note": "Three pines, still green in a gap of the city, kept the memory of the mountains joined in a single line."
    },
    "city-shadows": {
     "title": "Two Shadows on the Crosswalk",
