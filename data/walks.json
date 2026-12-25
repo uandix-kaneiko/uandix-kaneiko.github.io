@@ -1,5 +1,21 @@
 [
   {
+    "id": "inje-birch",
+    "title": "원대리 자작나무숲, 빛이 스미는 숲",
+    "type": "트레킹",
+    "date": "2026.12.25",
+    "dateLabel": null,
+    "region": "강원",
+    "km": 7.46,
+    "time": "3시간 4분",
+    "up": 359,
+    "top": null,
+    "course": "인제 원대리 자작나무숲 탐방로",
+    "lede": "성탄절, 눈 덮인 숲길을 올라 흰 나무들 사이에서 오래 하늘을 올려다보았다.",
+    "photo": "bw21-curves-arch",
+    "exhibition": "2026-winter"
+  },
+  {
     "id": "achasan-yongmasan",
     "title": "아차산·용마산, 겨울나무가 서 있는 능선",
     "type": "등산",
