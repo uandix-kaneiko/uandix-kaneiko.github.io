@@ -91,7 +91,7 @@ def main():
     add("photo", "사진 아카이브 · ATELIER KANEIKO", "눈 덮인 능선과 숲, 노을과 바다. 산과 둘레길, 바다를 걸으며 찍은 사진 작품과 작가 노트.")
     add("literature", "시와 산문 · ATELIER KANEIKO", "걷다가 멈춘 자리에서 쓴 Kan Eiko의 시와 산문.")
     add("music", "음악 전시실 · ATELIER KANEIKO", "Kan Eiko가 가사를 쓰고 AI 보컬이 부른 노래. 겨울 타이틀곡 「선자령의 하얀 기록」.")
-    add("story", "전시관 이야기 · ATELIER KANEIKO", "아뜰리에 칸에이코는 일상 너머에서 발견한 풍경과 생각, 감정을 사진과 글, 음악으로 기록하는 독립 디지털 전시관입니다.")
+    add("story", "전시관 이야기 · ATELIER KANEIKO", "아뜰리에 칸에이코는 일상 너머에서 발견한 풍경과 생각, 감정을 사진과 글, 음악으로 기록하는 디지털 전시관입니다.")
     add("about", "작가의 방 · ATELIER KANEIKO", f"{author} — 직장인. 여행자. 기록자. 걷다가 멈춘 자리에서 만난 순간을 사진과 글, 노래로 남깁니다.")
     add("traces", "머문 흔적 · ATELIER KANEIKO", "어떤 풍경 앞에서 잠시 멈추셨나요? 마음에 남은 순간을 한 줄 남겨 주세요.")
 
