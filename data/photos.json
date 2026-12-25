@@ -53,7 +53,7 @@
    "toneLabel": "넷째 장",
    "color": "#8FA3B5",
    "newUntil": "2027-01-08",
-   "face": "birch-curves"
+   "face": "birch-wind-way"
   },
   {
    "id": "september",
@@ -1256,7 +1256,7 @@
   },
   {
    "id": "birch-wind-way",
-   "file": "bw10-wind-way",
+   "file": "bw28-wind-way",
    "title": "바람이 지나간 쪽",
    "en": "The Way the Wind Went",
    "date": "2026-12-25",
