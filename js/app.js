@@ -463,23 +463,12 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
   <div class="reveal"><div class="k">ABOUT ME — MY IDENTITY</div><i class="ab-rule"></i><p class="ab-tags">직장인. 여행자. 기록자.</p>
     <div class="ab-body ab-poem"><p>주말이면 익숙한 일상 너머에서<br>세상의 새로운 풍경을 만나고,<br>그 안에서 나만의 시간을 발견한다.</p><p>걷다가 멈춘 자리에서 만난 순간을<br>사진과 글, 그리고 노래로 남긴다.</p></div><p class="ab-credit" data-noi18n><i></i><b>Kan Eiko</b><span>Ham Youngho</span></p></div>
 </div></section>
-<section class="band ab-ph"><div class="wrap reveal"><div class="k">MY PHILOSOPHY</div><i class="ab-rule c"></i><h2 class="ab-h2">세상을 바라보는 나의 시선</h2>
+<section class="band ab-ph"><div class="wrap reveal"><div class="k">MY PHILOSOPHY</div><i class="ab-rule c"></i><h2 class="ab-h2">기록하는 삶에 대하여</h2>
   <div class="ab-body ab-poem"><p>사진은 나에게 기술이나 성취가 아닌<br>삶의 순간을 기억하는 방법이다.</p><p>자연의 고요함과 도시의 오래된 흔적,<br>평범한 일상 속 작은 아름다움까지.</p><p>내가 걸었던 길과 그곳에서 느꼈던 감정을<br>사진이라는 언어로 남기고 싶다.</p></div>
   <p class="ab-quote">잘 찍은 사진이 아니라,<br>오래 기억하고 싶은 순간을 남긴다.<span data-noi18n>Not the well-taken shot, but the moment worth remembering.</span></p>
-  <p class="ab-sign" data-noi18n><i></i>Kan Eiko · PHOTO ARCHIVE</p>
 </div></section>
-<section class="band"><div class="wrap"><div class="k">FIVE PERSPECTIVES</div><i class="ab-rule"></i><p class="ab-body">제가 세상을 바라보는 다섯 가지 시선입니다.</p>
-  <div class="ab-ps">${VIEWS.map((v, i) => `<div class="ab-p reveal"><figure>${pic(v[4], v[2])}</figure><div><div class="ab-n">0${i + 1}</div><h3 data-noi18n>${v[1]}</h3><h4>${v[2]}</h4><p>${v[3]}</p><a href="#/photo/${v[0]}">사진 아카이브에서 보기 →</a></div></div>`).join("")}</div>
-</div></section>
-<section class="band tight"><div class="wrap artist">
-  <div class="reveal"><p class="motto">${esc(a.motto)}</p><p class="mute" style="font-size:13px;margin-top:14px">— ${esc(a.mottoSource)}</p></div>
-  <div class="reveal"><div class="k">${esc(D.site.author)} · ${esc(D.site.role)}</div><p class="bio" style="margin-top:16px">${esc(a.bio)}</p>
-    <div style="margin-top:34px;padding-top:24px;border-top:1px solid var(--line)"><div class="k">작품집</div><p class="serif" style="font-size:21px;margin:10px 0 6px">${esc(a.book.title)}</p><p class="mute" style="margin:0;font-size:14px">${esc(a.book.kind)} · <a class="more" href="#/literature">문학 전시실에서 보기 →</a></p></div></div>
-</div>
-<div class="wrap threads">
-  <a class="reveal" href="#/photo"><div class="k">사진</div><b>멈춘 자리</b><span>걷다가 멈춘 곳에서 찍은 ${D.photos.photos.length}점의 풍경</span></a>
-  <a class="reveal" href="#/literature"><div class="k">문학</div><b>그 앞에서 떠오른 문장</b><span>시와 산문, 그리고 산문시집</span></a>
-  <a class="reveal" href="#/music"><div class="k">음악</div><b>계절을 부르는 노래</b><span>작사 Kan Eiko · ${D.music.tracks.length}곡</span></a>
+<section class="band ab-five"><div class="wrap reveal"><div class="k" data-noi18n>FIVE PERSPECTIVES</div><h2 class="ab-h2">세상을 바라보는 다섯 가지 시선</h2>
+  <ol class="ab-toc">${[["nature", "NATURE", "자연", "고요 속에서 발견하는 본질"], ["city", "CITY", "도시", "익숙한 풍경 속 낯선 순간"], ["memory", "MEMORY", "기억", "시간이 지나도 남아 있는 것들"], ["moment", "MOMENT", "순간", "다시는 돌아오지 않을 빛"], ["journey", "JOURNEY", "여정", "길 위에서 만나는 또 다른 나"]].map(([id, en, ko, d], i) => `<li><a href="#/photo/${id}"><span class="tn" data-noi18n>0${i + 1}</span><span class="tt"><b data-noi18n>${en}</b><em>${ko}</em></span><span class="td">${d}</span><i aria-hidden="true">→</i></a></li>`).join("")}</ol>
 </div></section>
 ${D.site.label ? `<section class="srg" aria-label="SEASON RECORDS"><div class="wrap">
   <div class="srg-head reveal"><h2 data-noi18n>${esc(D.site.label.name)}</h2><p data-noi18n>Every season, a story.</p></div>
@@ -496,10 +485,11 @@ ${D.site.label ? `<section class="srg" aria-label="SEASON RECORDS"><div class="w
     </div>
   </div>
 </div></section>` : ""}
-${D.site.making ? `<section class="band tight making"><div class="wrap reveal">
-  <div class="k">MAKING · ${esc(D.site.making.title)}</div>
+${D.site.making ? `<section class="band ab-note"><div class="wrap reveal">
+  <div class="k" data-noi18n>ARTIST'S NOTE</div><h2 class="ab-h2">${esc(D.site.making.title)}</h2>
   ${D.site.making.paras.map(p => `<p>${esc(p)}</p>`).join("")}
-  <p class="sig">— ${esc(D.site.author)}</p>
+  <p class="ab-book"><span>첫 연작 산문시집</span> <a href="#/literature">${esc(a.book.title)}</a></p>
+  <p class="ab-signed" data-noi18n><b>Kan Eiko</b><span>Ham Youngho · 2026</span></p>
 </div></section>` : ""}`;
   }
 

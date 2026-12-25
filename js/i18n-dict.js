@@ -1,5 +1,7 @@
 /* 영어 화면 문구 사전 (js/i18n.js 가 사용). 한국어 문장 그대로를 왼쪽에, 영어를 오른쪽에 적습니다. */
 window.I18N_DICT = {
+  "자연": "Nature", "도시": "City", "기억": "Memory", "순간": "Moment", "여정": "Journey",
+  "기록하는 삶에 대하여": "On a life of keeping records", "세상을 바라보는 다섯 가지 시선": "Five ways of seeing the world", "고요 속에서 발견하는 본질": "The essence found in stillness", "익숙한 풍경 속 낯선 순간": "A strange moment in a familiar scene", "시간이 지나도 남아 있는 것들": "What remains as time passes", "다시는 돌아오지 않을 빛": "Light that will never return", "길 위에서 만나는 또 다른 나": "Another self met on the road", "첫 연작 산문시집": "First prose-poem collection",
   "전시관으로 들어가기": "Enter the gallery",
   "계절마다, 하나의 이야기.": "Every season, a story of its own.", "걷고, 머물고, 쓰다": "Walk, linger, write",
   "걷고, 머물고, 쓰다.": "Walk, linger, write.", "일상 너머의 풍경을 사진과 글, 음악으로 기록합니다.": "Scenes beyond the everyday, kept in photographs, words and music.",

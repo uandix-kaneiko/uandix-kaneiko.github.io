@@ -999,3 +999,39 @@ html[data-light=dark] .gate{--sr-wall:#12100e;--sr-sh:rgba(0,0,0,.75);--sr-light
 @keyframes gateCue{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(6px);opacity:1}}
 @media (max-width:700px){.gate{min-height:calc(100svh - 230px)}.gate-t{font-size:clamp(23px,7.2vw,30px);letter-spacing:.16em;padding-left:.16em}.gate-s::before,.gate-s::after{width:16px;margin:0 9px}}
 @media (prefers-reduced-motion:reduce){.gate-in,.gate-go i{animation:none}}
+
+/* 작가의 방 다듬기: 다섯 가지 시선 목차 · 작가 노트 · 길이 줄이기 */
+.ab-five .wrap,.ab-note .wrap{max-width:820px;margin:0 auto}
+.ab-toc{list-style:none;margin:clamp(26px,4vw,44px) 0 0;padding:0;border-top:1px solid var(--line)}
+.ab-toc li{border-bottom:1px solid var(--line)}
+.ab-toc a{display:grid;grid-template-columns:44px minmax(150px,220px) 1fr 20px;align-items:baseline;gap:8px 20px;padding:clamp(18px,2.4vw,26px) 4px;color:inherit;text-decoration:none;transition:padding .35s ease,color .3s}
+.ab-toc .tn{font-family:"Cormorant Garamond",serif;font-size:15px;color:var(--mute);letter-spacing:.06em}
+.ab-toc .tt b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(19px,2vw,23px);letter-spacing:.18em}
+.ab-toc .tt em{font-style:normal;font-family:"Gowun Batang",var(--serif);font-size:14px;color:var(--mute);margin-left:12px}
+.ab-toc .td{font-family:"Gowun Batang",var(--serif);font-size:clamp(14.5px,1.5vw,16px);color:var(--mute);word-break:keep-all}
+.ab-toc i{font-style:normal;color:var(--mute);opacity:.5;transition:transform .35s,opacity .3s;justify-self:end}
+.ab-toc a:hover{padding-left:12px}.ab-toc a:hover i{transform:translateX(4px);opacity:1;color:var(--acc,#B5583A)}
+.ab-note p{font-family:"Gowun Batang",var(--serif);font-size:clamp(15.5px,1.6vw,17px);line-height:2;margin:0 0 14px;word-break:keep-all}
+.ab-note .ab-h2{margin-bottom:clamp(20px,3vw,30px)}
+.ab-book{margin-top:28px!important;padding-top:22px;border-top:1px solid var(--line);font-size:14px!important;color:var(--mute)}
+.ab-book a{color:var(--ink);border-bottom:1px solid var(--line);text-decoration:none}
+.ab-signed{display:flex;flex-direction:column;align-items:flex-end;margin:30px 0 0!important}
+.ab-signed b{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:26px;letter-spacing:.02em}
+.ab-signed span{font-size:12px;letter-spacing:.12em;color:var(--mute)}
+/* SEASON RECORDS (작가의 방): 배경 효과 덜고 작품 비중 키우기 */
+.srg::before{display:none}
+.srg-body{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.srg-print{box-shadow:0 1px 2px rgba(0,0,0,.1),0 24px 40px -18px var(--sr-sh),0 60px 80px -50px var(--sr-sh)}
+@media (max-width:900px){.srg-body{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){
+ .ab-hero{height:52svh!important}
+ .ab-id.band,.ab-ph.band,.ab-five.band,.ab-note.band{padding-top:52px;padding-bottom:52px}
+ .ab-toc a{grid-template-columns:30px 1fr 16px;gap:4px 12px;padding:16px 2px}
+ .ab-toc .tt{grid-column:2}.ab-toc .td{grid-column:2;grid-row:2;font-size:14px}.ab-toc i{grid-column:3;grid-row:1/3;align-self:center}
+ .ab-toc .tt b{font-size:18px;letter-spacing:.14em}
+ .srg{padding:56px 24px 56px}.srg-head{margin-bottom:34px}.srg-body{gap:34px}.srg-art{width:100%}
+
+ .ab-note{padding-bottom:calc(52px + 90px + env(safe-area-inset-bottom))!important}
+}
+.srg-seasons{display:grid;grid-template-columns:repeat(2,max-content);gap:8px 26px}
+@media (max-width:700px){.srg-seasons{justify-content:center;text-align:left}}
