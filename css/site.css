@@ -929,3 +929,17 @@ body.hdr-mini .wm-dock .wm-bar{padding:2px;border-color:transparent}
  .wm-dock .wm-bar{border-color:transparent!important;padding-left:0!important}
  .light{border-color:transparent;padding:0}
 }
+
+/* 대표 사진: 벽에 걸린 액자 */
+.hx-hero figure{position:relative;--fr:#3b2e24;--mat:#f8f5ef;--wall-sh:rgba(40,28,18,.28)}
+.hx-hero figure picture,.hx-hero figure>img,.hx-hero figure .pic{display:block}
+.hx-hero figure>:first-child{display:block;padding:clamp(14px,3.2vw,40px);background:var(--mat);border:clamp(6px,.9vw,11px) solid var(--fr);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),inset 0 2px 6px rgba(0,0,0,.08),0 2px 3px rgba(0,0,0,.12),0 22px 40px -14px var(--wall-sh),0 50px 70px -40px var(--wall-sh)}
+.hx-hero figure>:first-child img{box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.05)}
+.hx-hero figure::before{content:"";position:absolute;left:50%;top:clamp(-30px,-3vw,-14px);width:1px;height:clamp(14px,3vw,30px);background:linear-gradient(var(--line),transparent);opacity:0}
+.hx-hero figcaption{width:max-content;max-width:100%;margin:clamp(16px,2.4vw,26px) 0 0 auto;padding:9px 14px;gap:18px;background:color-mix(in srgb,var(--paper,#f6f1ea) 80%,#fff);border:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.06);font-size:12px}
+html[data-light=white] .hx-hero figure{--fr:#2a2a2a;--mat:#ffffff;--wall-sh:rgba(0,0,0,.2)}
+html[data-light=dark] .hx-hero figure{--fr:#17130f;--mat:#ece6dc;--wall-sh:rgba(0,0,0,.7)}
+html[data-light=dark] .hx-hero figure::after{content:"";position:absolute;z-index:-1;left:-10%;right:-10%;top:-14%;height:90%;background:radial-gradient(ellipse 50% 45% at 50% 45%,rgba(255,236,205,.12),rgba(255,236,205,.04) 60%,transparent 100%);pointer-events:none}
+html[data-light=dark] .hx-hero figcaption{background:#1f1a16;color:#cfc5b8;border-color:rgba(236,229,218,.14)}
+html[data-light=dark] .hx-hero{position:relative;isolation:isolate}
+@media (max-width:700px){.hx-hero figure>:first-child{padding:10px;border-width:5px}.hx-hero figcaption{margin-top:14px;padding:7px 11px;gap:12px;font-size:11.5px}}
