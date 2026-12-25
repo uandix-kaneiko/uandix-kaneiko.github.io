@@ -152,8 +152,15 @@
     const dur = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "";
     const img = (id, alt, o) => { const p = P(id); return pic(p ? p.file : id, alt || (p && p.title) || "", o); };
     document.title = "ATELIER KANEIKO 아뜰리에 칸에이코 · 걷고, 머물고, 쓰다";
+    let gateOn = false; try { gateOn = !sessionStorage.getItem("ak-gate"); } catch (e) {}
     return `
-<div class="hx">
+${gateOn ? `<section class="gate" aria-label="ATELIER KANEIKO 입구"><div class="gate-in">
+  <h1 class="gate-t" data-noi18n>SEASON RECORDS</h1><p class="gate-s" data-noi18n>Every season, a story.</p>
+  <figure class="gate-art"><div class="srg-print"><img src="brand/logo-square-walker.jpg" alt="걷고, 머물고, 쓰다 · SEASON RECORDS 시그니처" fetchpriority="high"></div></figure>
+  <p class="gate-l">계절마다, 하나의 이야기.</p>
+  <a class="gate-go" href="#enter" data-gate-go><span>전시관으로 들어가기</span><i aria-hidden="true"></i></a>
+</div></section>` : ""}
+<div class="hx" id="enter">
 <section class="hx-hero">
   <div class="hx-id-m"><b>걷고, 머물고, 쓰다.</b><span>일상 너머의 풍경을 사진과 글, 음악으로 기록합니다.</span></div>
   <figure>${pic(hero.file, hero.title + " · " + hero.place, { eager: true })}<figcaption><span>${esc(hero.title)} · ${esc((hero.place || "").replace("대관령 ", ""))}</span><span>${dot(hero.date)}</span></figcaption></figure>
@@ -751,7 +758,14 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
 
   /* ── 그린 뒤 연결 ── */
   function after(room, id) {
-    const ent = view.querySelector(".entrance");
+    const gate = view.querySelector(".gate");
+    if (gate) {
+      const done = () => { try { sessionStorage.setItem("ak-gate", "1"); } catch (e) {} };
+      gate.querySelector("[data-gate-go]").addEventListener("click", ev => { ev.preventDefault(); done(); const t = document.getElementById("enter"); if (t) scrollTo({ top: t.getBoundingClientRect().top + scrollY - (document.getElementById("top")?.offsetHeight || 0) + 8, behavior: "smooth" }); });
+      if ("IntersectionObserver" in window) { const g = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) { done(); g.disconnect(); } })); g.observe(gate); }
+      addEventListener("hashchange", done, { once: true });
+    }
+    const ent = view.querySelector(".entrance, .gate");
     if (ent && "IntersectionObserver" in window) {
       document.documentElement.dataset.entrance = "in";
       io0 = new IntersectionObserver(es => es.forEach(e => { document.documentElement.dataset.entrance = e.isIntersecting ? "in" : "out"; }), { rootMargin: "-25% 0px 0px 0px" });
