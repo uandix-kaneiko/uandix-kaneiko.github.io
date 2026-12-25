@@ -803,6 +803,40 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
   /* 음악 방 · 소리 물결 진행 */
   document.addEventListener("timeupdate", () => { const w = document.querySelector("[data-wave]"); if (!w || !window.WalkMusic) return;
     const st = WalkMusic.state(); if (st.id !== w.dataset.wave || !st.duration) return; w.style.setProperty("--p", (st.time / st.duration * 100).toFixed(2) + "%"); }, true);
+  /* 소리 물결의 숨결: 재생 지점 근처 막대가 실제 소리 크기(미리 계산한 흐름)에 맞춰 오르내립니다 */
+  (() => {
+    const ENV = {}, A = "0123456789abcdefghijklmnopqrstuvwxyz", RATE = 15, RAD = 7;
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    let cur = null, base = [], amp = [], raf = 0;
+    const env = id => { if (!(id in ENV)) { ENV[id] = null; fetch("music/env/" + id + ".txt?v=20261226").then(r => r.ok ? r.text() : "").then(t => { ENV[id] = t || ""; }).catch(() => { ENV[id] = ""; }); } return ENV[id]; };
+    const lvl = (e, t) => { if (!e) return 0; const i = t * RATE, a = Math.floor(i); if (a < 0 || a >= e.length) return 0; const b = Math.min(e.length - 1, a + 1), f = i - a; return (A.indexOf(e[a]) * (1 - f) + A.indexOf(e[b]) * f) / 35; };
+    const setup = w => {
+      cur = w; const r0 = w.querySelectorAll(".wave:not(.wave-on) rect"), r1 = w.querySelectorAll(".wave-on rect");
+      base = [...r0].map(r => +r.getAttribute("height") / 36); amp = base.map(() => 0);
+      cur._r = [r0, r1];
+    };
+    const draw = (k, v) => { const h = Math.min(38, Math.max(1.5, v * 36)); for (const set of cur._r) { const r = set[k]; if (r) { r.setAttribute("height", h.toFixed(1)); r.setAttribute("y", (20 - h / 2).toFixed(1)); } } };
+    const tick = () => {
+      raf = 0;
+      const w = document.querySelector("[data-wave] .wave-w") && document.querySelector("[data-wave]");
+      if (!w || !window.WalkMusic) { cur = null; return; }
+      if (w !== cur) setup(w);
+      const st = WalkMusic.state(), mine = st.id === w.dataset.wave && st.duration, on = mine && st.playing && !still.matches;
+      const e = on ? env(st.id) : null, N = base.length, p = mine ? st.time / st.duration * N : -99;
+      let busy = false;
+      for (let k = 0; k < N; k++) {
+        const d = Math.abs(k - p); let want = 0;
+        if (on && d < RAD) { const fall = Math.cos(d / RAD * Math.PI / 2); want = lvl(e, st.time - d * 0.06) * 0.85 * fall; }
+        const a = amp[k] + (want - amp[k]) * (want > amp[k] ? 0.45 : 0.12);
+        if (Math.abs(a - amp[k]) > 0.002 || a > 0.002) { amp[k] = a < 0.002 ? 0 : a; draw(k, base[k] * (1 + amp[k] * 1.1) + amp[k] * 0.22); busy = true; }
+      }
+      if (on || busy) raf = requestAnimationFrame(tick);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    const hook = () => { if (!window.WalkMusic) return setTimeout(hook, 300); WalkMusic.on(kick); kick(); };
+    hook(); addEventListener("hashchange", () => setTimeout(kick, 300));
+    document.addEventListener("play", kick, true);
+  })();
   /* 음악 방 · 소리 끄기 */
   document.addEventListener("click", e => { const b = e.target.closest("[data-mute]"); if (!b || !window.WalkMusic) return;
     const m = !WalkMusic.state().muted; WalkMusic.mute(m); document.querySelectorAll("[data-mute]").forEach(x => { x.classList.toggle("is-off", m); x.setAttribute("aria-label", m ? "소리 켜기" : "소리 끄기"); }); });
