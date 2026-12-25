@@ -154,7 +154,27 @@
       "city-lamp",
       "city-moon",
       "city-pines",
-      "city-shadows"
+      "city-shadows",
+      "birch-before-light",
+      "birch-path-in",
+      "birch-white-silence",
+      "birch-pillars",
+      "birch-winter-light",
+      "birch-orchestra",
+      "birch-melody",
+      "birch-unleft-season",
+      "birch-autumn-on-snow",
+      "birch-wind-way",
+      "birch-sky-journey",
+      "birch-heart",
+      "birch-silence-opens",
+      "birch-curves",
+      "birch-sky-drawing",
+      "birch-sky-piece",
+      "birch-grain-of-time",
+      "birch-standing",
+      "birch-another-forest",
+      "birch-way-back"
     ],
     "writings": [
       "where-snow-rests",
@@ -163,7 +183,11 @@
       "windmill-quiet",
       "two-shadows",
       "tree-holding-moon",
-      "stars-on-shelves"
+      "stars-on-shelves",
+      "before-the-light",
+      "season-not-left",
+      "winter-curves",
+      "another-forest"
     ],
     "walks": [
       "seonjaryeong",
@@ -179,7 +203,8 @@
     "parts": [
       "snow-ridge",
       "fog-clearing",
-      "city-light"
+      "city-light",
+      "birch-light"
     ],
     "opened": "2026-12-11",
     "newSeasonUntil": "2027-01-01",

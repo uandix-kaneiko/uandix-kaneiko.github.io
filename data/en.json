@@ -201,6 +201,14 @@
     "poem": "I came down from the mountains and walked the city.\nStars had settled on the bookshelves,\nand the moon hung in the branches of winter trees.",
     "text": "The weekend after the snowy ridges, I walked through COEX Starfield and the streets of Samseong-dong.\nPast the bright lights, winter trees and the moon were waiting on my way home.\nThe next day, under clear sunlight, our shadows lay long across the crosswalk.",
     "toneLabel": "Part three"
+   },
+   "birch-light": {
+    "title": "Where the Light Seeps In",
+    "en": "빛이 스미는 숲",
+    "pre": "Winter ",
+    "poem": "A forest that had let go of every leaf\nwas not empty.\nLight was passing between the white pillars.",
+    "text": "On Christmas Day I walked the birch forest of Inje.\nA few leaves that could not leave were holding autumn above the snow, and when I raised my head the branches were drawing on the sky.\nI had gone to see the forest; on the way back, I saw myself.",
+    "toneLabel": "Part four"
    }
   },
   "categories": {
@@ -582,6 +590,126 @@
     "en": "아무도 없는 길",
     "place": "Neighborhood street",
     "note": "On my way back after the day’s plans, the usually busy road lay empty for a moment."
+   },
+   "birch-before-light": {
+    "title": "Before the Light Arrives",
+    "en": "빛이 닿기 전",
+    "place": "Inje Birch Forest",
+    "note": "The sun is still behind the trees; the stairs are white first."
+   },
+   "birch-path-in": {
+    "title": "The Way into the Forest",
+    "en": "숲으로 들어가는 길",
+    "place": "Inje Birch Forest",
+    "note": "Following earlier footprints, I pass through the forest gate."
+   },
+   "birch-white-silence": {
+    "title": "White Silence",
+    "en": "백색의 침묵",
+    "place": "Inje Birch Forest",
+    "note": "So many trees, and not a single sound."
+   },
+   "birch-pillars": {
+    "title": "Pillars of Winter",
+    "en": "겨울의 기둥",
+    "place": "Inje Birch Forest",
+    "note": "Pillars white as snow hold up the distant mountains."
+   },
+   "birch-winter-light": {
+    "title": "Winter Light",
+    "en": "겨울의 빛",
+    "place": "Inje Birch Forest",
+    "note": "When sunlight touches them, the bark brightens first."
+   },
+   "birch-orchestra": {
+    "title": "Orchestra of Winter",
+    "en": "겨울의 오케스트라",
+    "place": "Inje Birch Forest",
+    "note": "Each standing at its own height, they play a single piece."
+   },
+   "birch-melody": {
+    "title": "Melody of the Forest",
+    "en": "숲의 선율",
+    "place": "Inje Birch Forest",
+    "note": "Leaning trees flow by like notes on a staff."
+   },
+   "birch-unleft-season": {
+    "title": "The Season That Could Not Leave",
+    "en": "떠나지 못한 계절",
+    "place": "Inje Birch Forest",
+    "note": "In the middle of the white forest, autumn still holds on to its branch."
+   },
+   "birch-autumn-on-snow": {
+    "title": "Autumn on Snow",
+    "en": "눈 위의 가을",
+    "place": "Inje Birch Forest",
+    "note": "Winter sunlight lies long between the dry leaves."
+   },
+   "birch-wind-way": {
+    "title": "The Way the Wind Went",
+    "en": "바람이 지나간 쪽",
+    "place": "Inje Birch Forest",
+    "note": "The branches remember which way the wind left."
+   },
+   "birch-sky-journey": {
+    "title": "Journey to the Sky",
+    "en": "하늘을 향한 여정",
+    "place": "Inje Birch Forest",
+    "note": "Climb along the rough bark, and at the end there is blue."
+   },
+   "birch-heart": {
+    "title": "The Heart of the Forest",
+    "en": "숲의 중심",
+    "place": "Inje Birch Forest",
+    "note": "I stood where every tree looks toward one place."
+   },
+   "birch-silence-opens": {
+    "title": "Where Silence Opens",
+    "en": "침묵이 열린 자리",
+    "place": "Inje Birch Forest",
+    "note": "Between branch and branch, the sky quietly opens a door."
+   },
+   "birch-curves": {
+    "title": "Curves Drawn by Winter",
+    "en": "겨울이 그린 곡선",
+    "place": "Inje Birch Forest",
+    "note": "In an upright forest, bent trees draw the winter."
+   },
+   "birch-sky-drawing": {
+    "title": "A Drawing on the Sky",
+    "en": "하늘에 그린 그림",
+    "place": "Inje Birch Forest",
+    "note": "The tips of thin branches pass over blue paper."
+   },
+   "birch-sky-piece": {
+    "title": "A Piece of Sky",
+    "en": "하늘의 조각",
+    "place": "Inje Birch Forest",
+    "note": "I receive only as much sky as the trees have left."
+   },
+   "birch-grain-of-time": {
+    "title": "The Grain of Time",
+    "en": "시간의 결",
+    "place": "Inje Birch Forest",
+    "note": "On every tree, the winters it has passed remain as dark grain."
+   },
+   "birch-standing": {
+    "title": "Standing Before Nature",
+    "en": "자연 앞에 선 나",
+    "place": "Inje Birch Forest",
+    "note": "The forest is this large, and I am this small."
+   },
+   "birch-another-forest": {
+    "title": "Another Forest",
+    "en": "또 하나의 숲",
+    "place": "Inje Birch Forest",
+    "note": "The forest in the water sways, yet stays in its place."
+   },
+   "birch-way-back": {
+    "title": "The Way Back to Myself",
+    "en": "나에게로 가는 길",
+    "place": "Inje Birch Forest",
+    "note": "At the end of a path I took to see the forest, there I stand."
    }
   }
  },
@@ -879,6 +1007,26 @@
    "title": "Two Shadows",
    "place": "Neighborhood street",
    "text": "Sunday noon, I stood at the crosswalk waiting for the light.\nThe low winter sun stretched our shadows beyond the white stripes.\n\nFor a long while I looked down at the two shadows lying side by side on the cracked paint.\nNo faces, no expressions, yet I knew at once whose they were.\n\nWhen the light changed and we began to walk together, the shadows crossed silently with us.\nOn mountains or in the city, in the end it is things like these that walk beside me."
+  },
+  "before-the-light": {
+   "title": "Before the Light Arrives",
+   "place": "Inje Birch Forest",
+   "text": "While the sun was still behind the trees\nthe forest was already white\n\nBefore the snow-covered stairs\nI slowed my steps\n\nso as not to disturb the trees\nthat were waiting for the light"
+  },
+  "season-not-left": {
+   "title": "The Season That Could Not Leave",
+   "place": "Inje Birch Forest",
+   "text": "In a forest that had let everything go\na few brown leaves\nwere still holding on to the branch\n\nThe snow did not hurry them\nIt lay white beneath\nand kept a place spread open for their fall\n\nIt is all right to stay a little longer\nthe snow seemed to say\nin their stead"
+  },
+  "winter-curves": {
+   "title": "Curves Drawn by Winter",
+   "place": "Inje Birch Forest",
+   "text": "Among the upright trees\nstood trees with bowed backs\n\nWhether it was the weight of snow\nor the long speech of the wind\nI did not ask\n\nIf they bent\nso as not to break\n\nthen I write down\nthat this curve, too,\nis a heart standing straight"
+  },
+  "another-forest": {
+   "title": "Another Forest",
+   "place": "Inje Birch Forest",
+   "text": "On Christmas Day I walked the birch forest of Inje. Entering, I looked only ahead; inside, I kept raising my head. My gaze climbed the white pillars, met the sky at the tips of the branches, and stopped there.\n\nOnly at the water’s edge did I look down. A small pool held one more forest. Each time the water rippled, the straight trees loosened into winding lines, then slowly returned to their own shape.\n\nWatching for a long while, I thought it was just like the year I had passed through. There were many days that swayed, but the trees outside the water had never once left their place.\n\nI stood on the snowy path again. I had come to see the forest, and at the end of that path I was standing."
   }
  }
 }
