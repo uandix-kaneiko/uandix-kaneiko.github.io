@@ -173,7 +173,7 @@
   <div class="hx-top"><span class="hx-eb">현재 전시 · 대표 작품</span><a href="#/exhibition">전체 전시 보기 →</a></div>
   <div class="hx-feat">
     <a class="hx-fig" href="#/photo/${ft.id}">${pic(ft.file, ft.title, { style: `aspect-ratio:${ft.ratio || "4/3"}` })}<span class="hx-cap">${esc(ft.place)} · ${dot(ft.date)}</span></a>
-    <div><div class="hx-no" data-noi18n>NO. 01</div><h2>${esc(ft.title)}</h2>${ft.en && ft.en !== ft.title ? `<div class="hx-en" data-noi18n>${esc(ft.en)}</div>` : ""}${ft.note ? `<p>${esc(ft.note)}</p>` : ""}<a class="hx-link" href="#/photo/${ft.id}">작품에 머물기 →</a></div>
+    <div>${ft.no ? `<div class="hx-no" data-noi18n>NO. ${String(ft.no).padStart(2, "0")}</div>` : ""}<h2>${esc(ft.title)}</h2>${ft.en && ft.en !== ft.title ? `<div class="hx-en" data-noi18n>${esc(ft.en)}</div>` : ""}${ft.note ? `<p>${esc(ft.note)}</p>` : ""}<a class="hx-link" href="#/photo/${ft.id}">작품에 머물기 →</a></div>
   </div>
 </section>
 
