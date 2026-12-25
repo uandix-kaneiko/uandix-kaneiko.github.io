@@ -155,6 +155,7 @@
     return `
 <div class="hx">
 <section class="hx-hero">
+  <div class="hx-id-m"><b>걷고, 머물고, 쓰다.</b><span>일상 너머의 풍경을 사진과 글, 음악으로 기록합니다.</span></div>
   <figure>${pic(hero.file, hero.title + " · " + hero.place, { eager: true })}<figcaption><span>${esc(hero.title)} · ${esc((hero.place || "").replace("대관령 ", ""))}</span><span>${dot(hero.date)}</span></figcaption></figure>
   <div class="hx-in">
     <p class="hx-id"><b data-noi18n>ATELIER KANEIKO</b>일상 너머의 풍경과 생각, 감정을<br>사진과 글, 음악으로 기록하는 디지털 전시관</p>

@@ -908,3 +908,24 @@ body.hdr-mini .wm-dock .wm-bar{padding:2px;border-color:transparent}
  body.hdr-mini .top.open .bar{flex-wrap:wrap}
 }
 .wm-slot{display:flex;align-items:center}
+
+/* 휴대폰 첫 화면: 소개 두 줄을 사진 위로, 겹치는 이름은 빼기 */
+.hx-id-m{display:none}
+@media (max-width:700px){
+ .hx-id-m{display:block;margin:0 0 -6px;font-family:var(--serif);font-size:15px;line-height:1.8;color:var(--mute);word-break:keep-all;letter-spacing:-.01em}
+ .hx-in .hx-id{display:none}
+}
+
+/* 휴대폰 첫 화면 다듬기 2 */
+@media (max-width:700px){
+ .hx-id-m b{display:block;font-family:"Gowun Batang",var(--serif);font-weight:400;font-size:25px;line-height:1.3;color:var(--ink);letter-spacing:-.01em;margin-bottom:6px}
+ .hx-id-m span{display:block;font-size:14px;line-height:1.7;color:var(--mute)}
+ .hx-id-m{margin-bottom:-4px}
+ /* 얇은 탭바 */
+ .tabbar{bottom:calc(16px + env(safe-area-inset-bottom));padding:4px;border-radius:24px}
+ .tabbar a{padding:4px 0;gap:1px;font-size:10.5px;border-radius:18px}
+ .tabbar svg{width:19px;height:19px}
+ /* 테두리 없는 재생기 · 빛의 온도 */
+ .wm-dock .wm-bar{border-color:transparent!important;padding-left:0!important}
+ .light{border-color:transparent;padding:0}
+}
