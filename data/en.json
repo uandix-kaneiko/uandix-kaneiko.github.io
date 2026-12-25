@@ -681,12 +681,6 @@
     "place": "Inje Birch Forest",
     "note": "The tips of thin branches pass over blue paper."
    },
-   "birch-sky-piece": {
-    "title": "A Piece of Sky",
-    "en": "하늘의 조각",
-    "place": "Inje Birch Forest",
-    "note": "I receive only as much sky as the trees have left."
-   },
    "birch-grain-of-time": {
     "title": "The Grain of Time",
     "en": "시간의 결",
@@ -710,6 +704,12 @@
     "en": "나에게로 가는 길",
     "place": "Inje Birch Forest",
     "note": "At the end of a path I took to see the forest, there I stand."
+   },
+   "birch-stone-steps": {
+    "title": "Steps the Snow Left",
+    "en": "눈이 남긴 계단",
+    "place": "Inje Birch Forest",
+    "note": "The stones the snow could not cover show the way up."
    }
   }
  },
