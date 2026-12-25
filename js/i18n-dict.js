@@ -1,5 +1,7 @@
 /* 영어 화면 문구 사전 (js/i18n.js 가 사용). 한국어 문장 그대로를 왼쪽에, 영어를 오른쪽에 적습니다. */
 window.I18N_DICT = {
+  "머무는 동안, 음악이 함께 걷습니다.": "While you linger, the music walks with you.",
+  "전시를 거닐며, 음악과 함께 머물러 보세요.": "Wander the exhibition and linger with the music.",
   "계절마다": "Every season",
   "한 번의 새 전시": "one new exhibition",
   "사진 · 글 · 노래": "Photos · Words · Songs",

@@ -834,3 +834,34 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 .hx-greet .hg-3 b{font-family:var(--serif);font-weight:400;font-size:16px;color:var(--ink);letter-spacing:0}
 .hx-greet .hg-3 span{font-size:12.5px;color:var(--mute);letter-spacing:0}
 @media (max-width:420px){.hx-greet .hg-3 b{font-size:14.5px}.hx-greet .hg-3 span{font-size:11.5px}}
+
+/* 음악 방 · SOUND OF THE GALLERY 카드 */
+.snd{margin-top:30px;padding:22px 22px 18px;border:1px solid var(--stage-line);border-radius:18px;background:color-mix(in srgb,var(--stage-ink) 4%,transparent)}
+.snd-k{font-size:11.5px;letter-spacing:.22em;color:var(--stage-mute)}
+.snd-row{display:flex;align-items:center;gap:16px;margin-top:16px}
+.snd .ctl{margin:0;gap:8px;flex-wrap:nowrap;flex:none}
+.snd .ctl button{width:34px;height:34px;border:0}
+.snd .ctl .pp{width:56px;height:56px}
+.snd .prog{flex:1;margin:0;min-width:0}
+.snd .prog .tm{margin-top:4px}
+.snd-mute{flex:none;width:36px;height:36px;display:grid;place-items:center;border:0;background:none;color:var(--stage-mute);cursor:pointer}
+.snd-mute .off,.snd-mute.is-off .on{display:none}.snd-mute.is-off .off{display:block}
+.snd-note{margin:14px 0 0;font-size:13.5px;color:var(--stage-mute)}
+@media (max-width:480px){.snd{padding:18px 16px 14px}.snd-row{flex-wrap:wrap;gap:10px}.snd .prog{order:3;flex-basis:100%}.snd-mute{margin-left:auto}}
+
+/* 음악 방 · 소리 물결 카드 */
+.snd .prog.wv{position:relative;margin:18px 0 0;--p:0%}
+.snd .wave{display:block;width:100%;height:40px;fill:var(--stage-line);
+ -webkit-mask:none}
+.snd .prog.wv::before{content:"";position:absolute;left:0;top:0;height:40px;width:var(--p);background:none}
+.snd .wave rect{fill:color-mix(in srgb,var(--stage-mute) 45%,transparent)}
+.snd .wave-w{position:relative;height:40px}.snd .wave-w .wave{position:absolute;inset:0}.snd .wave-on{clip-path:inset(0 calc(100% - var(--p)) 0 0)}.snd .wave-on rect{fill:var(--stage-acc)}
+.snd .prog.wv input{position:absolute;left:0;right:0;top:0;height:40px;width:100%;margin:0;opacity:0;cursor:pointer}
+.snd .prog.wv .tm{margin-top:6px}
+.snd .snd-row{justify-content:space-between;margin-top:12px}
+.snd .snd-sp{width:36px;flex:none}
+.snd .ctl{gap:18px}
+.snd .ctl button{width:44px;height:44px;border:1px solid var(--stage-line)}
+.snd .ctl .pp{width:62px;height:62px;border:0;box-shadow:0 0 0 4px var(--stage),0 0 0 5px var(--stage-ink)}
+.snd-note{text-align:center}
+@media (max-width:480px){.snd-row{flex-wrap:nowrap}.snd .prog{order:0}}

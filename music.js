@@ -105,7 +105,8 @@
     seek(sec) { if (!current) return; try { audio.currentTime = sec; } catch (e) {} persist(); emit(); paintProgress(); },
     setVolume(v) { state.vol = Math.max(0, Math.min(1, v)); if (volWorks) { clearInterval(fadeT); audio.volume = state.vol; } save(state); emit(); },
     volumeAdjustable: volWorks,
-    state() { return { playing, id: current ? current.id : state.id, time: audio.currentTime || 0, duration: audio.duration || (current && current.duration) || 0, vol: state.vol }; },
+    mute(m) { audio.muted = !!m; emit(); },
+    state() { return { playing, id: current ? current.id : state.id, time: audio.currentTime || 0, duration: audio.duration || (current && current.duration) || 0, vol: state.vol, muted: audio.muted }; },
     on(f) { subs.add(f); return () => subs.delete(f); },
     home: HOME
   };
