@@ -450,7 +450,7 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
     document.title = "작가의 방 · ATELIER KANEIKO";
     return `<section class="ab-hero"><div class="ab-folds">${folds.map(([id, pos]) => pic("strip-" + id, (P(id) || {}).title, { eager: true, style: `object-position:${pos}` })).join("")}</div><div class="ab-k-room">ROOM 05 · ABOUT</div><div class="wrap ab-ht"><div class="k">${esc(D.site.author)}</div><h1>BEYOND<br>THE EVERYDAY</h1><p>일상 너머,<br>나를 발견하는 시간</p></div></section>
 <section class="band ab-id"><div class="wrap ab-grid">
-  <figure class="reveal">${pic("sj01-larch-tunnel", "낙엽송 터널, 선자령")}<figcaption>선자령, 2026년 12월</figcaption></figure>
+  <figure class="reveal">${pic("about-kaneiko", "자작나무숲에 선 작가 Kan Eiko", { style: "object-position:50% 72%" })}<figcaption>인제 자작나무숲, 2026년 12월</figcaption></figure>
   <div class="reveal"><div class="k">ABOUT ME — MY IDENTITY</div><i class="ab-rule"></i><p class="ab-tags">직장인. 여행자. 기록자.</p>
     <div class="ab-body ab-poem"><p>주말이면 익숙한 일상 너머에서<br>세상의 새로운 풍경을 만나고,<br>그 안에서 나만의 시간을 발견한다.</p><p>걷다가 멈춘 자리에서 만난 순간을<br>사진과 글, 그리고 노래로 남긴다.</p></div><p class="ab-credit" data-noi18n><i></i><b>Kan Eiko</b><span>Ham Youngho</span></p></div>
 </div></section>

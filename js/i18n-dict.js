@@ -78,6 +78,7 @@ window.I18N_DICT = {
   "일상 너머, 나를 발견하는 시간": "Time to find myself beyond the everyday",
   "직장인": "Office worker", "여행자": "Traveler", "기록자": "Recorder",
   "선자령, 2026년 12월": "Seonjaryeong, December 2026",
+  "인제 자작나무숲, 2026년 12월": "Inje Birch Forest, December 2026",
   "오랜 시간 직장인으로 살아오며 맡은 책임과 역할에 충실해 왔습니다. 그 익숙한 일상 너머에서, 요즘은 새로운 풍경과 나만의 시간을 하나씩 발견하고 있습니다.": "For many years I have worked hard at my job and its responsibilities. Lately, beyond that familiar everyday, I have been finding new landscapes and time of my own.",
   "산과 둘레길, 도시의 골목, 여행지에서 만난 풍경 앞에서 마음의 여유를 느끼고, 그 순간을 사진으로 남깁니다. 전문 사진가는 아니지만, 걷다가 멈춘 자리마다 오래 기억하고 싶은 장면이 있었습니다.": "On mountains and trails, in city alleys and faraway places, I find room to breathe and keep those moments in photographs. I am not a professional photographer, but wherever I stopped walking there was a scene I wanted to remember.",
   "제게 사진은 기술이나 성취를 보여 주는 수단이 아니라, 삶의 순간과 감정을 기억하는 또 하나의 언어입니다.": "To me, a photograph is not a way to show skill or achievement, but another language for remembering the moments and feelings of life.",
