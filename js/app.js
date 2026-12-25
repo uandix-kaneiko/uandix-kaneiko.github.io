@@ -142,8 +142,8 @@
     const ex = current(); setExColors(null);
     const photos = D.photos.photos, tracks = D.music.tracks;
     const km = Math.round(D.walks.reduce((a, w) => a + (+w.km || 0), 0) * 10) / 10;
-    const hero = P("snow-sun-cloudsea") || (ex.cover && P(ex.cover.photo)) || photos[0];
-    const ft = (ex.cover && P(ex.cover.photo)) || hero;
+    const hero = (ex.cover && P(ex.cover.photo)) || photos[0]; // 첫 화면 맨 위: 전시의 cover
+    const ft = P(ex.featured) || hero; // 대표 작품: 전시의 featured
     const song = T(ex.song) || T(D.site.themeSong);
     const pl = ((D.music.playlists || []).find(p => p.id === ex.playlist) || { tracks: [] }).tracks.map(T).filter(Boolean);
     const plans = D.site.plans || [], nx = plans[plans.findIndex(p => p.state === "now") + 1];

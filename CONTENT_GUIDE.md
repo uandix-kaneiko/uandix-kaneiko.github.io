@@ -130,6 +130,7 @@
 1. 다음 전시 항목의 `status` 를 `"current"` 로, 지금 전시는 `"archived"` 로 바꿉니다.
 2. `data/site.json` 의 `currentExhibition` 을 새 전시 id 로 바꿉니다.
 3. 새 전시의 `works`(사진 작품 id), `writings`, `films`, `walks`, `song`, `cover` 를 채웁니다.
+- `cover` 는 첫 화면 맨 위의 큰 사진(지난 전시 표지로도 씀), `featured` 는 첫 화면 「대표 작품」에 걸 사진 id 입니다.
 - `colors.wall` 은 Warm 조명에서 첫 화면 벽의 색입니다.
 - 끝난 전시는 '지난 전시'에 계속 보관되어 언제든 다시 볼 수 있습니다.
 
