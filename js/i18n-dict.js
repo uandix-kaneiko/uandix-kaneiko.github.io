@@ -1,5 +1,17 @@
 /* 영어 화면 문구 사전 (js/i18n.js 가 사용). 한국어 문장 그대로를 왼쪽에, 영어를 오른쪽에 적습니다. */
 window.I18N_DICT = {
+  "이번 전시": "Now showing",
+  "이번 전시 관람하기 →": "Visit the exhibition →",
+  "큐레이터의 시선": "Curator's view",
+  "모든 길 보기 →": "All trails →",
+  "봄의 기록": "Spring records",
+  "여름의 기록": "Summer records",
+  "가을의 기록": "Autumn records",
+  "겨울의 기록": "Winter records",
+  "준비 중인 계절": "A season in preparation",
+  "작가의 방으로 →": "To the artist's room →",
+  "작가": "Artist",
+  "걷다가 멈춘 자리에서 만난 순간을 사진과 글, 노래로 남깁니다.": "Moments met where I paused on a walk, kept in photographs, words and songs.",
   "자연": "Nature", "도시": "City", "기억": "Memory", "순간": "Moment", "여정": "Journey",
   "기록하는 삶에 대하여": "On a life of keeping records", "세상을 바라보는 다섯 가지 시선": "Five ways of seeing the world", "고요 속에서 발견하는 본질": "The essence found in stillness", "익숙한 풍경 속 낯선 순간": "A strange moment in a familiar scene", "시간이 지나도 남아 있는 것들": "What remains as time passes", "다시는 돌아오지 않을 빛": "Light that will never return", "길 위에서 만나는 또 다른 나": "Another self met on the road", "첫 연작 산문시집": "First prose-poem collection",
   "전시관으로 들어가기": "Enter the gallery",

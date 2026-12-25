@@ -1035,3 +1035,72 @@ html[data-light=dark] .gate{--sr-wall:#12100e;--sr-sh:rgba(0,0,0,.75);--sr-light
 }
 .srg-seasons{display:grid;grid-template-columns:repeat(2,max-content);gap:8px 26px}
 @media (max-width:700px){.srg-seasons{justify-content:center;text-align:left}}
+
+/* 메인 전시관 재구성 (2026-12-26) */
+.hmain{--hm-pad:var(--hx-pad,var(--pad))}
+@media (max-width:760px){.hmain{--hm-pad:var(--pad)}.hm-swipe{scroll-padding-inline:var(--hm-pad)}}
+.hm-brand{--sr-sh:rgba(52,36,22,.24);display:flex;align-items:center;justify-content:center;gap:clamp(28px,5vw,72px);padding:clamp(28px,5vw,64px) var(--hm-pad);background:#ebe3d6;border-bottom:1px solid var(--line)}
+html[data-light=white] .hm-brand{background:#f3f1ec;--sr-sh:rgba(0,0,0,.16)}
+html[data-light=dark] .hm-brand{background:#12100e;--sr-sh:rgba(0,0,0,.7)}
+.hm-bt{text-align:left}
+.hm-bt h1{margin:0;font-family:"Cormorant Garamond",var(--serif);font-weight:400;font-size:clamp(26px,3.6vw,46px);letter-spacing:.2em;white-space:nowrap;line-height:1.15}
+.hm-bt p{margin:10px 0 0;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(16px,1.7vw,21px);color:var(--mute);white-space:nowrap}
+.hm-sig{display:block;width:clamp(150px,22vw,280px);flex:none}
+.hm-sig .srg-print{transition:transform .5s ease}.hm-sig:hover .srg-print{transform:translateY(-3px)}
+.hm-k{display:flex;align-items:center;gap:14px;margin:0 0 clamp(18px,2.6vw,30px);font-size:12px;letter-spacing:.16em;color:var(--mute)}
+.hm-k span:first-child{font-family:"Gowun Batang",var(--serif);letter-spacing:.06em;font-size:13.5px;color:var(--ink)}
+.hm-k i{flex:1;height:1px;background:var(--line)}
+.hm-k span:last-child{font-family:"Cormorant Garamond",serif;font-size:13px}
+.hm-ex,.hm-sec{padding:clamp(40px,6vw,88px) var(--hm-pad) 0}
+.hm-hero{min-height:0!important;padding:0!important}
+.hm-title{font-size:clamp(40px,6vw,78px);line-height:1.15;margin:14px 0 6px;font-weight:400;letter-spacing:.01em}
+.hm-swipe{display:grid;gap:clamp(12px,1.8vw,22px);margin-top:clamp(26px,3.6vw,44px)}
+.hm-prev{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hm-walks{grid-template-columns:repeat(5,minmax(0,1fr))}
+.hm-swipe a{color:inherit;text-decoration:none;display:block;min-width:0}
+.hm-swipe img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.hm-prev img{aspect-ratio:1}
+.hm-swipe small{display:block;margin-top:10px;font-size:12px;color:var(--mute)}
+.hm-swipe b{display:block;font-weight:400;font-family:"Gowun Batang",var(--serif);font-size:clamp(14px,1.4vw,16.5px);line-height:1.45;margin-top:3px;word-break:keep-all}
+.hm-feat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.hm-fimg{display:block}.hm-fimg img{width:100%;object-fit:cover;display:block}
+.hm-feat h3{font-family:"Gowun Batang",var(--serif);font-weight:400;font-size:clamp(26px,3vw,38px);margin:6px 0 6px}
+.hm-cap{margin:0;font-size:12.5px;color:var(--mute)}
+.hm-note{margin:16px 0 18px;font-family:"Gowun Batang",var(--serif);line-height:1.9;color:var(--mute);word-break:keep-all}
+.hm-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.hm-h h3{margin:0;font-family:"Gowun Batang",var(--serif);font-weight:400;font-size:clamp(22px,2.4vw,30px)}
+.hm-four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.hm-four a{position:relative;display:flex;flex-direction:column;gap:4px;padding:22px 18px 24px;color:inherit;text-decoration:none;border-bottom:1px solid var(--line);border-right:1px solid var(--line);transition:background .3s}
+.hm-four a:last-child{border-right:0}
+.hm-four i{display:block;width:26px;height:2px;background:var(--c);margin-bottom:10px}
+.hm-four b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:17px;letter-spacing:.2em;color:color-mix(in srgb,var(--c) 75%,var(--ink))}
+.hm-four span{font-family:"Gowun Batang",var(--serif);font-size:15px}
+.hm-four small{font-size:12px;color:var(--mute)}
+.hm-four a:hover{background:color-mix(in srgb,var(--c) 8%,transparent)}
+.hm-four a.soon{opacity:.62}
+.hm-about{text-align:center}
+.hm-about .hm-k{text-align:left}
+.hm-about blockquote{margin:6px 0 14px;font-family:"Gowun Batang",var(--serif);font-size:clamp(24px,3vw,36px);line-height:1.5}
+.hm-about p{margin:0 0 14px;color:var(--mute);font-family:"Gowun Batang",var(--serif);word-break:keep-all}
+.hm-traces{padding-bottom:clamp(56px,7vw,96px)}
+.hm-traces h3{margin:4px 0 0;font-family:"Gowun Batang",var(--serif);font-weight:400;font-size:clamp(20px,2.2vw,26px)}
+.hm-traces .hx-btn{margin-top:18px}
+.hm-next{margin:28px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.hm-next span{color:var(--ink)}.hm-next a{color:inherit}
+@media (min-width:900px){.hm-ex .hx-hero{grid-template-columns:.9fr 1.25fr}}
+@media (max-width:900px){.hm-feat{grid-template-columns:minmax(0,1fr)}.hm-walks{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:760px){
+ .hm-brand{flex-direction:column;gap:18px;padding:26px var(--hm-pad) 30px}
+ .hm-bt{text-align:center}.hm-bt h1{font-size:clamp(22px,6.8vw,28px);letter-spacing:.16em;padding-left:.16em}.hm-bt p{margin-top:6px}
+ .hm-sig{width:min(52vw,230px)}
+ .hm-ex,.hm-sec{padding-top:44px}
+ .hm-title{font-size:42px}
+ .hm-swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(-1 * var(--hm-pad));margin-right:calc(-1 * var(--hm-pad));padding:0 var(--hm-pad) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .hm-swipe::-webkit-scrollbar{display:none}
+ .hm-swipe a{flex:0 0 58%;scroll-snap-align:start}
+ .hm-prev a{flex-basis:46%}
+ .hm-four{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hm-four a:nth-child(2){border-right:0}
+ .hm-four a{padding:18px 14px 20px}
+ .hm-traces{padding-bottom:calc(48px + 90px + env(safe-area-inset-bottom))}
+}

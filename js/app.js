@@ -152,78 +152,63 @@
     const dur = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "";
     const img = (id, alt, o) => { const p = P(id); return pic(p ? p.file : id, alt || (p && p.title) || "", o); };
     document.title = "ATELIER KANEIKO 아뜰리에 칸에이코 · 걷고, 머물고, 쓰다";
-    let gateOn = false; try { gateOn = !sessionStorage.getItem("ak-gate"); } catch (e) {}
+    const prev = (ex.parts || []).map(id => by(D.photos.parts, id)).filter(Boolean).map(pt => [pt, P(pt.face) || photos.find(p => p.part === pt.id)]).filter(x => x[1]).slice(0, 3);
+    const walks = D.walks.slice(0, 5);
+    const exOf = se => D.exhibitions.find(e => e.season === se);
+    const rooms = [["SPRING", "봄", "#8FA486"], ["SUMMER", "여름", "#3D6A8A"], ["AUTUMN", "가을", "#C8714E"], ["WINTER", "겨울", "#8C857D"]];
     return `
-${gateOn ? `<section class="gate" aria-label="ATELIER KANEIKO 입구"><div class="gate-in">
-  <h1 class="gate-t" data-noi18n>SEASON RECORDS</h1><p class="gate-s" data-noi18n>Every season, a story.</p>
-  <figure class="gate-art"><div class="srg-print"><img src="brand/logo-square-walker.jpg" alt="걷고, 머물고, 쓰다 · SEASON RECORDS 시그니처" fetchpriority="high"></div></figure>
-  <p class="gate-l">계절마다, 하나의 이야기.</p>
-  <a class="gate-go" href="#enter" data-gate-go><span>전시관으로 들어가기</span><i aria-hidden="true"></i></a>
-</div></section>` : ""}
-<div class="hx" id="enter">
-<section class="hx-hero">
-  <div class="hx-id-m"><b>걷고, 머물고, 쓰다.</b><span>일상 너머의 풍경을 사진과 글, 음악으로 기록합니다.</span></div>
-  <figure>${pic(hero.file, hero.title + " · " + hero.place, { eager: true })}<figcaption><span>${esc(hero.title)} · ${esc((hero.place || "").replace("대관령 ", ""))}</span><span>${dot(hero.date)}</span></figcaption></figure>
-  <div class="hx-in">
-    <p class="hx-id"><b data-noi18n>ATELIER KANEIKO</b>일상 너머의 풍경과 생각, 감정을<br>사진과 글, 음악으로 기록하는 디지털 전시관</p>
-    <div class="hx-eb hx-dash">${esc(ex.label)} 기획전</div>
-    <h1>${esc(ex.title)}</h1>
-    ${ex.en && ex.en !== ex.title ? `<div class="hx-en" data-noi18n>${esc(ex.en)}</div>` : ""}
-    <p class="hx-sub">눈 덮인 산과 길에서 만난 사진, 문장, 노래.</p>
-    <p class="hx-meta">${dot(ex.opened)} 개막 · 대관령 선자령 외</p>
-    <div class="hx-act"><a class="hx-btn solid" href="#/exhibition">전시 입장 →</a><a class="hx-btn" href="#/photo">사진 아카이브 →</a></div>
-  </div>
+<div class="hx hmain" id="enter">
+<section class="hm-brand" aria-label="SEASON RECORDS">
+  <div class="hm-bt"><h1 data-noi18n>SEASON RECORDS</h1><p data-noi18n>Every season, a story.</p></div>
+  <a class="hm-sig" href="#/about" aria-label="작가의 방에서 SEASON RECORDS 보기"><div class="srg-print"><img src="brand/logo-square-walker.jpg" alt="걷고, 머물고, 쓰다 · SEASON RECORDS 시그니처" fetchpriority="high"></div></a>
 </section>
-${(() => { const L = (ex.parts || []).map(id => by(D.photos.parts, id)).filter(Boolean).map(pt => [pt, P(pt.face) || photos.find(p => p.part === pt.id)]).filter(x => x[1]);
-      return L.length > 1 ? `<nav class="hx-parts" aria-label="전시 구성">${L.map(([pt, f]) => `<a href="#/exhibition" onclick="setTimeout(function(){var t=document.getElementById('part-${pt.id}');if(t)t.scrollIntoView({behavior:'smooth'});},700)">${pic(f.file, pt.title, { thumb: true })}<small>제${pt.no}부</small><b>${esc(pt.title)}</b></a>`).join("")}</nav>` : ""; })()}
-<section class="hx-greet"><div class="hg-k" data-noi18n>OUR PHILOSOPHY</div><p>우리는 바쁜 일상 속에서<br>수많은 순간을 그냥 지나치곤 합니다.</p><p>때로는 그 소중한 순간들의 아름다움을<br>미처 알아차리지 못한 채 흘려보내기도 하죠.</p><div class="hg-3"><a href="#/archive"><b>계절마다</b><span>한 번의 새 전시</span></a><a href="#/exhibition"><b>사진 · 글 · 노래</b><span>함께 거는 기록</span></a><a href="#/traces"><b>머문 흔적</b><span>관람객의 한 줄</span></a></div><a href="#/story"><i></i>전시관 이야기 →</a></section>
-<section class="hx-latest">${latestStrip()}</section>
 
-<section class="hx-sec" id="rooms">
-  <div class="hx-top"><span class="hx-eb">현재 전시 · 대표 작품</span><a href="#/exhibition">전체 전시 보기 →</a></div>
-  <div class="hx-feat">
-    <a class="hx-fig" href="#/photo/${ft.id}">${pic(ft.file, ft.title, { style: `aspect-ratio:${ft.ratio || "4/3"}` })}<span class="hx-cap">${esc(ft.place)} · ${dot(ft.date)}</span></a>
-    <div>${ft.no ? `<div class="hx-no" data-noi18n>NO. ${String(ft.no).padStart(2, "0")}</div>` : ""}<h2>${esc(ft.title)}</h2>${ft.en && ft.en !== ft.title ? `<div class="hx-en" data-noi18n>${esc(ft.en)}</div>` : ""}${ft.note ? `<p>${esc(ft.note)}</p>` : ""}<a class="hx-link" href="#/photo/${ft.id}">작품에 머물기 →</a></div>
+<section class="hm-ex">
+  <div class="hm-k"><span>이번 전시</span><i></i><span data-noi18n>NOW ON VIEW</span></div>
+  <div class="hx-hero hm-hero">
+    <figure>${pic(hero.file, hero.title + " · " + hero.place, { eager: true })}<figcaption><span>${esc(hero.title)} · ${esc((hero.place || "").replace("대관령 ", ""))}</span><span>${dot(hero.date)}</span></figcaption></figure>
+    <div class="hx-in">
+      <div class="hx-eb hx-dash">${esc(ex.label)} 기획전</div>
+      <h2 class="hm-title">${esc(ex.title)}</h2>
+      ${ex.en && ex.en !== ex.title ? `<div class="hx-en" data-noi18n>${esc(ex.en)}</div>` : ""}
+      <p class="hx-sub">눈 덮인 산과 길에서 만난 사진, 문장, 노래.</p>
+      <p class="hx-meta">${dot(ex.opened)} 개막 · 대관령 선자령 외</p>
+      <div class="hx-act"><a class="hx-btn solid" href="#/exhibition">이번 전시 관람하기 →</a></div>
+    </div>
+  </div>
+  ${prev.length ? `<div class="hm-swipe hm-prev" aria-label="전시 미리보기">${prev.map(([pt, f]) => `<a href="#/exhibition" onclick="setTimeout(function(){var t=document.getElementById('part-${pt.id}');if(t)t.scrollIntoView({behavior:'smooth'});},700)">${pic(f.file, pt.title, { thumb: true })}<small>제${pt.no}부</small><b>${esc(pt.title)}</b></a>`).join("")}</div>` : ""}
+</section>
+
+<section class="hm-sec hm-cur">
+  <div class="hm-k"><span>큐레이터의 시선</span><i></i><span data-noi18n>CURATOR'S PICK</span></div>
+  <div class="hm-feat">
+    <a class="hm-fimg" href="#/photo/${ft.id}">${pic(ft.file, ft.title, { style: `aspect-ratio:${ft.ratio || "4/3"}` })}</a>
+    <div>${ft.no ? `<div class="hx-no" data-noi18n>NO. ${String(ft.no).padStart(2, "0")}</div>` : ""}<h3>${esc(ft.title)}</h3><p class="hm-cap">${esc(ft.place)} · ${dot(ft.date)}</p>${ft.note ? `<p class="hm-note">${esc(ft.note)}</p>` : ""}<a class="hx-link" href="#/photo/${ft.id}">작품에 머물기 →</a></div>
   </div>
 </section>
 
-<section class="hx-sec hx-mist">
-  <div class="hx-center"><span class="hx-eb" data-noi18n>YOUR OWN PACE</span><h2 class="hx-h2">오늘은 어떤 길을 걸어볼까요?</h2></div>
-  <div class="hx-cards">
-    <a href="#/exhibition">${img("snow-larch-tunnel", "눈 덮인 낙엽송 길")}<h3>천천히 보기</h3><p>대표작 5점과 짧은 노트에 머뭅니다.</p><span data-noi18n>VIEW →</span></a>
-    <a href="#/literature">${img("fog-rime-coral", "산호처럼 핀 상고대")}<h3>귀로 따라가기</h3><p>음악을 켜고 이번 계절의 글 ${(ex.writings || []).length}편을 이어 읽습니다.</p><span data-noi18n>LISTEN →</span></a>
-    <a href="/trail/">${img("snow-blue-path", "파란 하늘 아래 눈길")}<h3>길의 기록 보기</h3><p>산행 ${D.walks.length}회 · ${km}km의 동선을 따라갑니다.</p><span data-noi18n>WALK →</span></a>
-  </div>
+<section class="hm-sec hm-walk">
+  <div class="hm-k"><span>능선 위의 계절</span><i></i><span data-noi18n>TRAIL NOTES</span></div>
+  <div class="hm-h"><h3>오늘은 어떤 길을 걸어볼까요?</h3><a class="hx-link" href="/trail/">모든 길 보기 →</a></div>
+  <div class="hm-swipe hm-walks">${walks.map(w => `<a href="/trail/#${esc(w.id)}">${img(w.photo, w.title, { thumb: true })}<small>${esc(w.region || "")} · ${esc(w.km)}km</small><b>${esc(String(w.title).split(",")[0])}</b></a>`).join("")}</div>
 </section>
 
-<section class="hx-sec">
-  <span class="hx-eb" data-noi18n>EXHIBITION ROOMS</span><h2 class="hx-h2">계절을 담은 네 개의 방</h2>
-  <div class="hx-rooms">
-    <a href="#/photo">${img("snow-windmills", "눈 덮인 능선과 풍력발전기")}<div><span class="hx-eb" data-noi18n>PHOTOGRAPHY</span><h3>사진의 방</h3><small>눈과 능선, 지나온 계절의 장면 · ${photos.length}점</small></div></a>
-    <a href="#/literature">${img("city-round-shelf", "별이 걸린 둥근 서가")}<div><span class="hx-eb" data-noi18n>LITERATURE</span><h3>문장의 방</h3><small>《닿을 수 없는 계절》과 시·산문 ${D.writings.length}편</small></div></a>
-    <a href="#/music">${song && song.cover ? pic(song.cover, song.title) : img("snow-sun-cloudsea")}<div><span class="hx-eb" data-noi18n>MUSIC</span><h3>음악의 방</h3><small>계절의 노래 · ${tracks.length}곡</small></div></a>
-    <a href="/trail/">${img("ac08-river-bridges", "능선에서 내려다본 한강")}<div><span class="hx-eb" data-noi18n>TRAILS</span><h3>능선 위의 계절</h3><small>산과 둘레길 · ${km}km</small></div></a>
-  </div>
+<section class="hm-sec hm-seasons">
+  <div class="hm-k"><span>계절을 담은 네 개의 방</span><i></i><span data-noi18n>FOUR SEASONS</span></div>
+  <div class="hm-four">${rooms.map(([en, ko, c]) => { const e = exOf(ko); const href = e ? (e.status === "current" ? "#/exhibition" : "#/exhibition/" + e.id) : "#/archive"; return `<a href="${href}" style="--c:${c}"${e ? "" : ' class="soon"'}><i aria-hidden="true"></i><b data-noi18n>${en}</b><span>${ko}의 기록</span><small>${e ? esc(e.title) : "준비 중인 계절"}</small></a>`; }).join("")}</div>
 </section>
 
-<section class="hx-sec hx-art">
-  <div class="hx-artg">
-    <div><span class="hx-eb" data-noi18n>BEYOND THE EVERYDAY</span>
-      <blockquote>일상 너머,<br>나를 발견하는 시간</blockquote>
-      <div class="hx-en" data-noi18n>— Kan Eiko</div>
-      <p class="hx-d2">직장인. 여행자. 기록자. 걷다가 멈춘 자리에서 만난 순간을 사진과 글, 노래로 남깁니다.</p>
-      <a class="hx-link" href="#/about">작가의 이야기 →</a></div>
-    <a class="hx-fig" href="#/about">${img("fog-windmill-cloudsea", "구름 바다 위 풍력발전기, 태기산")}<span class="hx-cap">길 위에서 · 태기산</span></a>
-  </div>
-  <div class="hx-traces">
-    <div class="hx-cat"><img src="brand/cats/guide.png" alt="" aria-hidden="true"><div><span class="hx-eb" data-noi18n>TRACES OF YOUR VISIT</span><h2 class="hx-h2">마음에 남은 풍경이 있었나요?</h2></div></div>
-    <a class="hx-btn" href="#/traces">마음에 남은 한 줄 남기기 →</a>
-  </div>
+<section class="hm-sec hm-about">
+  <div class="hm-k"><span>작가</span><i></i><span data-noi18n>BEYOND THE EVERYDAY</span></div>
+  <blockquote>일상 너머,<br>나를 발견하는 시간</blockquote>
+  <p>걷다가 멈춘 자리에서 만난 순간을 사진과 글, 노래로 남깁니다.</p>
+  <a class="hx-link" href="#/about">작가의 방으로 →</a>
 </section>
 
-<section class="hx-next">
-  ${nx ? `<div><span class="hx-eb">다음 계절 · ${esc(nx.season)}</span><h3>${esc(nx.title)}</h3><small>${esc(nx.season)} 전시 · 가제</small><a class="hx-link" href="#/archive">지난 전시 보관실 →</a></div>` : `<div><a class="hx-link" href="#/archive">지난 전시 보관실 →</a></div>`}
-  
+<section class="hm-sec hm-traces">
+  <div class="hx-cat"><img src="brand/cats/guide.png" alt="" aria-hidden="true"><div><span class="hx-eb" data-noi18n>TRACES OF YOUR VISIT</span><h3>마음에 남은 풍경이 있었나요?</h3></div></div>
+  <a class="hx-btn" href="#/traces">마음에 남은 한 줄 남기기 →</a>
+  ${nx ? `<p class="hm-next"><span>다음 계절 · ${esc(nx.season)}</span> ${esc(nx.title)} <small>(가제)</small><br><a href="#/archive">지난 전시 보관실 →</a></p>` : `<p class="hm-next"><a href="#/archive">지난 전시 보관실 →</a></p>`}
 </section>
 </div>`;
   }
