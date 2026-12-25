@@ -1,5 +1,10 @@
 /* 영어 화면 문구 사전 (js/i18n.js 가 사용). 한국어 문장 그대로를 왼쪽에, 영어를 오른쪽에 적습니다. */
 window.I18N_DICT = {
+  "계절마다": "Every season",
+  "한 번의 새 전시": "one new exhibition",
+  "사진 · 글 · 노래": "Photos · Words · Songs",
+  "함께 거는 기록": "hung together",
+  "관람객의 한 줄": "a line from visitors",
   "전시관": "Gallery",
   "우리는 바쁜 일상 속에서": "In our busy days",
   "수많은 순간을 그냥 지나치곤 합니다.": "we often pass countless moments by.",

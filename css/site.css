@@ -826,3 +826,11 @@ html[data-light=dark] .ld-mark{filter:invert(.88) sepia(.2)}
 .ab-hero:after{background:linear-gradient(0deg,rgba(20,19,22,.86),rgba(20,19,22,.45) 38%,rgba(20,19,22,.08) 62%,rgba(20,19,22,.38))}
 .ab-ht h1,.ab-ht p{text-shadow:0 1px 14px rgba(0,0,0,.45)}
 @media(max-width:760px){.ab-folds{grid-template:repeat(2,minmax(0,1fr))/repeat(4,minmax(0,1fr))}}
+
+/* 첫 화면 · 세 칸 요약 */
+.hx-greet .hg-3{display:grid;grid-template-columns:repeat(3,1fr);margin:26px 0 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hx-greet .hg-3 a{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;padding:18px 6px;color:inherit;text-decoration:none}
+.hx-greet .hg-3 a+a{border-left:1px solid var(--line)}
+.hx-greet .hg-3 b{font-family:var(--serif);font-weight:400;font-size:16px;color:var(--ink);letter-spacing:0}
+.hx-greet .hg-3 span{font-size:12.5px;color:var(--mute);letter-spacing:0}
+@media (max-width:420px){.hx-greet .hg-3 b{font-size:14.5px}.hx-greet .hg-3 span{font-size:11.5px}}
