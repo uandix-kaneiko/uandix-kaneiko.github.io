@@ -1513,3 +1513,4 @@ html:not([data-light=white]):not([data-light=dark]) .top{background:color-mix(in
 @media (min-width:701px) and (max-width:1320px){.nav{gap:4px 13px!important;font-size:13.5px}.nav .nsep{margin:0 1px!important}}
 .ab-ns-r .ab-sr-lead{margin-top:30px}
 @media (min-width:900px){.ab-ns-r .ab-sh{font-size:14px}}
+.ab-real{font-style:italic;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:17px;letter-spacing:.04em;color:var(--mute);margin-left:10px}

@@ -475,7 +475,7 @@ ${D.site.making ? `<section class="band ab-note"><div class="wrap reveal ab-ns">
   <div class="k" data-noi18n>ARTIST'S NOTE</div><h2 class="ab-h2">${esc(D.site.making.title)}</h2>
   ${D.site.making.paras.map(p => `<p>${esc(p)}</p>`).join("")}
   <p class="ab-book"><span>첫 연작 산문시집</span> <a href="#/literature">${esc(a.book.title)}</a></p>
-  <p class="ab-signed" data-noi18n><b>Kan Eiko</b><span>2026, 겨울 · 작가의 방에서</span></p>
+  <p class="ab-signed" data-noi18n><b>Kan Eiko<em class="ab-real">(Ham Youngho)</em></b><span>2026, 겨울 · 작가의 방에서</span></p>
 </div>${D.site.label ? `<div class="ab-ns-r ab-sr" aria-label="SEASON RECORDS">
   <h2 class="ab-sh"><span data-noi18n>${esc(D.site.label.name)}</span> · <i data-noi18n>Every season, a story.</i></h2>
   <div class="ab-sr-c"><figure class="ab-sr-art">${SIG}</figure>
