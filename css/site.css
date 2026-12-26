@@ -905,7 +905,7 @@ body.hdr-mini .wm-dock .wm-bar{padding:2px;border-color:transparent}
  body.hdr-mini .wm-slot{order:2;flex:1 1 0}
  body.hdr-mini .light{order:3}
  body.hdr-mini .menu{order:4}
- body.hdr-mini .top.open .bar{flex-wrap:wrap}
+ body.hdr-mini .top.open .bar{flex-wrap:nowrap}
 }
 .wm-slot{display:flex;align-items:center}
 
@@ -1104,3 +1104,82 @@ html[data-light=dark] .hm-brand{background:#12100e;--sr-sh:rgba(0,0,0,.7)}
  .hm-four a{padding:18px 14px 20px}
  .hm-traces{padding-bottom:calc(48px + 90px + env(safe-area-inset-bottom))}
 }
+/* 휴대폰 첫 화면 가볍게: 브랜드 띠 20% 낮게, 머리글 조금 얇게, 탭바 얇고 가볍게 */
+@media (max-width:700px){
+ .hm-brand{gap:12px;padding:18px var(--hm-pad) 22px}
+ .hm-bt h1{font-size:clamp(20px,6.2vw,25px)}.hm-bt p{margin-top:4px;font-size:15px}
+ .hm-sig{width:min(41vw,180px)}
+ .hm-ex{padding-top:30px}
+ body:not(.hdr-mini) .top .bar{padding-top:11px;padding-bottom:11px;gap:8px 10px}
+ .brand .mark{width:56px}
+ .tabbar{padding:3px;border-radius:22px;background:color-mix(in srgb,var(--paper) 78%,transparent);box-shadow:0 6px 18px color-mix(in srgb,var(--shadow) 35%,transparent);border-color:color-mix(in srgb,var(--line) 70%,transparent)}
+ .tabbar a{padding:3px 0;gap:0;font-size:10px;letter-spacing:.02em}
+ .tabbar svg{width:18px;height:18px;stroke-width:1.4}
+ .tabbar a.on{background:rgba(181,88,58,.11)}
+}
+/* 휴대폰: 한 줄 머리글 */
+@media (max-width:700px){
+ body:not(.hdr-mini) .top .bar{flex-wrap:nowrap;gap:0 10px;padding-top:9px;padding-bottom:9px}
+ body:not(.hdr-mini) .brand{flex-basis:auto;flex:0 1 auto;min-width:0;gap:7px}
+ body:not(.hdr-mini) .brand .mark{width:36px}
+ body:not(.hdr-mini) .brand .mark::before{display:none} body:not(.hdr-mini) .top::after{opacity:.35}
+ body:not(.hdr-mini) .brand b{font-size:12.5px;letter-spacing:.12em;white-space:nowrap}
+ body:not(.hdr-mini) .brand .bt small{font-size:9.5px;letter-spacing:.3em;margin-top:2px}
+ body:not(.hdr-mini) .wm-slot{order:2;flex:1 1 0;justify-content:flex-end}
+ body:not(.hdr-mini) .wm-dock .wm-title{display:none}
+ body:not(.hdr-mini) .wm-dock .wm-bar{padding:2px}
+ body:not(.hdr-mini) .light{order:3;flex:none}
+ body:not(.hdr-mini) .light button{min-width:28px;padding:0 5px;min-height:28px}
+ body:not(.hdr-mini) .light button svg{width:16px;height:16px}
+ body:not(.hdr-mini) .menu{order:4;min-width:32px}
+ body:not(.hdr-mini) .top.open .bar{flex-wrap:nowrap}
+ .top.open .nav{position:absolute;left:0;right:0;top:100%;background:var(--bg);padding:4px var(--pad) 12px;border-bottom:1px solid var(--line);max-height:calc(100svh - 70px);overflow:auto}
+}
+/* 노을: 시그니처 둘레 샴페인 골드 가는 선 */
+html[data-light=warm] .hm-sig .srg-print,html[data-light=warm] .srg-art .srg-print,html:not([data-light]) .hm-sig .srg-print{outline:1px solid rgba(181,150,98,.55);outline-offset:7px}
+@media (max-width:380px){body:not(.hdr-mini) .brand b{font-size:11.5px;letter-spacing:.08em}body:not(.hdr-mini) .brand .mark{width:30px}body:not(.hdr-mini) .top .bar{gap:0 6px}body:not(.hdr-mini) .light button{min-width:26px;padding:0 4px}}
+
+/* 시그니처: 빛의 온도마다 다른 느낌 */
+.srg-print .sg-white,.srg-print .sg-dark{display:none}
+html[data-light=white] .srg-print .sg-warm,html[data-light=dark] .srg-print .sg-warm{display:none}
+html[data-light=white] .srg-print .sg-white{display:block}
+html[data-light=dark] .srg-print .sg-dark{display:block}
+.srg-print,.hm-sig .srg-print,.srg-art .srg-print{outline:none!important}
+/* 노을: 린넨 종이 위 안쪽 가는 테두리 */
+.srg-print::before{content:"";position:absolute;inset:4.2%;border:1px solid rgba(150,118,78,.42);pointer-events:none;z-index:1}
+html[data-light=white] .srg-print::before,html[data-light=dark] .srg-print::before{display:none}
+/* 한낮: 테두리 없는 하얀 프린트 */
+html[data-light=white] .srg-print{background:#faf8f4;box-shadow:0 1px 2px rgba(0,0,0,.06),0 18px 30px -18px rgba(0,0,0,.2)}
+html[data-light=white] .srg-print::after{opacity:.18}
+/* 밤: 검은 판 위 밝은 선, 은은한 빛 */
+html[data-light=dark] .srg-print{background:#181512;border:1px solid rgba(236,229,218,.16);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 42px rgba(255,236,205,.07),0 30px 60px -24px rgba(0,0,0,.9)}
+html[data-light=dark] .srg-print img{mix-blend-mode:normal}
+html[data-light=dark] .srg-print::after{mix-blend-mode:screen;opacity:.12}
+
+/* ── 빛의 온도 세 갈래 (2026-12-26) ──
+   노을 = A 린넨 & 샴페인 골드 · 한낮 = C 포슬린 화이트 & 잉크 · 밤 = B 옵시디언 & 실버 */
+:root,[data-light="warm"]{--bg:#F4EFE8;--paper:#FAF6F0;--ink:#1F1B18;--mute:#6B6057;--line:rgba(31,27,24,.13);--brass:#B59A6A;--acc:#9c5a33;--frame:#fcf9f4;--shadow:rgba(31,27,24,.38)}
+[data-light="white"]{--bg:#FAF8F5;--paper:#FFFFFF;--ink:#141414;--mute:#666462;--line:rgba(20,20,20,.10);--brass:rgba(20,20,20,.28);--acc:#141414;--frame:#ffffff;--shadow:rgba(0,0,0,.18);--pad:clamp(24px,6vw,96px)}
+[data-light="dark"]{--bg:#121110;--paper:#1A1917;--ink:#EAE4DC;--mute:#A19A91;--line:rgba(234,228,220,.12);--brass:rgba(234,228,220,.28);--acc:#d9cbb7;--frame:#1c1b19;--shadow:rgba(0,0,0,.85)}
+/* 벽면(브랜드 띠 · SEASON RECORDS) */
+.hm-brand,.srg{background:#EEE7DD}
+html[data-light=white] .hm-brand,html[data-light=white] .srg{background:#F3F1ED}
+html[data-light=dark] .hm-brand,html[data-light=dark] .srg{background:#0D0C0B}
+/* 노을: 아주 옅은 브라스 1px 선 */
+html:not([data-light=white]):not([data-light=dark]) .hm-k i,html[data-light=warm] .hm-k i{background:var(--brass);opacity:.55}
+html[data-light=warm] .top,html:not([data-light]) .top{border-bottom-color:color-mix(in srgb,var(--brass) 45%,transparent)}
+html[data-light=warm] .srg-print::before{border-color:color-mix(in srgb,var(--brass) 75%,transparent)}
+html[data-light=warm] .hx-hero figcaption,html[data-light=warm] .hm-four{border-color:color-mix(in srgb,var(--brass) 40%,transparent)}
+html[data-light=warm] .hx-btn.solid{background:var(--ink);color:var(--bg)}
+/* 한낮: 먹색 글자, 넓은 여백, 장식 최소 */
+html[data-light=white] .hx-hero figure{--fr:#141414;--mat:#ffffff}
+html[data-light=white] .top::after,html[data-light=white] .brand .mark::before{opacity:0}
+html[data-light=white] .tabbar a.on{color:#141414;background:rgba(20,20,20,.06)}
+html[data-light=white] .hm-four b{color:#141414}
+/* 밤: 아이보리 글자, 헤어라인 보더 */
+html[data-light=dark] .hx-hero figure{--fr:#0b0a09;--mat:#EAE4DC}
+html[data-light=dark] .hx-hero figure>:first-child{outline:1px solid rgba(234,228,220,.12);outline-offset:-1px}
+html[data-light=dark] .tabbar{border-color:rgba(234,228,220,.14)}
+html[data-light=dark] .tabbar a.on{color:#EAE4DC;background:rgba(234,228,220,.08)}
+html[data-light=dark] .hx-btn.solid{background:#EAE4DC;color:#121110}
+html[data-light=dark] .hm-four b{color:color-mix(in srgb,var(--c) 55%,#EAE4DC)}

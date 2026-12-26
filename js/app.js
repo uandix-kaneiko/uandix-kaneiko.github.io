@@ -71,6 +71,8 @@
     ["journey", "JOURNEY", "길 위에서 만난 세상", "새로운 장소와 경험, 발견의 기록.", "g20-winding-deck"]
   ];
   const VIEW = id => VIEWS.find(v => v[0] === id);
+  /* SEASON RECORDS 시그니처: 빛의 온도마다 다른 판 (노을 · 한낮 · 밤) */
+  const SIG = `<div class="srg-print"><img class="sg-warm" src="brand/logo-square-walker.jpg" alt="걷고, 머물고, 쓰다 · SEASON RECORDS 시그니처"><img class="sg-white" src="brand/logo-square-walker-white.jpg" alt="" aria-hidden="true" loading="lazy"><img class="sg-dark" src="brand/logo-square-walker-dark.jpg" alt="" aria-hidden="true" loading="lazy"></div>`;
   const viewChips = cur => `<div class="chip-group view-group"><div class="cg-k">다섯 가지 시선</div><nav class="chips" aria-label="시선별로 보기"><a class="chip${cur ? "" : " on"}" href="#/photo">전체</a>${VIEWS.map(v => `<a class="chip${cur === v[0] ? " on" : ""}" href="#/photo/${v[0]}">${v[1]}</a>`).join("")}</nav></div>`;
   const viewCards = cur => `<div class="vcards" role="list">${VIEWS.map(v => { const n = D.photos.photos.filter(p => p.view === v[0]).length; return `<a role="listitem" class="vcard${cur === v[0] ? " on" : ""}" href="#/photo/${v[0]}">${pic(v[4], v[2], { thumb: true })}<span class="vc-in"><b data-noi18n>${v[1]}</b><span>${v[2]}</span><em>${n}점</em></span></a>`; }).join("")}</div>`;
   const arcSwitch = mode => `<div class="arc-switch" role="tablist"><button type="button" role="tab" data-arc="ex" aria-selected="${mode === "ex"}">전시별로 보기</button><button type="button" role="tab" data-arc="view" aria-selected="${mode === "view"}">시선별로 보기</button></div>`;
@@ -160,7 +162,7 @@
 <div class="hx hmain" id="enter">
 <section class="hm-brand" aria-label="SEASON RECORDS">
   <div class="hm-bt"><h1 data-noi18n>SEASON RECORDS</h1><p data-noi18n>Every season, a story.</p></div>
-  <a class="hm-sig" href="#/about" aria-label="작가의 방에서 SEASON RECORDS 보기"><div class="srg-print"><img src="brand/logo-square-walker.jpg" alt="걷고, 머물고, 쓰다 · SEASON RECORDS 시그니처" fetchpriority="high"></div></a>
+  <a class="hm-sig" href="#/about" aria-label="작가의 방에서 SEASON RECORDS 보기">${SIG}</a>
 </section>
 
 <section class="hm-ex">
@@ -458,7 +460,7 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
 ${D.site.label ? `<section class="srg" aria-label="SEASON RECORDS"><div class="wrap">
   <div class="srg-head reveal"><h2 data-noi18n>${esc(D.site.label.name)}</h2><p data-noi18n>Every season, a story.</p></div>
   <div class="srg-body">
-    <figure class="srg-art reveal"><div class="srg-print"><img src="brand/logo-square-walker.jpg" alt="걷고, 머물고, 쓰다 · SEASON RECORDS 시그니처"></div>
+    <figure class="srg-art reveal">${SIG}
       <figcaption class="srg-cap"><span>걷고, 머물고, 쓰다</span><i data-noi18n>Kan Eiko · 2026</i></figcaption></figure>
     <div class="srg-txt reveal">
       <p class="lead">계절마다, 하나의 이야기.</p>
