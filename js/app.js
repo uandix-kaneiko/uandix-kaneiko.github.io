@@ -357,12 +357,12 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     return `<section class="band stage"><div class="wrap">
   <div class="k">ROOM 04 · MUSIC · 작사 Kan Eiko · AI 보컬</div>
   <div class="now" style="margin-top:40px">
-    <div class="alb-set" data-alb="${t.id}"><div class="alb-lp" aria-hidden="true"><i style="background-image:url(photos/${esc(t.cover)}.jpg)"></i></div><img class="album" src="photos/${esc(t.cover)}.jpg" alt="앨범 커버: ${esc(t.title)}"></div>
+    <div class="alb-set" data-alb="${t.id}" data-play="${t.id}" role="button" tabindex="0" aria-label="「${esc(t.title)}」 재생"><div class="alb-lp" aria-hidden="true"><i style="background-image:url(photos/${esc(t.cover)}.jpg)"></i></div><span class="alb-mk" aria-hidden="true">▶</span><img class="album" src="photos/${esc(t.cover)}.jpg" alt="앨범 커버: ${esc(t.title)}"></div>
     <div><div style="font-size:13px;color:var(--stage-acc)">${t.theme ? "타이틀곡" : "계절의 음악"}</div>
       <h1>${esc(t.title)}</h1><p class="mute" style="margin:12px 0 0">작사 ${esc(D.site.author)} · AI 보컬 · ${fmtTime(t.duration)}${t.date ? " · " + esc(t.date) : ""}</p>
-      <div class="snd"><div class="snd-k" data-noi18n>EXHIBITION SOUNDTRACK</div>
-        <div class="prog wv" data-wave="${t.id}">${(t.wave||[]).length ? `<div class="wave-w"><svg class="wave" viewBox="0 0 ${t.wave.length*4} 40" preserveAspectRatio="none" aria-hidden="true">${t.wave.map((v,k)=>`<rect x="${k*4+1}" y="${(20-v*18).toFixed(1)}" width="2" height="${(v*36).toFixed(1)}" rx="1"/>`).join("")}</svg><svg class="wave wave-on" viewBox="0 0 ${t.wave.length*4} 40" preserveAspectRatio="none" aria-hidden="true">${t.wave.map((v,k)=>`<rect x="${k*4+1}" y="${(20-v*18).toFixed(1)}" width="2" height="${(v*36).toFixed(1)}" rx="1"/>`).join("")}</svg></div>` : ""}<input type="range" min="0" max="1000" value="0" data-seek aria-label="재생 위치"><div class="tm"><span data-cur>0:00</span><span data-dur>${fmtTime(t.duration)}</span></div></div>
-        <div class="snd-row"><span class="snd-sp"></span><div class="ctl"><button type="button" data-prev aria-label="이전 곡"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M7 5v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18 6L9.5 12 18 18z" fill="currentColor"/></svg></button><button class="pp" type="button" data-play="${t.id}" aria-label="재생"><span data-pl="${t.id}">▶</span></button><button type="button" data-next aria-label="다음 곡"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M17 5v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 6l8.5 6L6 18z" fill="currentColor"/></svg></button></div><button type="button" class="snd-mute" data-mute aria-label="소리 끄기"><svg class="on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7.5a6.5 6.5 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 10l4 4M20 10l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+      <div class="snd snd2">
+        <div class="lyr" data-lyr="${t.id}" aria-label="흐르는 가사"><div class="lyr-in"><p class="lyr-l on">♪</p></div></div>
+        <div class="snd2-row"><button type="button" class="snd2-play" data-play="${t.id}" aria-label="재생"><span class="snd2-ic" data-pl="${t.id}">▶</span><em data-plt="${t.id}">듣기</em></button><i aria-hidden="true">·</i><button type="button" data-prev>이전 곡</button><i aria-hidden="true">·</i><button type="button" data-next>다음 곡</button><span class="snd2-tm"><span data-cur>0:00</span> / <span data-dur>${fmtTime(t.duration)}</span></span></div>
         <p class="snd-note">머무는 동안, 음악이 함께 걷습니다.</p></div>
     </div>
   </div>
@@ -747,6 +747,24 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
   }
 
   /* ── 그린 뒤 연결 ── */
+  const LRC = {};
+  function lyrPaint(s) {
+    const box = view.querySelector("[data-lyr]"); if (!box) return;
+    const id = box.dataset.lyr, inn = box.querySelector(".lyr-in");
+    if (!(id in LRC)) { LRC[id] = null; fetch("music/lrc/" + id + ".json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => { LRC[id] = j && j.lines ? j.lines : []; box.dataset.ready = ""; if (window.WalkMusic) lyrPaint(WalkMusic.state()); }).catch(() => { LRC[id] = []; }); return; }
+    const L = LRC[id]; if (!L) return;
+    if (!L.length) { box.hidden = true; return; }
+    if (box.dataset.ready !== "1") {
+      inn.innerHTML = `<p class="lyr-l lyr-intro">♪</p>` + L.map(([t, x], i) => `<p class="lyr-l" data-i="${i}" data-t="${t}">${esc(x)}</p>`).join("");
+      inn.querySelectorAll("[data-t]").forEach(p => p.addEventListener("click", () => { if (!window.WalkMusic) return; const st = WalkMusic.state(); if (st.id !== id) { WalkMusic.play(id); setTimeout(() => WalkMusic.seek(+p.dataset.t), 400); } else WalkMusic.seek(+p.dataset.t); }));
+      box.dataset.ready = "1";
+    }
+    const mine = s.id === id, t = mine ? s.time : 0;
+    let k = -1; for (let i = 0; i < L.length; i++) { if (t >= L[i][0] - 0.2) k = i; else break; }
+    if (box._k === k) return; box._k = k;
+    const ps = inn.children; for (let i = 0; i < ps.length; i++) { const d = i - (k + 1); ps[i].className = "lyr-l" + (i === 0 ? " lyr-intro" : "") + (d === 0 ? " on" : Math.abs(d) === 1 ? " near" : ""); }
+    const cur = ps[k + 1]; if (cur) inn.style.transform = `translateY(${(box.clientHeight / 2 - cur.offsetTop - cur.offsetHeight / 2).toFixed(1)}px)`;
+  }
   function after(room, id) {
     view.querySelectorAll(".ab-sw [data-pv]").forEach(a => a.addEventListener("click", e => {
       e.preventDefault(); const n = a.dataset.pv;
@@ -783,7 +801,7 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
 
   function bindPlayer(room, id) {
     const WM = window.WalkMusic; if (!WM) return;
-    view.querySelectorAll("[data-play]").forEach(b => b.addEventListener("click", () => WM.toggle(b.dataset.play)));
+    view.querySelectorAll("[data-play]").forEach(b => { b.addEventListener("click", () => WM.toggle(b.dataset.play)); if (b.classList.contains("alb-set")) b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); WM.toggle(b.dataset.play); } }); });
     view.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => { WM.play(b.dataset.pick); location.hash = "#/music/" + b.dataset.pick; }));
     const pv = view.querySelector("[data-prev]"), nx = view.querySelector("[data-next]");
     if (pv) pv.addEventListener("click", () => { WM.prev(); setTimeout(() => { const s = WM.state(); if (s.id) location.hash = "#/music/" + s.id; }, 50); });
@@ -797,6 +815,9 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
     }
     const paint = s => {
       view.querySelectorAll("[data-alb]").forEach(el => el.classList.toggle("spin", !!(s.playing && s.id === el.dataset.alb)));
+      lyrPaint(s);
+      view.querySelectorAll("[data-plt]").forEach(el => { el.textContent = s.playing && s.id === el.dataset.plt ? "멈춤" : "듣기"; });
+      view.querySelectorAll("[data-wave]").forEach(w => { if (s.id === w.dataset.wave && s.duration) w.style.setProperty("--p", (s.time / s.duration * 100).toFixed(2) + "%"); });
       view.querySelectorAll("[data-pl]").forEach(el => { const on = s.playing && s.id === el.dataset.pl; el.textContent = on ? "❚❚" : "▶"; const b = el.closest("button"); if (b && b.classList.contains("pp")) b.setAttribute("aria-label", on ? "일시정지" : "재생"); });
       if (seek && pageTrack && s.id === pageTrack.play) {
         if (!drag) seek.value = s.duration ? (s.time / s.duration) * 1000 : 0;
