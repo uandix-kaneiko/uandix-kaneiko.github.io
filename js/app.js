@@ -905,7 +905,12 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
     const onScroll = () => {
       const y = scrollY, open = document.body.classList.contains("menu-open") || top.classList.contains("open");
       const m = open ? mini : (mini ? y > 40 : y > 110);
-      if (m !== mini) { mini = m; document.body.classList.toggle("hdr-mini", mini); }
+      if (m !== mini) {
+        /* 머리글이 줄어든 만큼 아래에 빈자리를 남겨, 본문이 위로 당겨지며 화면이 흔들리지 않게 합니다 */
+        top.classList.add("hdr-measure"); const h0 = top.offsetHeight; mini = m; document.body.classList.toggle("hdr-mini", mini);
+        const h1 = top.offsetHeight; top.classList.remove("hdr-measure");
+        document.documentElement.style.setProperty("--hdr-gap", mini ? Math.max(0, h0 - h1) + "px" : "0px");
+      }
     };
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("hashchange", () => { requestAnimationFrame(onScroll); paint(); });

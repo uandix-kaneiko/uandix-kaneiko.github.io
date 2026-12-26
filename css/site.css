@@ -1527,3 +1527,8 @@ html:not([data-light=white]):not([data-light=dark]) .top{background:color-mix(in
 .bk2-sig{display:block;text-align:right}
 .bk2-sgn{width:clamp(96px,12vw,150px)}
 .sgn img,.hx .sgn img{background:none!important;object-fit:contain}
+
+/* 머리글이 작아져도 본문 위치는 그대로 (화면 흔들림 방지) */
+body.hdr-mini .top{margin-bottom:var(--hdr-gap,0px)}
+html{overflow-anchor:none}
+.top.hdr-measure,.top.hdr-measure *{transition:none!important}
