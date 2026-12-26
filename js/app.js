@@ -162,9 +162,9 @@
 <div class="hx hmain" id="enter">
 <section class="hm-brand" aria-label="SEASON RECORDS">
   <div class="hm-bt"><h1 data-noi18n>SEASON RECORDS</h1><p data-noi18n>Every season, a story.</p></div>
-  <div class="hm-book"><div class="bk" role="button" tabindex="0" aria-expanded="false" aria-label="SEASON RECORDS 작품집 펼치기">
-    <div class="bk-in"><div class="bk-page"><b>계절마다,<br>하나의 이야기.</b><span>걷는 길은 사진으로,<br>머문 순간은 문장으로,<br>남은 마음은 음악으로 기록합니다.</span><i data-noi18n>— Kan Eiko</i><a class="bk-more" href="#/about" tabindex="-1">작가의 방에서 더 읽기 →</a></div></div>
-    <div class="bk-cv"><div class="bk-front">${SIG}</div><div class="bk-back"><span data-noi18n>SEASON RECORDS</span></div></div>
+  <div class="hm-book"><div class="bk2" aria-label="SEASON RECORDS 작품집">
+    <div class="bk2-l"><div class="bk2-plate">${SIG}</div></div>
+    <div class="bk2-r"><div class="bk2-page"><b>계절마다,<br>하나의 이야기.</b><span>걷는 길은 사진으로,<br>머문 순간은 문장으로,<br>남은 마음은 음악으로 기록합니다.</span><i data-noi18n>— Kan Eiko</i><a class="bk2-more" href="#/about">작가의 방에서 더 읽기 →</a></div></div>
   </div><p class="bk-ed" data-noi18n>The Collector’s Edition · <span class="e-warm">Champagne Gold</span><span class="e-white">Ivory Linen</span><span class="e-dark">Matte Black</span></p></div>
 </section>
 

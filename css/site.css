@@ -1320,3 +1320,32 @@ html[data-light=dark] .bk-more{color:#d9c39a;border-color:rgba(217,195,154,.35)}
 .mag-toc .m{font-size:11px;line-height:1.6;color:var(--mute);text-align:right;white-space:nowrap}
 .mag-toc a:hover .b b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 @media (max-width:760px){.mag-lead{grid-template-columns:minmax(0,1fr)}.mag-toc{columns:1}.mag-toc a{grid-template-columns:28px minmax(0,1fr);padding:14px 0}.mag-toc .m{grid-column:2;text-align:left}.mag-toc .m br{display:none}.mag-toc .m{white-space:normal}}
+
+/* 작품집을 펼친 채로: 왼쪽 표지 그림(권두화) · 오른쪽 서문과 작가의 방 링크 */
+.hm-book{--pw:clamp(160px,20vw,272px);width:auto}
+.bk2{display:flex;position:relative;filter:drop-shadow(0 22px 26px rgba(37,36,32,.22))}
+.bk2-l,.bk2-r{position:relative;width:var(--pw);aspect-ratio:1;background:#F7F2E8}
+.bk2-l{border-radius:4px 0 0 4px;background:linear-gradient(270deg,rgba(0,0,0,.12),rgba(0,0,0,.03) 7%,transparent 14%),#F5EFE4;
+ box-shadow:-2px 2px 0 0 #fbf8f2,-3px 3px 0 0 rgba(81,67,56,.16),-5px 4px 0 0 #f6f2ea,-6px 5px 0 0 rgba(81,67,56,.13),-8px 6px 0 0 #f2ede4,-9px 7px 0 0 rgba(81,67,56,.11)}
+.bk2-r{border-radius:0 4px 4px 0;background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,.03) 7%,transparent 14%),#F7F2E8;
+ box-shadow:2px 2px 0 0 #fbf8f2,3px 3px 0 0 rgba(81,67,56,.16),5px 4px 0 0 #f6f2ea,6px 5px 0 0 rgba(81,67,56,.13),8px 6px 0 0 #f2ede4,9px 7px 0 0 rgba(81,67,56,.11)}
+.bk2-plate{position:absolute;inset:11% 13% 11% 11%}
+.bk2-plate .srg-print{position:absolute;inset:0;box-shadow:0 1px 2px rgba(0,0,0,.14),0 6px 10px -6px rgba(0,0,0,.2)!important;outline:none!important;transform:none!important}
+.bk2-plate .srg-print img{height:100%;object-fit:cover}
+.bk2-plate .srg-print::before{inset:4.4%!important;border-color:rgba(194,173,132,.6)!important}
+.bk2-page{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:6%;padding:11% 11% 11% 14%;font-family:"Gowun Batang",var(--serif);color:#252420;text-align:left}
+.bk2-page b{font-weight:400;font-size:max(14px,calc(var(--pw) * .074));line-height:1.45}
+.bk2-page span{font-size:max(11px,calc(var(--pw) * .047));line-height:1.85;color:#5f554b}
+.bk2-page i{font-family:"Cormorant Garamond",serif;font-size:max(12px,calc(var(--pw) * .05));color:#8a7d6e;align-self:flex-end}
+.bk2-more{align-self:flex-start;font-size:max(11.5px,calc(var(--pw) * .047));color:#8a5a3a;border-bottom:1px solid rgba(138,90,58,.4);padding-bottom:2px;text-decoration:none}
+.bk2-more:hover{color:#6d4329}
+html[data-light=white] .bk2-l{background:linear-gradient(270deg,rgba(0,0,0,.08),transparent 14%),#FAF8F4}
+html[data-light=white] .bk2-r{background:linear-gradient(90deg,rgba(0,0,0,.08),transparent 14%),#FBFAF6}
+html[data-light=white] .bk2{filter:drop-shadow(0 20px 24px rgba(0,0,0,.14))}
+html[data-light=dark] .bk2-l{background:linear-gradient(270deg,rgba(0,0,0,.4),transparent 14%),#201E1A;box-shadow:-2px 2px 0 0 #d9d1c3,-3px 3px 0 0 rgba(0,0,0,.5),-5px 4px 0 0 #cfc7b8,-6px 5px 0 0 rgba(0,0,0,.5),-8px 6px 0 0 #c6bdae,-9px 7px 0 0 rgba(0,0,0,.5)}
+html[data-light=dark] .bk2-r{background:linear-gradient(90deg,rgba(0,0,0,.4),transparent 14%),#22201C;box-shadow:2px 2px 0 0 #d9d1c3,3px 3px 0 0 rgba(0,0,0,.5),5px 4px 0 0 #cfc7b8,6px 5px 0 0 rgba(0,0,0,.5),8px 6px 0 0 #c6bdae,9px 7px 0 0 rgba(0,0,0,.5)}
+html[data-light=dark] .bk2{filter:drop-shadow(0 24px 30px rgba(0,0,0,.7))}
+html[data-light=dark] .bk2-page{color:#EAE4DC}html[data-light=dark] .bk2-page span{color:#b9b0a3}html[data-light=dark] .bk2-page i{color:#a39683}
+html[data-light=dark] .bk2-more{color:#d9c39a;border-color:rgba(217,195,154,.4)}
+@media (max-width:700px){.hm-book{--pw:min(44vw,185px)}.bk2-l,.bk2-r{aspect-ratio:4/5}.bk2-plate{inset:auto 12% auto 10%;top:50%;transform:translateY(-50%);aspect-ratio:1}.bk2-page{padding:12% 9% 12% 12%;gap:5%}}
+@media (min-width:701px){.hm-brand{gap:clamp(40px,6vw,96px)!important}}
