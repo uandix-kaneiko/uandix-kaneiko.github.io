@@ -1,5 +1,12 @@
 /* 영어 화면 문구 사전 (js/i18n.js 가 사용). 한국어 문장 그대로를 왼쪽에, 영어를 오른쪽에 적습니다. */
 window.I18N_DICT = {
+  "발자취": "Footprints",
+  "지금 걸려 있는 것": "Now on view",
+  "전시": "Exhibition", "기록": "Records", "길": "Trail", "작가": "Artist",
+  "걷는 길은 사진으로,": "The paths I walk, in photographs,",
+  "머문 순간은 문장으로,": "the moments I stay, in sentences,",
+  "남은 마음은 음악으로.": "what remains, in music.",
+  "아뜰리에 칸에이코 · Kan Eiko · SEASON RECORDS": "ATELIER KANEIKO · Kan Eiko · SEASON RECORDS",
   "이번 호의 글": "This issue's piece",
   "글 읽기 →": "Read →",
   "작가의 방에서 더 읽기 →": "Read more in the artist's room →",

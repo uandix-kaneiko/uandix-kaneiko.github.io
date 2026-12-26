@@ -521,7 +521,15 @@ ${D.site.making ? `<section class="band ab-note"><div class="wrap reveal">
     if ((m = h.match(/^#m-(.+)$/))) return "#/music/" + m[1];
     return h;
   }
+  function footNow() {
+    const box = document.querySelector("[data-ft-now]"); if (!box || box.dataset.done) return;
+    const ex = current(); if (!ex) return; const song = T(ex.song) || T(D.site.themeSong);
+    box.innerHTML = `<span class="ft-k">지금 걸려 있는 것</span><a href="#/exhibition">${esc(ex.label || "")} 「${esc(ex.title)}」</a>${song ? `<button type="button" class="ft-play" data-ft-song="${song.id}">타이틀곡 「${esc(song.title)}」 <b aria-hidden="true">▶</b></button>` : ""}`;
+    box.hidden = false; box.dataset.done = 1;
+    const bt = box.querySelector("[data-ft-song]"); if (bt) bt.onclick = () => window.WalkMusic && WalkMusic.toggle(bt.dataset.ftSong);
+  }
   function render() {
+    try { footNow(); } catch (e) {}
     // 검색용 페이지(/photo/작품id/ 같은 주소)로 들어오면 같은 방을 열고, 주소는 다시 #/ 방식으로 바꿉니다.
     if (!location.hash && location.pathname.replace(/\/+$/, "") !== "") {
       const ph = "#/" + location.pathname.replace(/^\/+|\/+$/g, "");
