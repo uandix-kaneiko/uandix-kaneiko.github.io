@@ -453,40 +453,36 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
     // 첫 화면: 세로 여덟 폭 (사진 id, 보이는 자리)
     const folds = [["dawn-ridge", "50% 40%"], ["taean-bent-pine", "50% 50%"], ["one-red-tree", "50% 60%"], ["forest-corridor", "50% 70%"], ["fog-windmill-cloudsea", "50% 60%"], ["city-shadows", "50% 65%"], ["birch-white-silence", "50% 45%"], ["birch-way-back", "50% 78%"]];
     document.title = "작가의 방 · ATELIER KANEIKO";
+    const PV = [["nature", "NATURE", "자연", "고요 속에서 발견하는 본질", "dawn-ridge", "바람이 멈춘 능선에서, 나는 비로소 내 숨소리를 들었다."], ["city", "CITY", "도시", "익숙한 풍경 속 낯선 순간", "city-shadows", "매일 지나던 길에도, 어느 저녁엔 처음 보는 빛이 걸려 있었다."], ["memory", "MEMORY", "기억", "시간이 지나도 남아 있는 것들", "forest-corridor", "사진을 넘기면, 잊은 줄 알았던 계절의 냄새가 먼저 돌아온다."], ["moment", "MOMENT", "순간", "다시는 돌아오지 않을 빛", "snow-sun-cloudsea", "셔터를 누르기 전의 한 호흡. 그 빛은 다시 오지 않는다."], ["journey", "JOURNEY", "여정", "길 위에서 만나는 또 다른 나", "birch-way-back", "길은 나를 데려가고, 돌아올 때의 나는 조금 다른 사람이 되어 있다."]];
+    const DESK = [["camera", "카메라", "걷다", "길 위에서 멈춘 순간을 붙잡는 눈", '<rect x="6" y="15" width="36" height="24" rx="3"/><path d="M16 15l3-5h10l3 5"/><circle cx="24" cy="27" r="7.5"/><circle cx="24" cy="27" r="3.2"/><path d="M35 20h3"/>'], ["note", "노트", "머물다", "머문 자리의 날씨와 마음을 적어 두는 곳", '<path d="M12 8h22a3 3 0 0 1 3 3v28a3 3 0 0 1-3 3H12z"/><path d="M12 8v34"/><path d="M8 14h6M8 22h6M8 30h6M8 38h6"/><path d="M19 17h12M19 23h12M19 29h8"/>'], ["pen", "만년필", "쓰다", "남은 마음을 문장과 노래로 옮기는 손", '<path d="M33 6l9 9-19 19-11 2 2-11z"/><path d="M28 11l9 9"/><path d="M14 34l-6 8"/><circle cx="20" cy="28" r="1.6"/>']];
     return `<section class="ab-hero"><div class="ab-folds">${folds.map(([id, pos]) => pic("strip-" + id, (P(id) || {}).title, { eager: true, style: `object-position:${pos}` })).join("")}</div><div class="ab-k-room">ROOM 05 · ABOUT</div><div class="wrap ab-ht"><div class="k">${esc(D.site.author)}</div><h1>BEYOND<br>THE EVERYDAY</h1><p>일상 너머,<br>나를 발견하는 시간</p></div></section>
 <section class="band ab-id"><div class="wrap ab-grid">
   <figure class="reveal">${pic("about-kaneiko", "자작나무숲에 선 작가 Kan Eiko", { style: "object-position:50% 72%" })}<figcaption>인제 자작나무숲, 2026년 12월</figcaption></figure>
   <div class="reveal"><div class="k">ABOUT ME — MY IDENTITY</div><i class="ab-rule"></i><p class="ab-tags">직장인. 여행자. 기록자.</p>
-    <div class="ab-body ab-poem"><p>주말이면 익숙한 일상 너머에서<br>세상의 새로운 풍경을 만나고,<br>그 안에서 나만의 시간을 발견한다.</p><p>걷다가 멈춘 자리에서 만난 순간을<br>사진과 글, 그리고 노래로 남긴다.</p></div><p class="ab-credit" data-noi18n><i></i><b>Kan Eiko</b><span>Ham Youngho</span></p></div>
+    <div class="ab-body ab-poem"><p>주말이면 익숙한 일상 너머에서<br>세상의 새로운 풍경을 만나고,<br>그 안에서 나만의 시간을 발견한다.</p><p>걷다가 멈춘 자리에서 만난 순간을<br>사진과 글, 그리고 노래로 남긴다.</p></div><p class="ab-credit" data-noi18n><i></i><b>Kan Eiko</b></p></div>
 </div></section>
+<section class="ab-desk" aria-label="작가의 책상"><div class="wrap reveal"><div class="ab-desk-k"><span>작가의 책상 위</span><i></i><span data-noi18n>ON THE DESK</span></div><ul>${DESK.map(([k, n, v, c, svg]) => `<li><svg viewBox="0 0 48 48" aria-hidden="true">${svg}</svg><b>${n}<em>${v}</em></b><small>${c}</small></li>`).join("")}</ul></div></section>
 <section class="band ab-ph"><div class="wrap reveal"><div class="k">MY PHILOSOPHY</div><i class="ab-rule c"></i><h2 class="ab-h2">기록하는 삶에 대하여</h2>
   <div class="ab-body ab-poem"><p>사진은 나에게 기술이나 성취가 아닌<br>삶의 순간을 기억하는 방법이다.</p><p>자연의 고요함과 도시의 오래된 흔적,<br>평범한 일상 속 작은 아름다움까지.</p><p>내가 걸었던 길과 그곳에서 느꼈던 감정을<br>사진이라는 언어로 남기고 싶다.</p></div>
   <p class="ab-quote">잘 찍은 사진이 아니라,<br>오래 기억하고 싶은 순간을 남긴다.<span data-noi18n>Not the well-taken shot, but the moment worth remembering.</span></p>
 </div></section>
-<section class="band ab-five"><div class="wrap reveal"><div class="k" data-noi18n>FIVE PERSPECTIVES</div><h2 class="ab-h2">세상을 바라보는 다섯 가지 시선</h2>
-  <ol class="ab-toc">${[["nature", "NATURE", "자연", "고요 속에서 발견하는 본질"], ["city", "CITY", "도시", "익숙한 풍경 속 낯선 순간"], ["memory", "MEMORY", "기억", "시간이 지나도 남아 있는 것들"], ["moment", "MOMENT", "순간", "다시는 돌아오지 않을 빛"], ["journey", "JOURNEY", "여정", "길 위에서 만나는 또 다른 나"]].map(([id, en, ko, d], i) => `<li><a href="#/photo/${id}"><span class="tn" data-noi18n>0${i + 1}</span><span class="tt"><b data-noi18n>${en}</b><em>${ko}</em></span><span class="td">${d}</span><i aria-hidden="true">→</i></a></li>`).join("")}</ol>
-</div></section>
-${D.site.label ? `<section class="srg" aria-label="SEASON RECORDS"><div class="wrap">
-  <div class="srg-head reveal"><h2 data-noi18n>${esc(D.site.label.name)}</h2><p data-noi18n>Every season, a story.</p></div>
-  <div class="srg-body">
-    <figure class="srg-art reveal">${SIG}
-      <figcaption class="srg-cap"><span>걷고, 머물고, 쓰다</span><i data-noi18n>Kan Eiko · 2026</i></figcaption></figure>
-    <div class="srg-txt reveal">
-      <p class="lead">계절마다, 하나의 이야기.</p>
-      <p class="verse">걷는 길은 <b>사진</b>으로,<br>머문 순간은 <b>문장</b>으로,<br>남은 마음은 <b>음악</b>으로 기록합니다.</p>
-      <div class="srg-rule"></div>
-      <dl class="srg-mean">${D.site.label.meaning.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
-      <ul class="srg-seasons">${D.site.label.seasons.map(([s, n, c]) => `<li><i style="background:${esc(c)}" aria-hidden="true"></i><b>${esc(s)}</b>${esc(n)}</li>`).join("")}</ul>
-      <a class="srg-go" href="#/music">SEASON RECORDS의 노래 ${D.music.tracks.filter(t => t.status !== "hidden").length}곡 듣기 →</a>
-    </div>
-  </div>
-</div></section>` : ""}
 ${D.site.making ? `<section class="band ab-note"><div class="wrap reveal">
   <div class="k" data-noi18n>ARTIST'S NOTE</div><h2 class="ab-h2">${esc(D.site.making.title)}</h2>
   ${D.site.making.paras.map(p => `<p>${esc(p)}</p>`).join("")}
   <p class="ab-book"><span>첫 연작 산문시집</span> <a href="#/literature">${esc(a.book.title)}</a></p>
-  <p class="ab-signed" data-noi18n><b>Kan Eiko</b><span>Ham Youngho · 2026</span></p>
-</div></section>` : ""}`;
+  <p class="ab-signed" data-noi18n><b>Kan Eiko</b><span>2026, 겨울 · 작가의 방에서</span></p>
+</div></section>` : ""}
+<section class="band ab-five"><div class="wrap reveal"><h2 class="ab-sh"><span data-noi18n>FIVE PERSPECTIVES</span> · <b>세상을 바라보는 다섯 가지 시선</b></h2>
+  <div class="ab-cards">${PV.map(([id, en, ko, d, ph]) => { const P1 = P(ph) || {}; return `<a class="ab-card" href="#/photo/${id}"><span class="ab-card-ph">${pic(P1.file, P1.title, { thumb: true })}</span><span class="ab-card-t"><b><span data-noi18n>${en}</span> <i>/</i> ${ko}</b><small>${d}</small></span><em aria-hidden="true">→</em></a>`; }).join("")}</div>
+</div></section>
+${D.site.label ? `<section class="band ab-sr" aria-label="SEASON RECORDS"><div class="wrap reveal">
+  <h2 class="ab-sh"><span data-noi18n>${esc(D.site.label.name)}</span> · <i data-noi18n>Every season, a story.</i></h2>
+  <div class="ab-sr-c"><figure class="ab-sr-art">${SIG}</figure>
+    <p class="ab-sr-lead">계절마다, 하나의 이야기.</p>
+    <ul class="ab-sr-s">${D.site.label.seasons.map(([ko, n, c, m]) => { const e = D.exhibitions.find(x => x.season === ko); const href = e ? (e.status === "current" ? "#/exhibition" : "#/exhibition/" + e.id) : ""; return `<li style="--c:${esc(c)}">${href ? `<a href="${href}" title="${esc(e.title)}">${esc(ko)}</a>` : `<span title="준비 중인 계절">${esc(ko)}</span>`}</li>`; }).join("")}</ul>
+    <a class="ab-sr-go" href="#/music">SEASON RECORDS 노래 ${D.music.tracks.filter(t => t.status !== "hidden").length}곡 듣기 →</a></div>
+</div></section>` : ""}
+`;
   }
 
   /* ── 8. 지난 전시 ── */
@@ -752,6 +748,11 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
 
   /* ── 그린 뒤 연결 ── */
   function after(room, id) {
+    view.querySelectorAll(".ab-sw [data-pv]").forEach(a => a.addEventListener("click", e => {
+      e.preventDefault(); const n = a.dataset.pv;
+      view.querySelectorAll(".ab-sw [data-pv]").forEach(x => x.setAttribute("aria-pressed", x === a ? "true" : "false"));
+      view.querySelectorAll("[data-pvi]").forEach(f => { const on = f.dataset.pvi === n; f.hidden = !on; f.classList.toggle("on", on); });
+    }));
     const bk = view.querySelector(".bk");
     if (bk) { const tg = () => { const o = !bk.classList.contains("open"); bk.classList.toggle("open", o); bk.setAttribute("aria-expanded", o ? "true" : "false"); bk.setAttribute("aria-label", o ? "SEASON RECORDS 작품집 닫기" : "SEASON RECORDS 작품집 펼치기"); };
       bk.addEventListener("click", e => { if (e.target.closest("a")) return; tg(); }); const mr = bk.querySelector(".bk-more"); new MutationObserver(() => mr && mr.setAttribute("tabindex", bk.classList.contains("open") ? "0" : "-1")).observe(bk, { attributes: true, attributeFilter: ["class"] }); bk.addEventListener("keydown", e => { if (e.target.closest("a")) return; if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tg(); } }); }
