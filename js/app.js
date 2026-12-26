@@ -78,6 +78,7 @@
   ];
   const VIEW = id => VIEWS.find(v => v[0] === id);
   /* SEASON RECORDS 시그니처: 빛의 온도마다 다른 판 (노을 · 한낮 · 밤) */
+  const SIGN = c => `<span class="sgn ${c || ""}"><img class="sgn-d" src="brand/sign-kan-eiko.png" alt="Kan Eiko 서명" loading="lazy"><img class="sgn-l" src="brand/sign-kan-eiko-light.png" alt="" aria-hidden="true" loading="lazy"></span>`;
   const SIG = `<div class="srg-print"><img class="sg-warm" src="brand/logo-square-walker.jpg" alt="걷고, 머물고, 쓰다 · SEASON RECORDS 시그니처"><img class="sg-white" src="brand/logo-square-walker-white.jpg" alt="" aria-hidden="true" loading="lazy"><img class="sg-dark" src="brand/logo-square-walker-dark.jpg" alt="" aria-hidden="true" loading="lazy"></div>`;
   const viewChips = cur => `<div class="chip-group view-group"><div class="cg-k">다섯 가지 시선</div><nav class="chips" aria-label="시선별로 보기"><a class="chip${cur ? "" : " on"}" href="#/photo">전체</a>${VIEWS.map(v => `<a class="chip${cur === v[0] ? " on" : ""}" href="#/photo/${v[0]}">${v[1]}</a>`).join("")}</nav></div>`;
   const viewCards = cur => `<div class="vcards" role="list">${VIEWS.map(v => { const n = D.photos.photos.filter(p => p.view === v[0]).length; return `<a role="listitem" class="vcard${cur === v[0] ? " on" : ""}" href="#/photo/${v[0]}">${pic(v[4], v[2], { thumb: true })}<span class="vc-in"><b data-noi18n>${v[1]}</b><span>${v[2]}</span><em>${n}점</em></span></a>`; }).join("")}</div>`;
@@ -170,7 +171,7 @@
   <div class="hm-bt"><h1 data-noi18n>SEASON RECORDS</h1><p data-noi18n>Every season, a story.</p></div>
   <div class="hm-book"><div class="bk2" aria-label="SEASON RECORDS 작품집">
     <div class="bk2-l"><div class="bk2-plate">${SIG}</div></div>
-    <div class="bk2-r"><div class="bk2-page"><b>계절마다,<br>하나의 이야기.</b><span>걷는 길은 사진으로,<br>머문 순간은 문장으로,<br>남은 마음은 음악으로 기록합니다.</span><i data-noi18n>— Kan Eiko</i><a class="bk2-more" href="#/about">작가의 방에서 더 읽기 →</a></div></div>
+    <div class="bk2-r"><div class="bk2-page"><b>계절마다,<br>하나의 이야기.</b><span>걷는 길은 사진으로,<br>머문 순간은 문장으로,<br>남은 마음은 음악으로 기록합니다.</span><i class="bk2-sig" data-noi18n>${SIGN("bk2-sgn")}</i><a class="bk2-more" href="#/about">작가의 방에서 더 읽기 →</a></div></div>
   </div><p class="bk-ed" data-noi18n>The Collector’s Edition · <span class="e-warm">Champagne Gold</span><span class="e-white">Ivory Linen</span><span class="e-dark">Matte Black</span></p></div>
 </section>
 
@@ -475,7 +476,7 @@ ${D.site.making ? `<section class="band ab-note"><div class="wrap reveal ab-ns">
   <div class="k" data-noi18n>ARTIST'S NOTE</div><h2 class="ab-h2">${esc(D.site.making.title)}</h2>
   ${D.site.making.paras.map(p => `<p>${esc(p)}</p>`).join("")}
   <p class="ab-book"><span>첫 연작 산문시집</span> <a href="#/literature">${esc(a.book.title)}</a></p>
-  <p class="ab-signed" data-noi18n><b>Kan Eiko<em class="ab-real">(Ham Youngho)</em></b><span>2026, 겨울 · 작가의 방에서</span></p>
+  <p class="ab-signed" data-noi18n><b class="ab-sigrow">${SIGN("ab-sgn")}<em class="ab-real">(Ham Youngho)</em></b><span>2026, 겨울 · 작가의 방에서</span></p>
 </div>${D.site.label ? `<div class="ab-ns-r ab-sr" aria-label="SEASON RECORDS">
   <h2 class="ab-sh"><span data-noi18n>${esc(D.site.label.name)}</span> · <i data-noi18n>Every season, a story.</i></h2>
   <div class="ab-sr-c"><figure class="ab-sr-art">${SIG}</figure>

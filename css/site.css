@@ -1514,3 +1514,16 @@ html:not([data-light=white]):not([data-light=dark]) .top{background:color-mix(in
 .ab-ns-r .ab-sr-lead{margin-top:30px}
 @media (min-width:900px){.ab-ns-r .ab-sh{font-size:14px}}
 .ab-real{font-style:italic;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:17px;letter-spacing:.04em;color:var(--mute);margin-left:10px}
+
+/* 손서명 이미지 (2026.12) */
+.sgn{display:inline-block;line-height:0}
+.sgn img{width:100%;height:auto;display:block}
+.sgn .sgn-l{display:none}
+[data-light=dark] .sgn .sgn-d{display:none}
+[data-light=dark] .sgn .sgn-l{display:block}
+.ab-sigrow{display:flex;align-items:flex-end;gap:6px}
+.ab-sgn{width:clamp(170px,22vw,230px)}
+.ab-sigrow .ab-real{margin:0 0 6px}
+.bk2-sig{display:block;text-align:right}
+.bk2-sgn{width:clamp(96px,12vw,150px)}
+.sgn img,.hx .sgn img{background:none!important;object-fit:contain}
