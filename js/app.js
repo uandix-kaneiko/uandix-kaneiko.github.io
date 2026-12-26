@@ -162,7 +162,10 @@
 <div class="hx hmain" id="enter">
 <section class="hm-brand" aria-label="SEASON RECORDS">
   <div class="hm-bt"><h1 data-noi18n>SEASON RECORDS</h1><p data-noi18n>Every season, a story.</p></div>
-  <a class="hm-sig" href="#/about" aria-label="작가의 방에서 SEASON RECORDS 보기">${SIG}</a>
+  <div class="hm-book"><div class="bk" role="button" tabindex="0" aria-expanded="false" aria-label="SEASON RECORDS 작품집 펼치기">
+    <div class="bk-in"><div class="bk-page"><b>계절마다,<br>하나의 이야기.</b><span>걷는 길은 사진으로,<br>머문 순간은 문장으로,<br>남은 마음은 음악으로 기록합니다.</span><i data-noi18n>— Kan Eiko</i></div></div>
+    <div class="bk-cv"><div class="bk-front">${SIG}</div><div class="bk-back"><span data-noi18n>SEASON RECORDS</span></div></div>
+  </div><p class="bk-ed" data-noi18n>The Collector’s Edition · <span class="e-warm">Champagne Gold</span><span class="e-white">Ivory Linen</span><span class="e-dark">Matte Black</span></p></div>
 </section>
 
 <section class="hm-ex">
@@ -735,6 +738,9 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
 
   /* ── 그린 뒤 연결 ── */
   function after(room, id) {
+    const bk = view.querySelector(".bk");
+    if (bk) { const tg = () => { const o = !bk.classList.contains("open"); bk.classList.toggle("open", o); bk.setAttribute("aria-expanded", o ? "true" : "false"); bk.setAttribute("aria-label", o ? "SEASON RECORDS 작품집 닫기" : "SEASON RECORDS 작품집 펼치기"); };
+      bk.addEventListener("click", tg); bk.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tg(); } }); }
     const gate = view.querySelector(".gate");
     if (gate) {
       const done = () => { try { sessionStorage.setItem("ak-gate", "1"); } catch (e) {} };
