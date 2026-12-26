@@ -168,7 +168,7 @@
 <section class="hm-ex">
   <div class="hm-k"><span>이번 전시</span><i></i><span data-noi18n>NOW ON VIEW</span></div>
   <div class="hx-hero hm-hero">
-    <figure>${pic(hero.file, hero.title + " · " + hero.place, { eager: true })}<figcaption><span>${esc(hero.title)} · ${esc((hero.place || "").replace("대관령 ", ""))}</span><span>${dot(hero.date)}</span></figcaption></figure>
+    <figure>${pic(hero.file, hero.title + " · " + hero.place, { eager: true })}<figcaption class="cap2"><span class="c-t"><b>${esc(hero.title)}</b>${hero.en ? `<i data-noi18n>${esc(hero.en)}</i>` : ""}</span><span class="c-m">${esc(hero.place || "")} · ${String(hero.date || "").replace(/-/g, ".")}</span></figcaption></figure>
     <div class="hx-in">
       <div class="hx-eb hx-dash">${esc(ex.label)} 기획전</div>
       <h2 class="hm-title">${esc(ex.title)}</h2>

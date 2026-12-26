@@ -1198,3 +1198,51 @@ html[data-light=dark] .hm-four b{color:color-mix(in srgb,var(--c) 55%,#EAE4DC)}
 @media (max-width:700px){body:not(.hdr-mini) .wm-slot{flex:0 0 auto;margin-left:auto}body:not(.hdr-mini) .brand{flex:1 1 auto}}
 @media (max-width:700px){body:not(.hdr-mini) .top:has(.wm-dock.wm-on) .brand b{font-size:11.5px;letter-spacing:.06em}body:not(.hdr-mini) .top:has(.wm-dock.wm-on) .brand .bt small{letter-spacing:.2em}body:not(.hdr-mini) .top:has(.wm-dock.wm-on) .light button{min-width:26px;padding:0 4px}body:not(.hdr-mini) .top:has(.wm-dock.wm-on) .bar{gap:0 6px}}
 @media (max-width:380px){body:not(.hdr-mini) .top:has(.wm-dock.wm-on) .brand b{font-size:10.5px;letter-spacing:.03em}body:not(.hdr-mini) .top:has(.wm-dock.wm-on) .brand .mark{width:28px}}
+
+/* ── 최종 디테일 (2026-12-26) ── */
+/* ⑥ 팔레트: Warm Ivory · Natural Linen · Soft Taupe · Dark Walnut · Matte Charcoal */
+html:not([data-light=white]):not([data-light=dark]){--bg:#F3F0E8;--paper:#F8F6F0;--ink:#252420;--mute:#6B6156;--line:rgba(81,67,56,.14);--brass:#C2AD84;--walnut:#514338;--linen:#E4DED2;--taupe:#A39683}
+[data-light="white"]{--walnut:#514338;--linen:#ECE8E0;--taupe:#A39683;--line:rgba(37,36,32,.10)}
+[data-light="dark"]{--paper:#252420;--walnut:#3d3229;--linen:#2c2a26;--taupe:#8d8273;--frame:#252420}
+.hm-brand,.srg{background:var(--linen)}
+html[data-light=white] .hm-brand,html[data-light=white] .srg{background:#F2EFE9}
+html[data-light=dark] .hm-brand,html[data-light=dark] .srg{background:#0D0C0B}
+/* ① 머리글 */
+.menu span{width:17px!important;height:12px!important}
+.top{border-bottom:1px solid color-mix(in srgb,var(--taupe) 32%,transparent)!important}
+html[data-light=dark] .top{border-bottom-color:rgba(234,228,220,.08)!important}
+.top .bar{align-items:center}
+.light{align-items:center}
+/* ② SEASON RECORDS: 작품 10% 크게, 여백은 줄여 높이 유지 */
+.hm-sig{width:clamp(165px,24vw,308px)}
+.hm-brand{padding-top:clamp(24px,4.4vw,56px);padding-bottom:clamp(24px,4.4vw,56px)}
+@media (max-width:700px){.hm-sig{width:min(45vw,198px)}.hm-brand{gap:10px;padding:14px var(--hm-pad) 18px}}
+.srg-print::before{border-color:rgba(194,173,132,.62)!important;inset:4.4%}
+.srg-print{box-shadow:0 1px 2px rgba(37,36,32,.07),0 16px 22px -14px rgba(37,36,32,.22),0 34px 48px -30px rgba(37,36,32,.20)!important}
+html[data-light=white] .srg-print{box-shadow:0 1px 2px rgba(0,0,0,.05),0 16px 24px -16px rgba(0,0,0,.16),0 34px 48px -32px rgba(0,0,0,.14)!important}
+html[data-light=dark] .srg-print{box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 40px rgba(255,236,205,.06),0 26px 50px -26px rgba(0,0,0,.9)!important}
+/* ③ 대표 액자: 얇은 월넛 · 넓은 아이보리 매트 · 무광 · 그림자 최소 */
+.hx-hero figure{--fr:var(--walnut)!important;--mat:#F3F0E8!important}
+html[data-light=white] .hx-hero figure{--fr:#514338!important;--mat:#FAF8F5!important}
+html[data-light=dark] .hx-hero figure{--fr:#3d3229!important;--mat:#E4DED2!important}
+.hx-hero figure>:first-child{border-width:clamp(4px,.55vw,7px)!important;padding:clamp(20px,4.4vw,58px)!important;box-shadow:inset 0 0 0 1px rgba(37,36,32,.05),0 1px 2px rgba(37,36,32,.10),0 10px 18px -14px rgba(37,36,32,.28)!important}
+html[data-light=dark] .hx-hero figure>:first-child{outline:none!important;box-shadow:0 1px 2px rgba(0,0,0,.5),0 12px 22px -14px rgba(0,0,0,.7)!important}
+html[data-light=dark] .hx-hero figure::after{opacity:.7}
+@media (max-width:700px){.hx-hero figure>:first-child{border-width:3.5px!important;padding:15px!important}}
+/* ④ 작품 캡션: 액자 아래 갤러리 설명 */
+.hx-hero figcaption.cap2{width:auto!important;max-width:none!important;margin:16px 0 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;display:flex!important;justify-content:space-between;align-items:flex-end;gap:16px;font-family:var(--serif)}
+.cap2 .c-t{display:flex;flex-direction:column;gap:2px}
+.cap2 .c-t b{font-family:"Gowun Batang",var(--serif);font-weight:400;font-size:15px;color:var(--ink);letter-spacing:.01em}
+.cap2 .c-t i{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:14px;color:var(--mute)}
+.cap2 .c-m{font-size:11.5px;letter-spacing:.06em;color:var(--mute);white-space:nowrap;text-align:right}
+@media (max-width:420px){.cap2 .c-m{font-size:11px}.cap2 .c-t b{font-size:14.5px}}
+/* ⑤ 탭바: 10~15% 낮게, 무광 반투명, 그림자 없이 (누르는 영역은 그대로) */
+@media (max-width:700px),(max-width:1180px) and (orientation:portrait){
+ .tabbar{padding:2px!important;border-radius:20px!important;background:color-mix(in srgb,var(--paper) 70%,transparent)!important;backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1);box-shadow:none!important;border:1px solid color-mix(in srgb,var(--taupe) 28%,transparent)!important;bottom:calc(14px + env(safe-area-inset-bottom))!important}
+ .tabbar a{position:relative;padding:3px 0 2px!important;gap:0!important;font-size:10px!important;line-height:1.25}
+ .tabbar a::before{content:"";position:absolute;inset:-5px 0}
+ .tabbar svg{width:17px!important;height:17px!important}
+ .tabbar a.on{background:color-mix(in srgb,var(--ink) 6%,transparent)!important;border-radius:16px!important}
+ html[data-light=dark] .tabbar{border-color:rgba(234,228,220,.12)!important}
+ html[data-light=dark] .tabbar a.on{background:rgba(234,228,220,.07)!important}
+}
