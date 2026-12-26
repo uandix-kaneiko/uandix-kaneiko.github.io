@@ -152,7 +152,7 @@
     const dur = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "";
     const img = (id, alt, o) => { const p = P(id); return pic(p ? p.file : id, alt || (p && p.title) || "", o); };
     document.title = "ATELIER KANEIKO 아뜰리에 칸에이코 · 걷고, 머물고, 쓰다";
-    const prev = (ex.parts || []).map(id => by(D.photos.parts, id)).filter(Boolean).map(pt => [pt, P(pt.face) || photos.find(p => p.part === pt.id)]).filter(x => x[1]).slice(0, 3);
+    const prev = (ex.parts || []).map(id => by(D.photos.parts, id)).filter(Boolean).map(pt => [pt, P(pt.face) || photos.find(p => p.part === pt.id)]).filter(x => x[1]).slice(0, 4);
     const walks = D.walks.slice(0, 5);
     const exOf = se => D.exhibitions.find(e => e.season === se);
     const rooms = [["SPRING", "봄", "#8FA486"], ["SUMMER", "여름", "#3D6A8A"], ["AUTUMN", "가을", "#C8714E"], ["WINTER", "겨울", "#8C857D"]];

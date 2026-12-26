@@ -1055,7 +1055,7 @@ html[data-light=dark] .hm-brand{background:#12100e;--sr-sh:rgba(0,0,0,.7)}
 .hm-hero{min-height:0!important;padding:0!important}
 .hm-title{font-size:clamp(40px,6vw,78px);line-height:1.15;margin:14px 0 6px;font-weight:400;letter-spacing:.01em}
 .hm-swipe{display:grid;gap:clamp(12px,1.8vw,22px);margin-top:clamp(26px,3.6vw,44px)}
-.hm-prev{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hm-prev{grid-template-columns:repeat(4,minmax(0,1fr))}
 .hm-walks{grid-template-columns:repeat(5,minmax(0,1fr))}
 .hm-swipe a{color:inherit;text-decoration:none;display:block;min-width:0}
 .hm-swipe img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
