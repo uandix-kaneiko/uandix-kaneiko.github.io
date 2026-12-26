@@ -171,30 +171,97 @@
 .wm-dock .wm-panel{position:fixed;bottom:auto;right:auto;left:12px;top:120px;color:#ece5db;max-height:calc(100svh - 140px);overflow:auto;overscroll-behavior:contain}
 .wm-dock .wm-panel .wm-art{display:none}
 .wm-dock .wm-open .wm-panel,.wm-dock.wm-open .wm-panel{animation:wmd .22s ease-out}
-@keyframes wmd{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}`;
+@keyframes wmd{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* ── 전시 사운드트랙 카드 (2026.12) ── */
+.wm{--wm-bg:var(--paper,#f7f2ea);--wm-ink:var(--ink,#2a211a);--wm-mute:var(--mute,#6f6255);--wm-line:var(--line,rgba(42,33,26,.16));--wm-on:#6b5646;--wm-off:rgba(107,86,70,.28);--wm-arm:#a8916a;--wm-arm2:#cdbb98;--wm-lab:#efe6d6;--wm-vin:#1d1a18}
+[data-light=white] .wm{--wm-on:#2b2622;--wm-off:rgba(43,38,34,.2);--wm-lab:#f4f1ec}
+[data-light=dark] .wm{--wm-on:#d6c2a2;--wm-off:rgba(214,194,162,.24);--wm-arm:#b9a27a;--wm-arm2:#5b5245;--wm-lab:#d9ccb6;--wm-vin:#0b0a09}
+.wm .wm-panel,.wm-dock .wm-panel{width:min(460px,calc(100vw - 24px));padding:22px 22px 16px;border-radius:20px;background:var(--wm-bg);color:var(--wm-ink);border:1px solid var(--wm-line);box-shadow:0 0 0 5px color-mix(in srgb,var(--wm-bg) 70%,transparent),0 22px 48px rgba(30,22,16,.22)}
+.wm-panel .wm-art{display:none!important}
+.wm-hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.wm-mk{position:relative;width:50px;aspect-ratio:280/122;flex:none}.wm-mk i,.wm-mk img{position:absolute;inset:0;width:100%;height:100%}.wm-mk i{background:var(--wm-ink);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;opacity:.85}.wm-mk img{object-fit:contain}
+.wm-hd-t{min-width:0}
+.wm-panel .wm-k{font:500 11px/1.4 "Cormorant Garamond",Georgia,serif;letter-spacing:.16em;color:var(--wm-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wm-panel .wm-k span{color:var(--wm-mute);margin:0 3px}
+.wm-panel .wm-t{margin:3px 0 0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.wm-panel .wm-t b{font:400 18px/1.3 "Gowun Batang","Noto Serif KR",serif}
+.wm-panel .wm-t i{font:italic 400 14px "Cormorant Garamond",Georgia,serif;color:var(--wm-mute)}
+.wm-wave{position:relative;height:60px;margin:14px 0 4px}
+.wm-wave svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--wm-off)}
+.wm-wv-on{position:absolute;inset:0;clip-path:inset(0 100% 0 0)}
+.wm-wv-on svg{fill:var(--wm-on)}
+.wm-head{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--wm-on);box-shadow:0 0 0 3px var(--wm-bg);left:0;pointer-events:none}
+.wm .wm-wave input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.wm-tm{display:flex;justify-content:space-between;font:400 13px "Cormorant Garamond",Georgia,serif;color:var(--wm-mute);font-variant-numeric:tabular-nums}
+.wm-panel .wm-ctl{display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,26px);margin:10px 0 6px}
+.wm .wm-ctl .wm-sk{width:50px;height:50px;border:1px solid var(--wm-line);border-radius:50%;color:var(--wm-ink)}
+.wm-sk svg{width:19px;height:19px}
+.wm-vinyl{position:relative;width:96px;height:96px}
+.wm .wm-disc,.wm .wm-ctl .wm-pp.wm-disc{position:relative;width:96px;height:96px;border-radius:50%;background:none;color:var(--wm-vin);border:0;isolation:isolate;box-shadow:0 8px 18px rgba(20,14,10,.28)}
+.wm-disc::before,.wm-mini::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:-2;background:conic-gradient(from 20deg,rgba(255,255,255,.0),rgba(255,255,255,.13) 8%,rgba(255,255,255,0) 18%,rgba(255,255,255,0) 50%,rgba(255,255,255,.1) 58%,rgba(255,255,255,0) 68%),repeating-radial-gradient(circle,var(--wm-vin) 0 1.4px,#2b2724 1.6px 2.4px),var(--wm-vin)}
+.wm-disc::after,.wm-mini::after{content:"";position:absolute;inset:31%;border-radius:50%;z-index:-1;background:var(--wm-lab);box-shadow:inset 0 0 0 2px rgba(0,0,0,.08)}
+.wm-disc svg{width:24px;height:24px;position:relative}
+.wm-on .wm-disc::before,.wm-on .wm-mini::before{animation:wmspin 3.6s linear infinite}
+@keyframes wmspin{to{transform:rotate(360deg)}}
+.wm-arm{position:absolute;right:-22px;top:-12px;width:36px;height:72px;transform-origin:73% 10%;transform:rotate(-14deg);transition:transform .7s ease;pointer-events:none}
+.wm-on .wm-arm{transform:rotate(4deg)}
+.wm-vol{justify-content:center;margin:2px 0 0}
+.wm-vol .wm-time{min-width:0;font-size:12px}
+.wm .wm-vol input[type=range]{flex:0 1 170px;accent-color:var(--wm-on)}
+.wm-say{text-align:center;margin:12px 0 4px;font:400 17px/1.5 "Gowun Batang","Noto Serif KR",serif;color:var(--wm-ink)}
+.wm-say small{display:block;font:400 12px/1.5 inherit;font-family:inherit;color:var(--wm-mute);margin-top:3px}
+.wm-say small i{font-family:"Cormorant Garamond",Georgia,serif;font-size:13px}
+.wm-panel .wm-pl{border-top-color:var(--wm-line)}
+.wm-panel .wm-pl-k,.wm-panel .wm-pl small{color:var(--wm-mute)}
+.wm .wm-panel .wm-pl button:hover{background:color-mix(in srgb,var(--wm-on) 8%,transparent)}
+.wm .wm-panel .wm-pl button[aria-current=true]{background:color-mix(in srgb,var(--wm-on) 13%,transparent);color:var(--wm-ink)}
+.wm-panel .wm-pl em{color:var(--wm-on);border-color:color-mix(in srgb,var(--wm-on) 45%,transparent)}
+.wm-panel .wm-room{color:var(--wm-on);border-color:var(--wm-line)}
+.wm-panel .wm-list{color:var(--wm-mute)}
+/* 머리글 작은 LP */
+.wm .wm-bar .wm-pp.wm-mini,.wm-dock .wm-bar .wm-pp.wm-mini{position:relative;isolation:isolate;background:none;color:var(--wm-vin)}
+.wm-mini svg{width:11px;height:11px;position:relative}
+.wm-mini::after{inset:30%}
+.wm-say small i{display:inline}.wm-say small .sep{}
+@media (max-width:420px){.wm-panel .wm-k{font-size:10px;letter-spacing:.11em}.wm-say small i{display:block}.wm-dt{display:none}.wm .wm-panel,.wm-dock .wm-panel{padding:18px 16px 12px}.wm-vinyl,.wm .wm-disc,.wm .wm-ctl .wm-pp.wm-disc{width:84px;height:84px}.wm .wm-ctl .wm-sk{width:44px;height:44px}.wm-mk{width:38px}.wm-panel .wm-t b{font-size:16.5px}.wm-say{font-size:15.5px}}
+@media (prefers-reduced-motion:reduce){.wm-on .wm-disc::before,.wm-on .wm-mini::before{animation:none}}`;
   document.head.appendChild(css);
   const el = document.createElement("div");
   el.className = "wm";
   el.innerHTML = `
 <div class="wm-panel" role="dialog" aria-label="음악 재생기">
   <img class="wm-art" data-r="art" alt="">
-  <div class="wm-k">MUSIC · 계절의 음악</div>
-  <div class="wm-t" data-r="t">—</div>
-  <div class="wm-row"><span class="wm-time" data-r="c">0:00</span><input type="range" data-r="s" min="0" max="100" step="0.1" value="0" aria-label="재생 위치"><span class="wm-time" data-r="d" style="text-align:right">0:00</span></div>
-  <div class="wm-ctl"><button type="button" data-r="prev" aria-label="이전 곡"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M7 5v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18 6L9.5 12 18 18z" fill="currentColor"/></svg></button><button type="button" class="wm-pp" data-r="pp2" aria-label="재생">▶</button><button type="button" data-r="next" aria-label="다음 곡"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M17 5v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 6l8.5 6L6 18z" fill="currentColor"/></svg></button></div>
-  <div class="wm-row" data-r="volrow"></div>
+  <div class="wm-hd"><span class="wm-mk" aria-hidden="true"><i style="-webkit-mask-image:url(${HOME}brand/mark2-sm-lines.png);mask-image:url(${HOME}brand/mark2-sm-lines.png)"></i><img src="${HOME}brand/mark2-sm-sun.png" alt=""></span><div class="wm-hd-t"><div class="wm-k">ATELIER KANEIKO <span>·</span> EXHIBITION SOUNDTRACK</div><div class="wm-t"><b data-r="t">—</b><i data-r="en"></i></div></div></div>
+  <div class="wm-wave"><svg data-r="wv" preserveAspectRatio="none" aria-hidden="true"></svg><div class="wm-wv-on" data-r="wvon"><svg data-r="wv2" preserveAspectRatio="none" aria-hidden="true"></svg></div><i class="wm-head" data-r="head"></i><input type="range" data-r="s" min="0" max="100" step="0.1" value="0" aria-label="재생 위치"></div>
+  <div class="wm-tm"><span data-r="c">0:00</span><span data-r="d">0:00</span></div>
+  <div class="wm-ctl"><button type="button" class="wm-sk" data-r="prev" aria-label="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M18 6l-9 6 9 6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button><div class="wm-vinyl"><button type="button" class="wm-pp wm-disc" data-r="pp2" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><svg class="wm-arm" viewBox="0 0 60 120" aria-hidden="true"><circle cx="44" cy="12" r="8" fill="var(--wm-arm2)"/><circle cx="44" cy="12" r="4" fill="var(--wm-arm)"/><path d="M44 12 L46 70 Q46 86 30 100" fill="none" stroke="var(--wm-arm)" stroke-width="3.2" stroke-linecap="round"/><rect x="18" y="96" width="16" height="10" rx="2" transform="rotate(38 26 101)" fill="var(--wm-arm)"/></svg></div><button type="button" class="wm-sk" data-r="next" aria-label="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6 6l9 6-9 6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <div class="wm-row wm-vol" data-r="volrow"></div>
+  <p class="wm-say">머무는 동안, 음악이 함께 걷습니다.<small>다른 전시실로 옮겨도 이어서 재생됩니다.<span class="wm-dt"> · </span><i>Stays with you across rooms.</i></small></p>
   <div class="wm-pl-wrap"><div class="wm-pl" data-r="pl" role="list" aria-label="재생목록"></div></div>
   <a class="wm-room" href="${HOME}#/music">음악 전시실 가기 →</a>
   <a class="wm-list" data-r="list" href="#">곡 이야기와 가사 보기 →</a>
 </div>
 <div class="wm-bar">
-  <button type="button" class="wm-pp" data-r="pp" aria-label="재생">▶</button>
+  <button type="button" class="wm-pp wm-mini" data-r="pp" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
   <button type="button" class="wm-title" data-r="open" aria-expanded="false" aria-label="재생기 열기"><img class="wm-cover" data-r="cv" alt=""><span class="wm-n"><b data-r="name">음악 켜기</b><small data-r="mt">눌러서 듣기</small></span><span class="wm-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
 </div>`;
   const $ = k => el.querySelector('[data-r="' + k + '"]');
   $("volrow").innerHTML = volWorks
     ? '<span class="wm-time" aria-hidden="true">음량</span><input type="range" data-r="v" min="0" max="1" step="0.01" aria-label="음량">'
     : '<span class="wm-novol">이 기기에서는 음량 버튼으로 조절해 주세요.</span>';
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
+  const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" fill="currentColor"/></svg>';
+  let waveFor = null;
+  function drawWave(t) {
+    const id = t ? t.id : "";
+    if (waveFor === id) return; waveFor = id;
+    let w = (t && t.wave && t.wave.length) ? t.wave : Array.from({ length: 72 }, (_, i) => .35 + .25 * Math.abs(Math.sin(i * .7)));
+    const N = 110, v = [];
+    for (let i = 0; i < N; i++) { const x = i / (N - 1) * (w.length - 1), a = Math.floor(x), f = x - a; const y = w[a] * (1 - f) + (w[Math.min(a + 1, w.length - 1)]) * f; v.push(Math.max(.12, Math.min(1, y * (0.86 + 0.28 * ((i * 7919) % 13) / 13)))); }
+    const W = N * 4, H = 60;
+    const bars = v.map((y, i) => { const h = Math.max(4, y * H); return '<rect x="' + (i * 4 + .9) + '" y="' + ((H - h) / 2).toFixed(1) + '" width="1.9" height="' + h.toFixed(1) + '" rx=".95"/>'; }).join("");
+    ["wv", "wv2"].forEach(k => { $(k).setAttribute("viewBox", "0 0 " + W + " " + H); $(k).innerHTML = bars; });
+  }
   const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
   let dragging = false, started = false;
   function paint() {
@@ -205,7 +272,9 @@
     $("t").textContent = name;
     const cv = t && t.cover ? HOME + "photos/thumb/" + t.cover + ".jpg" : "";
     if (cv && $("cv").getAttribute("src") !== cv) { $("cv").src = cv; $("art").src = HOME + "photos/" + t.cover + ".jpg"; }
-    ["pp", "pp2"].forEach(k => { $(k).textContent = playing ? "❚❚" : "▶"; $(k).setAttribute("aria-label", playing ? "일시 정지" : "재생"); });
+    ["pp", "pp2"].forEach(k => { $(k).innerHTML = playing ? ICON_PAUSE : ICON_PLAY; $(k).setAttribute("aria-label", playing ? "일시 정지" : "재생"); });
+    $("en").textContent = t && t.en ? t.en : "";
+    drawWave(t);
     if ($("v")) $("v").value = state.vol;
     const pl = $("pl"), cid = t && t.id;
     if (pl && tracks.length) {
@@ -223,6 +292,8 @@
     $("c").textContent = fmt(t); $("d").textContent = fmt(d);
     $("mt").textContent = (playing || started) ? fmt(t) + " / " + fmt(d) : "눌러서 듣기";
     $("s").value = d ? (t / d) * 100 : 0;
+    const pc = d ? Math.min(100, (t / d) * 100) : 0;
+    $("wvon").style.clipPath = "inset(0 " + (100 - pc) + "% 0 0)"; $("head").style.left = pc + "%";
   }
   $("pp").onclick = $("pp2").onclick = () => { started = true; api.toggle(); };
   $("prev").onclick = () => api.prev(); $("next").onclick = () => api.next();
@@ -235,7 +306,7 @@
   }
   addEventListener("resize", place); addEventListener("scroll", () => { if (el.classList.contains("wm-open")) place(); }, { passive: true });
   el.addEventListener("click", e => { const b = e.target.closest(".wm-pl button"); if (!b) return; started = true; const id = b.dataset.id; if (current && current.id === id && playing) pause(); else play(id); });
-  $("s").addEventListener("input", () => { dragging = true; const d = audio.duration || 0; $("c").textContent = fmt(d * $("s").value / 100); });
+  $("s").addEventListener("input", () => { dragging = true; const d = audio.duration || 0; $("c").textContent = fmt(d * $("s").value / 100); $("wvon").style.clipPath = "inset(0 " + (100 - $("s").value) + "% 0 0)"; $("head").style.left = $("s").value + "%"; });
   $("s").addEventListener("change", () => { dragging = false; const d = audio.duration || 0; if (d) api.seek(d * $("s").value / 100); });
   el.addEventListener("input", e => { if (e.target.getAttribute("data-r") === "v") api.setVolume(parseFloat(e.target.value)); });
   $("list").href = HOME + "#/music";

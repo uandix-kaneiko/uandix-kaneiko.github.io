@@ -357,7 +357,7 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     return `<section class="band stage"><div class="wrap">
   <div class="k">ROOM 04 · MUSIC · 작사 Kan Eiko · AI 보컬</div>
   <div class="now" style="margin-top:40px">
-    <img class="album" src="photos/${esc(t.cover)}.jpg" alt="앨범 커버: ${esc(t.title)}">
+    <div class="alb-set" data-alb="${t.id}"><div class="alb-lp" aria-hidden="true"><i style="background-image:url(photos/${esc(t.cover)}.jpg)"></i></div><img class="album" src="photos/${esc(t.cover)}.jpg" alt="앨범 커버: ${esc(t.title)}"></div>
     <div><div style="font-size:13px;color:var(--stage-acc)">${t.theme ? "타이틀곡" : "계절의 음악"}</div>
       <h1>${esc(t.title)}</h1><p class="mute" style="margin:12px 0 0">작사 ${esc(D.site.author)} · AI 보컬 · ${fmtTime(t.duration)}${t.date ? " · " + esc(t.date) : ""}</p>
       <div class="snd"><div class="snd-k" data-noi18n>EXHIBITION SOUNDTRACK</div>
@@ -787,6 +787,7 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
       seek.addEventListener("change", () => { drag = false; const s = WM.state(); if (pageTrack && s.id === pageTrack.play && s.duration) WM.seek(s.duration * seek.value / 1000); });
     }
     const paint = s => {
+      view.querySelectorAll("[data-alb]").forEach(el => el.classList.toggle("spin", !!(s.playing && s.id === el.dataset.alb)));
       view.querySelectorAll("[data-pl]").forEach(el => { const on = s.playing && s.id === el.dataset.pl; el.textContent = on ? "❚❚" : "▶"; const b = el.closest("button"); if (b && b.classList.contains("pp")) b.setAttribute("aria-label", on ? "일시정지" : "재생"); });
       if (seek && pageTrack && s.id === pageTrack.play) {
         if (!drag) seek.value = s.duration ? (s.time / s.duration) * 1000 : 0;
