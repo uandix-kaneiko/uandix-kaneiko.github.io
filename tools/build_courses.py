@@ -21,6 +21,7 @@ inner = r"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta nam
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 header{padding:38px 0 26px;border-bottom:1px solid var(--line)}
+.tnav{display:flex;justify-content:space-between;align-items:center;margin:0;padding:16px 0 12px;border-bottom:1px solid var(--line);font-size:13.5px}.tnav a{color:var(--mute);text-decoration:none}.tnav+header{padding-top:26px}.tnav a:hover{color:var(--ink)}
 .eye{display:flex;justify-content:space-between;gap:12px;white-space:nowrap;font-family:"Cormorant Garamond",serif;letter-spacing:.2em;font-size:12.5px;color:var(--mute)}
 h1{font-family:"Gowun Batang",serif;font-weight:400;font-size:clamp(30px,6vw,46px);margin:18px 0 6px}
 .lede{margin:0;color:var(--mute);font-family:"Gowun Batang",serif}
@@ -67,6 +68,7 @@ footer{margin:46px 0 60px;padding-top:18px;border-top:1px solid var(--line);font
 .empty{color:var(--mute);padding:20px 0}
 @media(max-width:760px){.eye{font-size:10.5px;letter-spacing:.14em}.picks{grid-template-columns:1fr}.list{grid-template-columns:1fr}.cal{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head><body><div class="wrap">
+<nav class="tnav"><a href="/trail/">← 능선 위의 계절</a><a href="/">전시관</a></nav>
 <header><div class="eye"><span>ATELIER KANEIKO · PRIVATE</span><span>COURSE ATLAS</span></div>
 <h1>나의 코스 지도</h1><p class="lede">성수에서 출발하는 산과 둘레길 <b id="cnt"></b>곳. 이번 주는 이 안에서 고르기만 하면 됩니다.</p></header>
 <div class="k"><span>이번 달에 걷기 좋은 길</span><i></i><span id="mon"></span></div>
