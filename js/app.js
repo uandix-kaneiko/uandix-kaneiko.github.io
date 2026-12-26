@@ -49,7 +49,13 @@
     const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = LIGHTS[l];
     if (keep) try { localStorage.setItem("atelier-light", l); } catch (e) {}
   }
-  document.querySelectorAll(".light button[data-l]").forEach(b => b.addEventListener("click", () => setLight(b.dataset.l, true)));
+  document.querySelectorAll(".light button[data-l]").forEach(b => b.addEventListener("click", () => {
+    setLight(b.dataset.l, true);
+  }));
+  /* 아래로 내려 볼 때는 아래 메뉴를 숨기고, 위로 올리면 다시 보여 줍니다 */
+  (() => { let y0 = scrollY, acc = 0; addEventListener("scroll", () => { const y = scrollY, d = y - y0; y0 = y; acc = (Math.sign(d) === Math.sign(acc)) ? acc + d : d;
+    if (y < 120 || acc < -24) document.body.classList.remove("tab-hide"); else if (acc > 36) document.body.classList.add("tab-hide");
+    if (innerHeight + y >= document.documentElement.scrollHeight - 40) document.body.classList.remove("tab-hide"); }, { passive: true }); })();
   setLight(root.getAttribute("data-light"));
 
   /* ── 메뉴 (좁은 화면) ── */

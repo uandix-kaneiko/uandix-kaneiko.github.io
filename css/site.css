@@ -1479,3 +1479,18 @@ html[data-light=dark] .bk2-more{color:#d9c39a;border-color:rgba(217,195,154,.4)}
 .lyr-v{height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 26%,#000 74%,transparent);mask-image:linear-gradient(transparent,#000 26%,#000 74%,transparent)}
 .snd-meta{margin:14px 0 0;font-size:12.5px;color:var(--mute)}
 .snd2 .snd-meta+.snd-note{margin-top:4px}
+
+/* 휴대폰 머리글 이름 키우기 · 빛 버튼 하나로 · 아래 메뉴 숨김 (2026.12) */
+@media (max-width:700px){
+  body:not(.hdr-mini) .top .brand .mark{width:50px!important;height:auto!important}
+  body:not(.hdr-mini) .top .brand .bt b{font-size:15.5px!important;letter-spacing:.11em!important}
+  body:not(.hdr-mini) .top .brand .bt small{font-size:12px!important;letter-spacing:.2em!important;opacity:.85;color:var(--ink)!important}
+  .tabbar svg{width:21px!important;height:21px!important}
+  .tabbar a{font-size:11.5px!important;padding:5px 0 4px!important;gap:2px!important}
+  .tabbar a.on{color:var(--acc,#B5583A)!important}
+  .tabbar a.on::after{content:"";position:absolute;left:50%;bottom:-1px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--acc,#B5583A)}
+}
+.tabbar{transition:transform .38s cubic-bezier(.3,.7,.2,1),opacity .3s}
+body.tab-hide .tabbar{transform:translateY(calc(100% + 26px + env(safe-area-inset-bottom)));opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.tabbar{transition:none}}
+@media (max-width:375px){body:not(.hdr-mini) .top .brand .mark{width:42px!important}body:not(.hdr-mini) .top .brand .bt b{font-size:14px!important;letter-spacing:.09em!important}body:not(.hdr-mini) .top .brand .bt small{font-size:11.5px!important;letter-spacing:.16em!important}}
