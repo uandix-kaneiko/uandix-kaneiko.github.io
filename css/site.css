@@ -1292,3 +1292,31 @@ html[data-light=dark] .bk-front .srg-print::before{opacity:.65}
 @media (max-width:700px){.hm-book{--bw:min(45vw,198px)}.bk-ed{font-size:12px;margin-top:14px}}
 @media (min-width:701px){.hm-brand{justify-content:center;gap:max(calc(var(--bw-pc,clamp(165px,24vw,308px)) / 2 + 24px),clamp(40px,7vw,110px));overflow:hidden}}
 @media (prefers-reduced-motion:reduce){.bk,.bk-cv{transition:none}}
+.bk-more{align-self:flex-start;margin-top:-2%;font-family:"Gowun Batang",var(--serif);font-size:calc(var(--bw) * .046);color:#8a5a3a;border-bottom:1px solid rgba(138,90,58,.35);padding-bottom:2px;text-decoration:none}
+html[data-light=dark] .bk-more{color:#d9c39a;border-color:rgba(217,195,154,.35)}
+.bk-page{gap:6%}
+
+/* 문학 — 고급 문예지 */
+.mag{padding:clamp(48px,7vw,100px) var(--pad) clamp(56px,7vw,100px)}
+.mag .wrap{max-width:1080px;margin:0 auto}
+.mag-mast{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:clamp(36px,5vw,64px)}
+.mag-no{display:flex;justify-content:space-between;gap:12px;font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.18em;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:10px}
+.mag-mast h1{margin:clamp(22px,3vw,34px) 0 12px;font-family:"Gowun Batang",var(--serif);font-weight:400;font-size:clamp(40px,6vw,76px);letter-spacing:-.01em}
+.mag-mast p{max-width:560px;margin:0;font-family:"Gowun Batang",var(--serif);color:var(--mute);line-height:1.9;word-break:keep-all}
+.mag-k{font-size:11.5px;letter-spacing:.2em;color:var(--mute)}
+.mag-lead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end;color:inherit;text-decoration:none;padding-bottom:clamp(36px,5vw,56px);border-bottom:1px solid var(--line)}
+.mag-lead figure{margin:0}.mag-lead img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.mag-lead h2{margin:10px 0 14px;font-family:"Gowun Batang",var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,42px);line-height:1.3}
+.mag-ex{margin:0 0 16px;font-family:"Gowun Batang",var(--serif);font-size:clamp(15px,1.5vw,17px);line-height:2;color:var(--ink);word-break:keep-all}
+.mag-meta{font-size:12px;letter-spacing:.06em;color:var(--mute)}
+.mag-go{display:inline-block;margin-top:18px;font-size:13.5px;border-bottom:1px solid currentColor;padding-bottom:3px}
+.mag-ck{display:flex;justify-content:space-between;margin:clamp(36px,5vw,56px) 0 0;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.mag-toc{list-style:none;margin:0;padding:0;columns:2;column-gap:clamp(32px,5vw,64px)}
+.mag-toc li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.mag-toc a{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:16px 0;color:inherit;text-decoration:none}
+.mag-toc .n{font-family:"Cormorant Garamond",serif;font-size:15px;color:var(--mute)}
+.mag-toc .b b{display:block;font-family:"Gowun Batang",var(--serif);font-weight:400;font-size:17px;line-height:1.4}
+.mag-toc .b em{display:block;margin-top:4px;font-style:normal;font-family:"Gowun Batang",var(--serif);font-size:13.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mag-toc .m{font-size:11px;line-height:1.6;color:var(--mute);text-align:right;white-space:nowrap}
+.mag-toc a:hover .b b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media (max-width:760px){.mag-lead{grid-template-columns:minmax(0,1fr)}.mag-toc{columns:1}.mag-toc a{grid-template-columns:28px minmax(0,1fr);padding:14px 0}.mag-toc .m{grid-column:2;text-align:left}.mag-toc .m br{display:none}.mag-toc .m{white-space:normal}}

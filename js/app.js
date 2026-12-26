@@ -163,7 +163,7 @@
 <section class="hm-brand" aria-label="SEASON RECORDS">
   <div class="hm-bt"><h1 data-noi18n>SEASON RECORDS</h1><p data-noi18n>Every season, a story.</p></div>
   <div class="hm-book"><div class="bk" role="button" tabindex="0" aria-expanded="false" aria-label="SEASON RECORDS 작품집 펼치기">
-    <div class="bk-in"><div class="bk-page"><b>계절마다,<br>하나의 이야기.</b><span>걷는 길은 사진으로,<br>머문 순간은 문장으로,<br>남은 마음은 음악으로 기록합니다.</span><i data-noi18n>— Kan Eiko</i></div></div>
+    <div class="bk-in"><div class="bk-page"><b>계절마다,<br>하나의 이야기.</b><span>걷는 길은 사진으로,<br>머문 순간은 문장으로,<br>남은 마음은 음악으로 기록합니다.</span><i data-noi18n>— Kan Eiko</i><a class="bk-more" href="#/about" tabindex="-1">작가의 방에서 더 읽기 →</a></div></div>
     <div class="bk-cv"><div class="bk-front">${SIG}</div><div class="bk-back"><span data-noi18n>SEASON RECORDS</span></div></div>
   </div><p class="bk-ed" data-noi18n>The Collector’s Edition · <span class="e-warm">Champagne Gold</span><span class="e-white">Ivory Linen</span><span class="e-dark">Matte Black</span></p></div>
 </section>
@@ -302,9 +302,15 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     setExColors(current());
     const b = D.site.artist.book;
     document.title = "문학 전시실 · ATELIER KANEIKO";
-    return roomTitle("03", "LITERATURE", "문학 전시실", "시와 산문, 그리고 첫 산문시집. 각 작품은 그 문장이 태어난 자리의 사진과 나란히 걸립니다. 최근에 쓴 글부터 걸었습니다.")
-      + `<section class="band"><div class="wrap">${head("시와 산문", "Poems & Prose", `<span class="mute" style="font-size:14px">${D.writings.length}편</span>`)}<div class="cards">${WS().map(writingCard).join("")}</div>
-${D.writings.some(w => w.sample) ? '<p class="notice">‘샘플 글’ 표시가 붙은 작품은 자리를 잡기 위한 예시입니다. 실제 글로 바꾸면 표시가 사라집니다.</p>' : ""}</div></section>`
+    const L = WS(), lead = L[0], rest = L.slice(1), exL = (current() || {}).label || "";
+    const first = w => esc((w.text || "").split("\n").filter(Boolean)[0] || "");
+    return `<section class="mag"><div class="wrap">
+  <header class="mag-mast reveal"><div class="mag-no" data-noi18n><span>ROOM 03 · LITERATURE</span><span>${esc(exL)} 호</span></div><h1>문학 전시실</h1><p>시와 산문, 그리고 첫 산문시집. 각 작품은 그 문장이 태어난 자리의 사진과 나란히 걸립니다. 최근에 쓴 글부터 걸었습니다.</p></header>
+  ${lead ? `<a class="mag-lead reveal" href="#/literature/${lead.id}">${lead.photo ? `<figure>${pic(lead.photo, lead.title)}</figure>` : ""}<div><div class="mag-k">이번 호의 글</div><h2>${esc(lead.title)}${draftTag(lead)}</h2><p class="mag-ex">${esc((lead.text || "").split("\n").filter(Boolean).slice(0, 3).join(" "))}…</p><div class="mag-meta">${esc(lead.place || "")} · ${esc(lead.date || "")}</div><span class="mag-go">글 읽기 →</span></div></a>` : ""}
+  <div class="mag-k mag-ck reveal"><span>CONTENTS</span><span>시와 산문 ${L.length}편</span></div>
+  <ol class="mag-toc">${rest.map((w, i) => `<li class="reveal"><a href="#/literature/${w.id}"><span class="n" data-noi18n>${String(i + 2).padStart(2, "0")}</span><span class="b"><b>${esc(w.title)}${draftTag(w)}</b><em>${first(w)}…</em></span><span class="m">${esc(w.place || "")}<br>${esc(w.date || "")}</span></a></li>`).join("")}</ol>
+  ${D.writings.some(w => w.sample) ? '<p class="notice">‘샘플 글’ 표시가 붙은 작품은 자리를 잡기 위한 예시입니다. 실제 글로 바꾸면 표시가 사라집니다.</p>' : ""}
+</div></section>`
       + toonBand()
       + `<section class="book-band" id="book"><div class="wrap two">
   <div class="cover-book reveal"><div class="k" style="color:#65574a">${esc(b.kind)}</div><div><div class="t">닿을 수 없는<br>계절</div><div class="s">평행선의 연대</div></div><div style="font-family:var(--serif)">${esc(D.site.author)}</div></div>
@@ -740,7 +746,7 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
   function after(room, id) {
     const bk = view.querySelector(".bk");
     if (bk) { const tg = () => { const o = !bk.classList.contains("open"); bk.classList.toggle("open", o); bk.setAttribute("aria-expanded", o ? "true" : "false"); bk.setAttribute("aria-label", o ? "SEASON RECORDS 작품집 닫기" : "SEASON RECORDS 작품집 펼치기"); };
-      bk.addEventListener("click", tg); bk.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tg(); } }); }
+      bk.addEventListener("click", e => { if (e.target.closest("a")) return; tg(); }); const mr = bk.querySelector(".bk-more"); new MutationObserver(() => mr && mr.setAttribute("tabindex", bk.classList.contains("open") ? "0" : "-1")).observe(bk, { attributes: true, attributeFilter: ["class"] }); bk.addEventListener("keydown", e => { if (e.target.closest("a")) return; if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tg(); } }); }
     const gate = view.querySelector(".gate");
     if (gate) {
       const done = () => { try { sessionStorage.setItem("ak-gate", "1"); } catch (e) {} };

@@ -1,5 +1,8 @@
 /* 영어 화면 문구 사전 (js/i18n.js 가 사용). 한국어 문장 그대로를 왼쪽에, 영어를 오른쪽에 적습니다. */
 window.I18N_DICT = {
+  "이번 호의 글": "This issue's piece",
+  "글 읽기 →": "Read →",
+  "작가의 방에서 더 읽기 →": "Read more in the artist's room →",
   "계절마다,": "Every season,", "하나의 이야기.": "a story of its own.",
   "이번 전시": "Now showing",
   "이번 전시 관람하기 →": "Visit the exhibition →",
