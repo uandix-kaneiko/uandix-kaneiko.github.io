@@ -358,12 +358,11 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
   <div class="k">ROOM 04 · MUSIC · 작사 Kan Eiko · AI 보컬</div>
   <div class="now" style="margin-top:40px">
     <div class="alb-set" data-alb="${t.id}" data-play="${t.id}" role="button" tabindex="0" aria-label="「${esc(t.title)}」 재생"><div class="alb-lp" aria-hidden="true"><i style="background-image:url(photos/${esc(t.cover)}.jpg)"></i></div><span class="alb-mk" aria-hidden="true">▶</span><img class="album" src="photos/${esc(t.cover)}.jpg" alt="앨범 커버: ${esc(t.title)}"></div>
-    <div><div style="font-size:13px;color:var(--stage-acc)">${t.theme ? "타이틀곡" : "계절의 음악"}</div>
-      <h1>${esc(t.title)}</h1><p class="mute" style="margin:12px 0 0">작사 ${esc(D.site.author)} · AI 보컬 · ${fmtTime(t.duration)}${t.date ? " · " + esc(t.date) : ""}</p>
+    <div><h1 class="sr">${esc(t.title)}</h1>
       <div class="snd snd2">
-        <div class="lyr" data-lyr="${t.id}" aria-label="흐르는 가사"><div class="lyr-in"><p class="lyr-l on">♪</p></div></div>
+        <div class="lyr" data-lyr="${t.id}" aria-label="흐르는 가사"><div class="lyr-v"><div class="lyr-in"><p class="lyr-l on">♪</p></div></div></div>
         <div class="snd2-row"><button type="button" class="snd2-play" data-play="${t.id}" aria-label="재생"><span class="snd2-ic" data-pl="${t.id}">▶</span><em data-plt="${t.id}">듣기</em></button><i aria-hidden="true">·</i><button type="button" data-prev>이전 곡</button><i aria-hidden="true">·</i><button type="button" data-next>다음 곡</button><span class="snd2-tm"><span data-cur>0:00</span> / <span data-dur>${fmtTime(t.duration)}</span></span></div>
-        <p class="snd-note">머무는 동안, 음악이 함께 걷습니다.</p></div>
+        <p class="snd-meta">작사 ${esc(D.site.author)} · AI 보컬${t.date ? " · " + esc(t.date) : ""}</p><p class="snd-note">머무는 동안, 음악이 함께 걷습니다.</p></div>
     </div>
   </div>
 </div></section>
