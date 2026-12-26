@@ -1444,3 +1444,4 @@ html[data-light=dark] .bk2-more{color:#d9c39a;border-color:rgba(217,195,154,.4)}
 .ab-sr-s span{opacity:.55}
 .ab-sr-go{display:inline-block;padding:11px 22px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;background:color-mix(in srgb,var(--paper,#fff) 60%,transparent)}
 .ab-sr-go:hover{border-color:var(--ink)}
+.ab-ph+.ab-desk{background:var(--paper);padding-top:0;padding-bottom:clamp(44px,6vw,72px)}.ab-ph+.ab-desk .wrap{max-width:760px}

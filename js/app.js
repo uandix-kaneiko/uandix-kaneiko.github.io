@@ -461,11 +461,11 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
   <div class="reveal"><div class="k">ABOUT ME — MY IDENTITY</div><i class="ab-rule"></i><p class="ab-tags">직장인. 여행자. 기록자.</p>
     <div class="ab-body ab-poem"><p>주말이면 익숙한 일상 너머에서<br>세상의 새로운 풍경을 만나고,<br>그 안에서 나만의 시간을 발견한다.</p><p>걷다가 멈춘 자리에서 만난 순간을<br>사진과 글, 그리고 노래로 남긴다.</p></div><p class="ab-credit" data-noi18n><i></i><b>Kan Eiko</b></p></div>
 </div></section>
-<section class="ab-desk" aria-label="작가의 책상"><div class="wrap reveal"><div class="ab-desk-k"><span>작가의 책상 위</span><i></i><span data-noi18n>ON THE DESK</span></div><ul>${DESK.map(([k, n, v, c, svg]) => `<li><svg viewBox="0 0 48 48" aria-hidden="true">${svg}</svg><b>${n}<em>${v}</em></b><small>${c}</small></li>`).join("")}</ul></div></section>
 <section class="band ab-ph"><div class="wrap reveal"><div class="k">MY PHILOSOPHY</div><i class="ab-rule c"></i><h2 class="ab-h2">기록하는 삶에 대하여</h2>
   <div class="ab-body ab-poem"><p>사진은 나에게 기술이나 성취가 아닌<br>삶의 순간을 기억하는 방법이다.</p><p>자연의 고요함과 도시의 오래된 흔적,<br>평범한 일상 속 작은 아름다움까지.</p><p>내가 걸었던 길과 그곳에서 느꼈던 감정을<br>사진이라는 언어로 남기고 싶다.</p></div>
   <p class="ab-quote">잘 찍은 사진이 아니라,<br>오래 기억하고 싶은 순간을 남긴다.<span data-noi18n>Not the well-taken shot, but the moment worth remembering.</span></p>
 </div></section>
+<section class="ab-desk" aria-label="작가의 책상"><div class="wrap reveal"><div class="ab-desk-k"><span>작가의 책상 위</span><i></i><span data-noi18n>ON THE DESK</span></div><ul>${DESK.map(([k, n, v, c, svg]) => `<li><svg viewBox="0 0 48 48" aria-hidden="true">${svg}</svg><b>${n}<em>${v}</em></b><small>${c}</small></li>`).join("")}</ul></div></section>
 ${D.site.making ? `<section class="band ab-note"><div class="wrap reveal">
   <div class="k" data-noi18n>ARTIST'S NOTE</div><h2 class="ab-h2">${esc(D.site.making.title)}</h2>
   ${D.site.making.paras.map(p => `<p>${esc(p)}</p>`).join("")}
