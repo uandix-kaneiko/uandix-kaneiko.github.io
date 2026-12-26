@@ -471,22 +471,22 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
   <p class="ab-quote">잘 찍은 사진이 아니라,<br>오래 기억하고 싶은 순간을 남긴다.<span data-noi18n>Not the well-taken shot, but the moment worth remembering.</span></p>
 </div></section>
 <section class="ab-desk" aria-label="작가의 책상"><div class="wrap reveal"><div class="ab-desk-k"><span>작가의 책상 위</span><i></i><span data-noi18n>ON THE DESK</span></div><ul>${DESK.map(([k, n, v, c, svg]) => `<li><svg viewBox="0 0 48 48" aria-hidden="true">${svg}</svg><b>${n}<em>${v}</em></b><small>${c}</small></li>`).join("")}</ul></div></section>
-${D.site.making ? `<section class="band ab-note"><div class="wrap reveal">
+${D.site.making ? `<section class="band ab-note"><div class="wrap reveal ab-ns"><div class="ab-ns-l">
   <div class="k" data-noi18n>ARTIST'S NOTE</div><h2 class="ab-h2">${esc(D.site.making.title)}</h2>
   ${D.site.making.paras.map(p => `<p>${esc(p)}</p>`).join("")}
   <p class="ab-book"><span>첫 연작 산문시집</span> <a href="#/literature">${esc(a.book.title)}</a></p>
   <p class="ab-signed" data-noi18n><b>Kan Eiko</b><span>2026, 겨울 · 작가의 방에서</span></p>
-</div></section>` : ""}
-<section class="band ab-five"><div class="wrap reveal"><h2 class="ab-sh"><span data-noi18n>FIVE PERSPECTIVES</span> · <b>세상을 바라보는 다섯 가지 시선</b></h2>
-  <div class="ab-cards">${PV.map(([id, en, ko, d, ph]) => { const P1 = P(ph) || {}; return `<a class="ab-card" href="#/photo/${id}"><span class="ab-card-ph">${pic(P1.file, P1.title, { thumb: true })}</span><span class="ab-card-t"><b><span data-noi18n>${en}</span> <i>/</i> ${ko}</b><small>${d}</small></span><em aria-hidden="true">→</em></a>`; }).join("")}</div>
-</div></section>
-${D.site.label ? `<section class="band ab-sr" aria-label="SEASON RECORDS"><div class="wrap reveal">
+</div>${D.site.label ? `<div class="ab-ns-r ab-sr" aria-label="SEASON RECORDS">
   <h2 class="ab-sh"><span data-noi18n>${esc(D.site.label.name)}</span> · <i data-noi18n>Every season, a story.</i></h2>
   <div class="ab-sr-c"><figure class="ab-sr-art">${SIG}</figure>
     <p class="ab-sr-lead">계절마다, 하나의 이야기.</p>
     <ul class="ab-sr-s">${D.site.label.seasons.map(([ko, n, c, m]) => { const e = D.exhibitions.find(x => x.season === ko); const href = e ? (e.status === "current" ? "#/exhibition" : "#/exhibition/" + e.id) : ""; return `<li style="--c:${esc(c)}">${href ? `<a href="${href}" title="${esc(e.title)}">${esc(ko)}</a>` : `<span title="준비 중인 계절">${esc(ko)}</span>`}</li>`; }).join("")}</ul>
     <a class="ab-sr-go" href="#/music">SEASON RECORDS 노래 ${D.music.tracks.filter(t => t.status !== "hidden").length}곡 듣기 →</a></div>
-</div></section>` : ""}
+</div>` : ""}</div></section>` : ""}
+<section class="band ab-five"><div class="wrap reveal"><h2 class="ab-sh"><span data-noi18n>FIVE PERSPECTIVES</span> · <b>세상을 바라보는 다섯 가지 시선</b></h2>
+  <div class="ab-cards">${PV.map(([id, en, ko, d, ph]) => { const P1 = P(ph) || {}; return `<a class="ab-card" href="#/photo/${id}"><span class="ab-card-ph">${pic(P1.file, P1.title, { thumb: true })}</span><span class="ab-card-t"><b><span data-noi18n>${en}</span> <i>/</i> ${ko}</b><small>${d}</small></span><em aria-hidden="true">→</em></a>`; }).join("")}</div>
+</div></section>
+
 `;
   }
 
