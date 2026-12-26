@@ -195,6 +195,7 @@ footer .homelink{color:var(--ink);border-bottom:1px solid var(--mute)}
 .mc-t em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mc-go{color:var(--mute);font-size:18px}
 @media (prefers-color-scheme:dark){.mycard{background:color-mix(in srgb,var(--bg) 85%,#fff 15%)}}
+.brandband .lg-d{display:none}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .brandband .lg-l{display:none}:root:not([data-theme=light]) .brandband .lg-d{display:block}}:root[data-theme=dark] .brandband .lg-l{display:none}:root[data-theme=dark] .brandband .lg-d{display:block}
 </style>
 <style>
 /* 메인 사이트와 같은 탭바 (휴대폰·태블릿) */
@@ -248,7 +249,7 @@ body{padding-bottom:92px}
   <div><div class="rc" id="rc"></div><p class="lbl rck"><i class="on"></i>등산 <i></i>트레킹 · 도심 걷기 <span>· 봉우리 높이가 그날 걸은 거리예요</span></p></div>
 </div></section>
 <section class="band brandband" id="brand"><div class="wrap">
-  <figure><img src="/brand/logo-square-600.jpg" alt="걷고, 머물고, 쓰다 · SEASON RECORDS 로고" loading="lazy"></figure>
+  <figure><img class="lg-l" src="/brand/logo-square-walker-600.jpg" alt="걷고, 머물고, 쓰다 · SEASON RECORDS 로고" loading="lazy"><img class="lg-d" src="/brand/logo-square-walker-dark-600.jpg" alt="" aria-hidden="true" loading="lazy"></figure>
   <div>
     <div class="lbl">이 기록을 남기는 마음</div>
     <p class="slogan">계절을 걷고, 순간에 머물고, 기억을 쓰다.</p>
