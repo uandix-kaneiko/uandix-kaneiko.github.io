@@ -1532,3 +1532,6 @@ html:not([data-light=white]):not([data-light=dark]) .top{background:color-mix(in
 body.hdr-mini .top{margin-bottom:var(--hdr-gap,0px)}
 html{overflow-anchor:none}
 .top.hdr-measure,.top.hdr-measure *{transition:none!important}
+/* 펼친 책: 본문 한 단계 키우고 서명은 작게 */
+.bk2-page span{font-size:max(12px,calc(var(--pw) * .053))}
+.bk2-sgn{width:clamp(78px,8.6vw,116px)}
