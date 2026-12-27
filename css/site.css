@@ -1690,3 +1690,18 @@ html:not([data-light=white]):not([data-light=dark]) .latr{--lt-ink:#332F29;--lt-
 .lat-ol .b em{color:var(--lt-sub)}
 .lat-ol .m{color:var(--lt-sub);opacity:.85}
 .lat-ol li{border-color:var(--lt-line)!important}
+
+/* 문학 전시실: 태블릿·PC 여백 정리 */
+@media(min-width:820px){
+  .lat-mh{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px clamp(40px,6vw,96px);align-items:end}
+  .lat-mh .lat-hl{margin-bottom:6px}
+  .latr .lat-intro{padding-left:clamp(20px,3vw,40px);border-left:1px solid var(--lt-line);margin-bottom:8px!important}
+  .latr .mag-mast{margin-bottom:clamp(28px,4vw,44px)!important}
+  .lat-hero{grid-template-columns:auto minmax(0,1fr)!important;justify-items:start!important;text-align:left!important;gap:clamp(40px,6vw,90px)!important;padding:clamp(36px,4.5vw,56px) clamp(40px,6vw,90px)!important;align-items:center}
+  .lat-hero .lbk.big{--w:clamp(220px,24vw,300px)}
+  .lat-hero::after{height:40px}
+  .lat-hi .lat-go{margin-top:26px!important}
+  .lat-hi h2{font-size:clamp(34px,3.6vw,46px)!important}
+  .lat-lib{display:grid;grid-template-columns:minmax(0,1fr);}
+  .lat-shelf{max-width:560px!important;margin-left:auto!important;margin-right:auto!important}
+}

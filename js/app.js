@@ -322,7 +322,7 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     const [ko, th, col] = LSEA[cur.sea];
     const years = [...new Set(cs.map(c => c.year))];
     return `<section class="mag latr"><div class="wrap">
-  <header class="mag-mast reveal"><div class="mag-no" data-noi18n><span>ROOM 03 · LITERATURE</span><span>THE LITERARY ATELIER</span></div><h1>문학 전시실</h1><p class="lat-tag">계절이 지나간 자리에<br>문장이 남습니다.</p><i class="lat-hl" aria-hidden="true"></i><p class="lat-intro">시와 산문, 그리고 첫 산문시집.<br>문장이 태어난 자리의 사진과 함께<br>마음에 머문 순간들을<br>계절마다 한 권의 책으로 묶습니다.</p></header>
+  <header class="mag-mast reveal"><div class="mag-no" data-noi18n><span>ROOM 03 · LITERATURE</span><span>THE LITERARY ATELIER</span></div><div class="lat-mh"><div><h1>문학 전시실</h1><p class="lat-tag">계절이 지나간 자리에<br>문장이 남습니다.</p><i class="lat-hl" aria-hidden="true"></i></div><p class="lat-intro">시와 산문, 그리고 첫 산문시집.<br>문장이 태어난 자리의 사진과 함께<br>마음에 머문 순간들을<br>계절마다 한 권의 책으로 묶습니다.</p></div></header>
   <div class="lat-lbl reveal" data-noi18n><span>${cur === now ? "CURRENT EXHIBITION" : "LITERARY COLLECTION"}</span><span>${LSEA[cur.sea][3]} ${cur.year}</span></div>
   <div class="lat-hero lat-${cur.sea} reveal" style="--sc:${col}">
     <a class="lat-hb" href="#lat-toc" data-lopen aria-label="${ko} 펼쳐보기">${lbook(cur, "big")}</a>
