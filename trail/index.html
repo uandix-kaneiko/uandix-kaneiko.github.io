@@ -315,6 +315,14 @@ body.tab-hide .tabbar{transform:translateY(calc(100% + 26px + env(safe-area-inse
 .tabbar a.on::before{display:none!important}
 .tabbar svg{width:21px!important;height:21px!important;stroke-width:1.4!important}
 main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+
+/* 영상: 내가 걸은 길 (2026.12) */
+.walkfilm .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center;max-width:980px}
+.walkfilm video{display:block;width:100%;aspect-ratio:9/16;background:#f8f4ec;border-radius:6px;border:1px solid var(--rule)}
+.walkfilm h2{font-size:clamp(30px,3.6vw,44px);margin:10px 0 20px}
+.walkfilm p{margin:0;max-width:34ch;font-size:16px;line-height:1.9;word-break:keep-all}
+.walkfilm .wf-n{margin-top:22px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--mute)}
+@media(max-width:700px){.walkfilm .wrap{grid-template-columns:minmax(0,1fr)}.walkfilm .wf-t{order:-1}.walkfilm .wf-v{max-width:320px;width:100%;margin:0 auto}}
 </style>
 <style>
 /* 메인 사이트와 같은 탭바 (휴대폰·태블릿) */
@@ -366,6 +374,16 @@ body{padding-bottom:92px}
     <span class="wk" id="iwk" aria-hidden="true"></span>
   </div>
   <p class="ifoot" id="iFoot"></p><div class="orn orn-l" aria-hidden="true"><i></i><b></b></div>
+</div></section>
+
+<section class="band walkfilm" id="film"><div class="wrap">
+  <div class="wf-v"><video src="/videos/walked-paths-2026.mp4" poster="/photos/poster-walked-paths.jpg" controls playsinline preload="none" aria-label="영상 내가 걸은 길, 70초"></video></div>
+  <div class="wf-t">
+    <div class="lbl">2026 가을 · 겨울</div>
+    <h2>내가 걸은 길</h2>
+    <p>종로의 궁궐 담장에서 시작해 눈 덮인 능선까지. 10월부터 12월까지 걸은 열아홉 번의 길을 70초에 담았습니다.</p>
+    <p class="wf-n">음악 「나중에 그리울 오늘」 · Kan Eiko</p>
+  </div>
 </div></section>
 
 <section class="band" id="journal"><div class="wrap">
