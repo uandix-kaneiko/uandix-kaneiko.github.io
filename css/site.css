@@ -1715,3 +1715,14 @@ html:not([data-light=white]):not([data-light=dark]) .ab-id figure{--fr:var(--wal
 [data-light=dark] .ab-id figure>:first-child{box-shadow:0 1px 2px rgba(0,0,0,.5),0 16px 26px -14px rgba(0,0,0,.75)}
 .ab-id figure figcaption{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:16px!important;font-family:"Gowun Batang",serif;font-size:12.5px;letter-spacing:.04em;color:var(--mute)}
 .ab-id figure figcaption::before{content:"";width:22px;height:1px;background:currentColor;opacity:.5}
+
+/* 준비 중인 계절 작품집 */
+.lat-soon{cursor:default;opacity:.78!important}
+.lat-soon .lbk{filter:drop-shadow(0 14px 14px rgba(40,28,18,.10))!important}
+.lbk-soon .lbk-sp{opacity:.55}
+.lbk-soon .lbk-blank{display:flex!important;align-items:center;justify-content:center;background:color-mix(in srgb,var(--sc) 10%,#F6F2EA);color:color-mix(in srgb,var(--sc) 55%,#8a7f72);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 22%,transparent)!important}
+.lbk-soon .lbk-blank svg{width:46%;opacity:.7}
+.lbk-soon .lbk-tx b{color:#8a7f72}
+.lat-soon .lat-sl b{color:var(--mute)}
+.lat-soon .lat-sl i{font-style:normal;margin-top:4px;padding:2px 9px;border:1px solid color-mix(in srgb,var(--sc) 45%,transparent);border-radius:999px;font-size:11px;letter-spacing:.08em;color:color-mix(in srgb,var(--sc) 70%,var(--ink))}
+@media(min-width:820px){.lat-shelf{grid-template-columns:repeat(4,minmax(0,1fr))!important;max-width:none!important}}
