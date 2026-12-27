@@ -1031,7 +1031,8 @@ html[data-light=dark] .gate{--sr-wall:#12100e;--sr-sh:rgba(0,0,0,.75);--sr-light
  .ab-toc .tt b{font-size:18px;letter-spacing:.14em}
  .srg{padding:56px 24px 56px}.srg-head{margin-bottom:34px}.srg-body{gap:34px}.srg-art{width:100%}
 
- .ab-note{padding-bottom:calc(52px + 90px + env(safe-area-inset-bottom))!important}
+ .ab-note{padding-bottom:52px!important}
+ .ab-five.band{padding-bottom:calc(52px + 90px + env(safe-area-inset-bottom))!important}
 }
 .srg-seasons{display:grid;grid-template-columns:repeat(2,max-content);gap:8px 26px}
 @media (max-width:700px){.srg-seasons{justify-content:center;text-align:left}}
