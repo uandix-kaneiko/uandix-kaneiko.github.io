@@ -221,6 +221,7 @@
 /* 머리글 작은 LP */
 .wm .wm-bar .wm-pp.wm-mini,.wm-dock .wm-bar .wm-pp.wm-mini{position:relative;isolation:isolate;background:none;color:var(--wm-vin)}
 .wm-mini svg{width:11px;height:11px;position:relative}
+.wm-mw{display:none;position:relative;width:96px;height:22px;flex:none;margin-left:6px}.wm-mw svg{position:absolute;inset:0;width:100%;height:100%;fill:currentColor;opacity:.32}.wm-mw-on{position:absolute;inset:0;clip-path:inset(0 100% 0 0)}.wm-mw-on svg{opacity:1;fill:#d98a62}
 .wm-mini::after{inset:30%}
 .wm-say small i{display:inline}.wm-say small .sep{}
 @media (max-width:420px){.wm-panel .wm-k{font-size:10px;letter-spacing:.11em}.wm-say small i{display:block}.wm-dt{display:none}.wm .wm-panel,.wm-dock .wm-panel{padding:18px 16px 12px}.wm-vinyl,.wm .wm-disc,.wm .wm-ctl .wm-pp.wm-disc{width:84px;height:84px}.wm .wm-ctl .wm-sk{width:44px;height:44px}.wm-mk{width:38px}.wm-panel .wm-t b{font-size:16.5px}.wm-say{font-size:15.5px}}
@@ -243,7 +244,7 @@
 </div>
 <div class="wm-bar">
   <button type="button" class="wm-pp wm-mini" data-r="pp" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
-  <button type="button" class="wm-title" data-r="open" aria-expanded="false" aria-label="재생기 열기"><img class="wm-cover" data-r="cv" alt=""><span class="wm-n"><b data-r="name">음악 켜기</b><small data-r="mt">눌러서 듣기</small></span><span class="wm-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <button type="button" class="wm-title" data-r="open" aria-expanded="false" aria-label="재생기 열기"><img class="wm-cover" data-r="cv" alt=""><span class="wm-n"><b data-r="name">음악 켜기</b><small data-r="mt">눌러서 듣기</small></span><span class="wm-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="wm-mw" aria-hidden="true"><svg data-r="mw" preserveAspectRatio="none"></svg><span class="wm-mw-on" data-r="mwon"><svg data-r="mw2" preserveAspectRatio="none"></svg></span></span></button>
 </div>`;
   const $ = k => el.querySelector('[data-r="' + k + '"]');
   $("volrow").innerHTML = volWorks
@@ -261,6 +262,8 @@
     const W = N * 4, H = 60;
     const bars = v.map((y, i) => { const h = Math.max(4, y * H); return '<rect x="' + (i * 4 + .9) + '" y="' + ((H - h) / 2).toFixed(1) + '" width="1.9" height="' + h.toFixed(1) + '" rx=".95"/>'; }).join("");
     ["wv", "wv2"].forEach(k => { $(k).setAttribute("viewBox", "0 0 " + W + " " + H); $(k).innerHTML = bars; });
+    const M = 44, mb = Array.from({ length: M }, (_, i) => v[Math.floor(i * (N - 1) / (M - 1))]).map((y, i) => { const h = Math.max(3, y * 24); return '<rect x="' + (i * 3 + .5) + '" y="' + ((24 - h) / 2).toFixed(1) + '" width="1.6" height="' + h.toFixed(1) + '" rx=".8"/>'; }).join("");
+    ["mw", "mw2"].forEach(k => { $(k).setAttribute("viewBox", "0 0 " + (M * 3) + " 24"); $(k).innerHTML = mb; });
   }
   const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
   let dragging = false, started = false;
@@ -293,7 +296,7 @@
     $("mt").textContent = (playing || started) ? fmt(t) + " / " + fmt(d) : "눌러서 듣기";
     $("s").value = d ? (t / d) * 100 : 0;
     const pc = d ? Math.min(100, (t / d) * 100) : 0;
-    $("wvon").style.clipPath = "inset(0 " + (100 - pc) + "% 0 0)"; $("head").style.left = pc + "%";
+    $("wvon").style.clipPath = "inset(0 " + (100 - pc) + "% 0 0)"; $("mwon").style.clipPath = "inset(0 " + (100 - pc) + "% 0 0)"; $("head").style.left = pc + "%";
   }
   $("pp").onclick = $("pp2").onclick = () => { started = true; api.toggle(); };
   $("prev").onclick = () => api.prev(); $("next").onclick = () => api.next();

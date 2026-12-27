@@ -196,6 +196,79 @@ footer .homelink{color:var(--ink);border-bottom:1px solid var(--mute)}
 .mc-go{color:var(--mute);font-size:18px}
 @media (prefers-color-scheme:dark){.mycard{background:color-mix(in srgb,var(--bg) 85%,#fff 15%)}}
 .brandband .lg-d{display:none}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .brandband .lg-l{display:none}:root:not([data-theme=light]) .brandband .lg-d{display:block}}:root[data-theme=dark] .brandband .lg-l{display:none}:root[data-theme=dark] .brandband .lg-d{display:block}
+
+/* 2026.12 에디토리얼 다듬기: 오디오 필 · 서브탭 · 기록 카드 · 4탭 독 */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wm-dock .wm-bar{border:1px solid color-mix(in srgb,#E8D9BE 26%,transparent)!important;background:color-mix(in srgb,var(--ink) 5%,transparent)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 8%,transparent),0 8px 22px -14px rgba(0,0,0,.5);border-radius:999px}
+.wm-dock .wm-mw{display:block;color:var(--ink);width:64px}
+.wm-dock .wm-n{flex:1 0 auto;min-width:0}
+@media(max-width:600px){.top .wm-slot{flex:1 1 100%;max-width:none}}
+@media(max-width:370px){.wm-dock .wm-mw{width:44px}}
+.top nav a{position:relative}
+.top nav a[aria-current=true]{color:var(--ink)}
+.top nav a[href^="#"][aria-current=true]::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:1px;background:#C2A574}
+.top nav a[href^="#"][aria-current=true]::before{content:"";position:absolute;left:50%;bottom:-1px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#C2A574}
+.istat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:26px 0 8px;max-width:560px}
+.istat .sc{display:grid;gap:2px;padding:16px 16px 14px;border:1px solid color-mix(in srgb,#C2A574 38%,transparent);border-radius:12px;background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.istat b{font:500 clamp(24px,6.4vw,30px)/1.1 "Cormorant Garamond","Gowun Batang",serif;color:#C9A878;letter-spacing:.01em}
+.istat b em{font-style:normal;font-size:.62em;margin-left:3px;color:inherit}
+.istat span{margin-top:8px;font-size:14px;color:var(--ink)}
+.istat small{font-size:11px;letter-spacing:.08em;color:var(--mute)}
+.istat i{font-style:normal;margin-top:10px;padding-top:9px;border-top:1px solid color-mix(in srgb,#C2A574 26%,transparent);font-size:12.5px;color:var(--mute)}
+:root[data-theme=light] .istat b{color:#9a6f3e}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .istat b{color:#9a6f3e}:root:not([data-theme=dark]) .tabbar a.on{color:#8a6a3e}}
+.tabbar a.on{background:none!important;color:#C9A878;position:relative}
+.tabbar a.on::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:1px;background:#C2A574}
+.tabbar a.on::after{content:"";position:absolute;bottom:1px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#C2A574}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tabbar{background:color-mix(in srgb,#1b1815 88%,transparent);border-color:color-mix(in srgb,#E8D9BE 16%,transparent)}:root:not([data-theme=light]) .tabbar a{color:#a99d8f}}
+:root[data-theme=dark] .tabbar{background:color-mix(in srgb,#1b1815 88%,transparent);border-color:color-mix(in srgb,#E8D9BE 16%,transparent)}:root[data-theme=dark] .tabbar a{color:#a99d8f}
+:root[data-theme=light] .tabbar a.on{color:#8a6a3e}
+
+/* OBSIDIAN EDITORIAL (2026.12) — 기존 90% 유지 · 디테일 10% */
+:root{--gold:#C2A574;--pt:#B9C2CA}
+:root[data-season=spring]{--pt:#9BAE8C}:root[data-season=summer]{--pt:#3E7A68}:root[data-season=autumn]{--pt:#A47B4F}:root[data-season=winter]{--pt:#B9C2CA}
+/* ① 브랜드 */
+.mark{gap:12px!important}
+.mark small{letter-spacing:.28em!important;font-size:10.5px!important;margin-top:4px}
+.lm::before{opacity:.55!important}
+.top::after{opacity:.32!important}
+/* ② 오디오: 낮고 은은하게 */
+.wm-dock .wm-bar{border-color:color-mix(in srgb,#E8D9BE 14%,transparent)!important;background:color-mix(in srgb,var(--ink) 3%,transparent)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding-top:2px!important;padding-bottom:2px!important}
+.wm-dock .wm-bar .wm-pp{transform:scale(.88)}
+.wm-dock .wm-n b{font-size:13px}
+.wm-dock .wm-mw{height:16px}
+.wm-dock .wm-mw svg{opacity:.22}
+.wm-dock .wm-mw-on svg{fill:var(--gold)}
+/* ③ 서브 메뉴: 점 없이 1px 골드 밑줄 */
+.top nav a[href^="#"][aria-current=true]::before{display:none!important}
+.top nav a[href^="#"][aria-current=true]::after{background:var(--gold);bottom:8px}
+/* ④ 소개 문구 */
+.intro .lbl{letter-spacing:.32em;color:var(--mute)}
+.intro h1{font-family:"Gowun Batang","Noto Serif KR",serif;font-weight:400;line-height:1.62;letter-spacing:-.005em;margin-top:6px}
+.isun{opacity:.82;filter:blur(.3px)}
+/* ⑤ 에디토리얼 통계 */
+.istat{grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:0;margin:38px 0 6px;max-width:440px;align-items:end}
+.istat .sc{border:0!important;background:none!important;padding:0 0 0 0;gap:4px}
+.istat .sc:last-of-type{padding-left:28px}
+.istat .sv{width:1px;align-self:stretch;background:linear-gradient(transparent,var(--gold) 20%,var(--gold) 80%,transparent);opacity:.7;margin:0 0 0 0}
+.istat .sc:first-child{padding-right:28px}
+.istat b{font:400 clamp(34px,9vw,44px)/1 "Cormorant Garamond","Gowun Batang",serif!important;letter-spacing:.005em}
+.istat b em{font-size:.42em!important;margin-left:4px;letter-spacing:.06em;color:var(--mute)!important;font-family:"Gowun Batang",serif}
+.istat span{margin-top:6px;font-size:12.5px;letter-spacing:.14em;color:var(--mute)}
+.istat .sf{grid-column:1/-1;margin:20px 0 0;font-size:12px;letter-spacing:.06em;color:var(--mute);font-family:"Gowun Batang",serif}
+/* ⑥ 능선 일러스트 */
+.iridge .rl .gl{color:var(--gold)}
+.iridge .rl path[stroke-dasharray]{color:var(--gold);opacity:.45}
+.iridge .rl .far2{display:block}
+/* ⑨ 아래 메뉴 아이콘 통일 */
+.tabbar svg{stroke-width:1.4}
+.tabbar a.on svg{stroke:var(--gold)}
+
+.tabbar{transition:transform .38s cubic-bezier(.3,.7,.2,1),opacity .3s}
+body.tab-hide .tabbar{transform:translateY(calc(100% + 26px + env(safe-area-inset-bottom)));opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.tabbar{transition:none}}
+.istat b{font-family:"Gowun Batang","Noto Serif KR",serif!important;font-size:clamp(30px,8vw,38px)!important;letter-spacing:-.01em}
+@media(max-width:700px){.wm-dock .wm-mw{display:none!important}}
 </style>
 <style>
 /* 메인 사이트와 같은 탭바 (휴대폰·태블릿) */
@@ -221,14 +294,16 @@ body{padding-bottom:92px}
 <section class="intro"><div class="wrap">
   <i class="isun" aria-hidden="true"></i>
   <div class="lbl">걷고 · 머물고 · 쓰다</div>
-  <h1>능선을 따라 걷다 멈춘 자리마다,<br>그날의 계절을 적어 둡니다.</h1>
-  <p id="iSum"></p>
+  <h1>능선을 따라 걷다<br>멈춘 자리마다,<br>그날의 계절을 적어 둡니다.</h1>
+  <p id="iSum" class="sr"></p>
+  <div class="istat" id="iStat"></div>
   <div class="iridge" aria-hidden="true">
     <svg class="rl" viewBox="0 0 1200 170" preserveAspectRatio="none">
+      <path class="far2" d="M0 96 L90 84 L160 92 L240 64 L320 80 L400 58 L470 72 L560 52 L640 74 L720 60 L800 70 L880 44 L960 66 L1040 56 L1120 70 L1200 62 L1200 170 L0 170Z" fill="var(--pt)" opacity=".06"/>
       <path class="far" d="M0 112 L70 100 L120 106 L200 76 L250 90 L300 82 L370 50 L430 84 L470 78 L540 96 L610 70 L660 86 L720 80 L790 58 L850 82 L900 74 L980 48 L1040 72 L1090 66 L1150 84 L1200 78 L1200 170 L0 170Z" fill="currentColor" opacity=".07"/>
       <path d="M0 136 L110 120 L190 128 L290 104 L360 118 L450 110 L530 124 L640 100 L720 114 L800 106 L880 116 L960 96 L1040 104 L1120 92 L1200 100 L1200 170 L0 170Z" fill="currentColor" opacity=".09"/>
       <path d="M0 162 C200 160 380 152 540 140 S820 98 960 82 S1110 70 1200 76 L1200 170 L0 170Z" fill="var(--bg)"/>
-      <path d="M0 162 C200 160 380 152 540 140 S820 98 960 82 S1110 70 1200 76" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <path class="gl" d="M0 162 C200 160 380 152 540 140 S820 98 960 82 S1110 70 1200 76" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
       <path d="M300 170 C430 168 470 162 440 157 C405 151 540 150 620 141 C690 133 650 126 740 117 C820 108 890 94 952 84" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="1 6" opacity=".6" vector-effect="non-scaling-stroke"/>
     </svg>
     <span class="wk" id="iwk"></span>
@@ -346,7 +421,7 @@ const SEASON=p=>{const m=+String(p.date).split(".")[1];return m>=3&&m<=5?["봄",
 const meta=p=>`<div class="meta"><span class="t"><i class="sdot" style="background:${SEASON(p)[1]}" title="${SEASON(p)[0]}"></i>${esc(p.type)}</span><span>${esc(p.dateLabel||p.date)}</span><span>${esc(p.region)}</span></div>`;
 const fmt=n=>n.toLocaleString("ko-KR");
 /* 표지 */
-{const ps=P.filter(p=>p.km>0),km=ps.reduce((t,p)=>t+p.km,0),m=parseInt([...ps].pop().date.slice(5,7));iSum.innerHTML=`${[...ps].pop().date.slice(0,4)}년 ${m}월부터 <b>${ps.length}번</b>, <b>${km.toFixed(1)}km</b>를 걸었어요.`}
+{const ps=P.filter(p=>p.km>0),km=ps.reduce((t,p)=>t+p.km,0),m=parseInt([...ps].pop().date.slice(5,7));iSum.innerHTML=`${[...ps].pop().date.slice(0,4)}년 ${m}월부터 <b>${ps.length}번</b>, <b>${km.toFixed(1)}km</b>를 걸었어요.`;const y0=[...ps].pop().date.slice(0,4);iStat.innerHTML=`<div class="sc"><b>${ps.length}<em>번</em></b><span>산행</span></div><i class="sv" aria-hidden="true"></i><div class="sc"><b>${km.toFixed(1)}<em>km</em></b><span>누적 거리</span></div><p class="sf">${y0}년 ${m}월부터의 기록</p>`}
 /* 목차 */
 let filter="all";
 function renderList(){
@@ -404,14 +479,22 @@ renderList();show();
 </script>
 <script src="/js/visit.js?v=20261201u"></script>
 <script>(function(){function t(){if(window.AtelierVisit)AtelierVisit.track("trail"+(location.hash?"/"+location.hash.replace(/^#\/?/,"").replace(/[^a-z0-9-]/gi,"").slice(0,60):""));}t();addEventListener("hashchange",t);})();</script>
-<script src="/music.js?v=20261226b" defer></script>
+<script src="/music.js?v=20261227a" defer></script>
 <script>
 /* 첫머리 능선 위의 걷는 사람 (계절별, 움직임 없음) */
 (function(){const m=new Date().getMonth()+1,se=m<=2||m===12?"winter":m<=5?"spring":m<=8?"summer":"autumn",
- el=document.getElementById("iwk"),src="../brand/walker-"+se+".svg?v=20261203c";if(!el)return;
+ el=document.getElementById("iwk"),src="../brand/walker-"+se+".svg?v=20261203c";document.documentElement.dataset.season=se;if(!el)return;
  el.innerHTML='<img src="'+src+'" alt="">';
  fetch(src).then(r=>r.text()).then(t=>{if(t.indexOf("<svg")>-1)el.innerHTML=t}).catch(()=>{});})();
 </script>
-<nav class="tabbar" aria-label="빠른 이동"><a href="/" data-tab="exhibition"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1"/><rect x="6.5" y="7.5" width="11" height="9"/><path d="M6.5 15l3-3 2.5 2.5 2-2 3.5 3.5"/></svg>전시관</a><a href="/#/literature" data-tab="literature"><svg viewBox="0 0 24 24"><path d="M12 3c3 3 5 6.5 5 9.5L12 21l-5-8.5C7 9.5 9 6 12 3z"/><path d="M12 21v-6"/><circle cx="12" cy="12" r="1.3"/></svg>문학</a><a href="/trail/" data-tab="trail" class="on" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="16.5" cy="7" r="2"/><path d="M2.5 19l5.5-8 3.5 5 2.5-3 7.5 6"/></svg>능선</a><a href="/#/music" data-tab="music"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 6.5a5.5 5.5 0 0 1 5.5 5.5"/></svg>음악</a><a href="/#/about" data-tab="about"><svg viewBox="0 0 24 24"><path d="M3 17h18"/><path d="M6.5 17c0-6 2.5-9.5 5.5-9.5s5.5 3.5 5.5 9.5"/><path d="M7.2 13.2h9.6"/></svg>작가</a><a href="/#/traces" data-tab="traces"><svg viewBox="0 0 24 24"><ellipse cx="8.2" cy="8" rx="2.6" ry="3.9"/><path d="M6.6 13.8h3.2"/><ellipse cx="15.8" cy="14.2" rx="2.6" ry="3.9"/><path d="M14.2 20h3.2"/></svg>흔적</a></nav>
+<nav class="tabbar t6" aria-label="빠른 이동"><a href="/" data-tab="exhibition"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1"/><rect x="6.5" y="7.5" width="11" height="9"/><path d="M6.5 15l3-3 2.5 2.5 2-2 3.5 3.5"/></svg>전시관</a><a href="/#/literature" data-tab="literature"><svg viewBox="0 0 24 24"><path d="M12 3c3 3 5 6.5 5 9.5L12 21l-5-8.5C7 9.5 9 6 12 3z"/><path d="M12 21v-6"/><circle cx="12" cy="12" r="1.3"/></svg>문학</a><a href="/trail/" data-tab="trail" class="on" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="16.5" cy="7" r="2"/><path d="M2.5 19l5.5-8 3.5 5 2.5-3 7.5 6"/></svg>능선</a><a href="/#/music" data-tab="music"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 6.5a5.5 5.5 0 0 1 5.5 5.5"/></svg>음악</a><a href="/#/about" data-tab="about"><svg viewBox="0 0 24 24"><path d="M3 17h18"/><path d="M6.5 17c0-6 2.5-9.5 5.5-9.5s5.5 3.5 5.5 9.5"/><path d="M7.2 13.2h9.6"/></svg>작가</a><a href="/#/traces" data-tab="traces"><svg viewBox="0 0 24 24"><ellipse cx="8.2" cy="8" rx="2.6" ry="3.9"/><path d="M6.6 13.8h3.2"/><ellipse cx="15.8" cy="14.2" rx="2.6" ry="3.9"/><path d="M14.2 20h3.2"/></svg>흔적</a></nav>
+<script>
+(()=>{const L=[...document.querySelectorAll('.top nav a[href^="#"]')],S=L.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const set=()=>{let k=0;S.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)k=i});L.forEach((a,i)=>a.setAttribute('aria-current',i===k?'true':'false'))};
+addEventListener('scroll',set,{passive:true});set();})();
+(()=>{let y0=scrollY,acc=0;addEventListener('scroll',()=>{const y=scrollY,d=y-y0;y0=y;acc=(Math.sign(d)===Math.sign(acc))?acc+d:d;
+if(y<120||acc<-24)document.body.classList.remove('tab-hide');else if(acc>36)document.body.classList.add('tab-hide');
+if(innerHeight+y>=document.documentElement.scrollHeight-40)document.body.classList.remove('tab-hide');},{passive:true});})();
+</script>
 </body>
 </html>
