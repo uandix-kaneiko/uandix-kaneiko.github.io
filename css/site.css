@@ -1726,3 +1726,27 @@ html:not([data-light=white]):not([data-light=dark]) .ab-id figure{--fr:var(--wal
 .lat-soon .lat-sl b{color:var(--mute)}
 .lat-soon .lat-sl i{font-style:normal;margin-top:4px;padding:2px 9px;border:1px solid color-mix(in srgb,var(--sc) 45%,transparent);border-radius:999px;font-size:11px;letter-spacing:.08em;color:color-mix(in srgb,var(--sc) 70%,var(--ink))}
 @media(min-width:820px){.lat-shelf{grid-template-columns:repeat(4,minmax(0,1fr))!important;max-width:none!important}}
+
+/* 첫 연작 산문시집 — 하드커버 */
+.hb-wrap{display:flex;flex-direction:column;align-items:center;gap:22px}
+.hb{--w:clamp(230px,30vw,340px);--cl:#1f2733;--gd1:#e9d6a8;--gd2:#b8955c;position:relative;width:var(--w);aspect-ratio:3/4.25;display:flex;filter:drop-shadow(0 34px 34px rgba(0,0,0,.45)) drop-shadow(0 6px 8px rgba(0,0,0,.35));transform:perspective(1400px) rotateY(-4deg);transform-origin:left center;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.hb:hover{transform:perspective(1400px) rotateY(-1deg)}
+.hb-spine{flex:0 0 9%;position:relative;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#141a23 0%,#2a3442 38%,#1a212c 70%,#121820 100%);box-shadow:inset -3px 0 4px rgba(0,0,0,.45)}
+.hb-spine b,.hb-spine i{position:absolute;left:50%;writing-mode:vertical-rl;transform:translateX(-50%);color:var(--gd2);background:linear-gradient(180deg,var(--gd1),var(--gd2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hb-spine b{top:12%;font:400 calc(var(--w)*.04)/1 "Gowun Batang",serif;letter-spacing:.18em}
+.hb-spine i{bottom:9%;font:500 calc(var(--w)*.026)/1 "Cormorant Garamond",serif;font-style:normal;letter-spacing:.24em}
+.hb-cover{flex:1;position:relative;display:flex;flex-direction:column;padding:13% 12% 10%;border-radius:0 4px 4px 0;background-color:var(--cl);background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 25% 10%,rgba(255,255,255,.07),transparent 60%);box-shadow:inset 8px 0 12px -8px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.04)}
+.hb-cover>span:not(.hb-lines){color:transparent;background:linear-gradient(170deg,var(--gd1) 10%,var(--gd2) 55%,#e6cf9d 90%);-webkit-background-clip:text;background-clip:text}
+.hb-k{font:400 calc(var(--w)*.038)/1 "Gowun Batang",serif;letter-spacing:.32em}
+.hb-lines{position:relative;display:block;height:calc(var(--w)*.06);margin:22% 0 9%}
+.hb-lines i{position:absolute;left:0;height:1px;background:linear-gradient(90deg,var(--gd2),var(--gd1) 50%,transparent);opacity:.85}
+.hb-lines i:first-child{top:0;width:78%}.hb-lines i:last-child{bottom:0;width:62%;left:16%}
+.hb-t{font:400 calc(var(--w)*.108)/1.32 "Gowun Batang",serif;letter-spacing:-.01em}
+.hb-s{margin-top:5%;font:400 calc(var(--w)*.046)/1.4 "Gowun Batang",serif;letter-spacing:.06em}
+.hb-au{margin-top:auto;font:italic 500 calc(var(--w)*.062)/1 "Cormorant Garamond",serif;letter-spacing:.04em}
+.hb-pub{margin-top:4%;font:500 calc(var(--w)*.024)/1 "Cormorant Garamond",serif;letter-spacing:.34em;opacity:.8}
+.hb-pages{position:absolute;right:-6px;top:5px;bottom:5px;width:6px;border-radius:0 2px 2px 0;background:repeating-linear-gradient(180deg,#f3ecdf 0 1px,#d9cfbd 1px 2px);box-shadow:inset 1px 0 0 rgba(0,0,0,.2)}
+.hb-ribbon{position:absolute;left:58%;bottom:-26px;width:10px;height:44px;background:linear-gradient(90deg,#7a2e2a,#9b3d36 50%,#6e2723);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);z-index:-1}
+.hb-cap{margin:6px 0 0;font:500 11px/1 "Cormorant Garamond",serif;letter-spacing:.34em;opacity:.6}
+@media(max-width:700px){.hb{--w:min(66vw,280px)}}
+@media(prefers-reduced-motion:reduce){.hb{transform:none}}

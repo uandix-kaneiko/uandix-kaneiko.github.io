@@ -338,7 +338,11 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
 </div></section>`
       + toonBand()
       + `<section class="book-band" id="book"><div class="wrap two">
-  <div class="cover-book reveal"><div class="k" style="color:#65574a">${esc(b.kind)}</div><div><div class="t">닿을 수 없는<br>계절</div><div class="s">평행선의 연대</div></div><div style="font-family:var(--serif)">${esc(D.site.author)}</div></div>
+  <div class="hb-wrap reveal"><div class="hb" role="img" aria-label="${esc(b.kind)} 《닿을 수 없는 계절: 평행선의 연대》 · ${esc(D.site.author)}">
+    <span class="hb-spine" aria-hidden="true"><b>닿을 수 없는 계절</b><i data-noi18n>KAN EIKO</i></span>
+    <span class="hb-cover"><span class="hb-k">${esc(b.kind)}</span><span class="hb-lines" aria-hidden="true"><i></i><i></i></span><span class="hb-t">닿을 수 없는<br>계절</span><span class="hb-s">평행선의 연대</span><span class="hb-au" data-noi18n>Kan Eiko</span><span class="hb-pub" data-noi18n>ATELIER KANEIKO</span></span>
+    <span class="hb-pages" aria-hidden="true"></span><span class="hb-ribbon" aria-hidden="true"></span>
+  </div><p class="hb-cap" data-noi18n>FIRST EDITION · HARDCOVER</p></div>
   <div class="reveal"><div class="k" style="color:inherit;opacity:.75">THE BOOK · 아홉 개의 정거장</div>
     ${b.about.map(t => `<p class="serif" style="font-size:18px;line-height:1.95;margin:18px 0 0">${esc(t)}</p>`).join("")}
     <ol class="stops">${b.stops.map((s, i) => `<li><span>${String(i + 1).padStart(2, "0")}</span>${esc(s)}</li>`).join("")}<li style="opacity:.75"><span>끝</span>${esc(b.end)}</li></ol>
