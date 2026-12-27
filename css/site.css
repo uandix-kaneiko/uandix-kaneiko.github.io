@@ -1535,3 +1535,59 @@ html{overflow-anchor:none}
 /* 펼친 책: 본문 한 단계 키우고 서명은 작게 */
 .bk2-page span{font-size:max(12px,calc(var(--pw) * .053))}
 .bk2-sgn{width:clamp(78px,8.6vw,116px)}
+
+/* THE LITERARY ATELIER — 계절별 문학 작품집 (2026.12) */
+.lbk{--w:clamp(200px,28vw,300px);position:relative;display:flex;width:var(--w);aspect-ratio:3/4.15;filter:drop-shadow(0 22px 26px rgba(40,28,18,.22)) drop-shadow(0 3px 4px rgba(40,28,18,.12))}
+.lbk.sm{--w:clamp(78px,11vw,104px)}
+.lbk-sp{flex:0 0 7%;background:linear-gradient(90deg,color-mix(in srgb,var(--sc) 70%,#000) 0%,color-mix(in srgb,var(--sc) 88%,#fff) 45%,color-mix(in srgb,var(--sc) 75%,#000) 100%);border-radius:3px 0 0 3px;position:relative;overflow:hidden}
+.lbk-sp i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font:500 9px/1 "Cormorant Garamond",serif;letter-spacing:.32em;color:rgba(255,255,255,.78)}
+.lbk.sm .lbk-sp i{display:none}
+.lbk-cv{flex:1;position:relative;display:flex;flex-direction:column;border-radius:0 4px 4px 0;overflow:hidden;background:#F4EFE6;background-image:repeating-linear-gradient(0deg,rgba(80,60,40,.025) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(80,60,40,.02) 0 1px,transparent 1px 4px);box-shadow:inset 6px 0 10px -6px rgba(0,0,0,.25),inset 0 0 0 1px rgba(60,40,20,.08)}
+.lbk-ph{display:block;margin:9% 10% 0;aspect-ratio:4/3.6;overflow:hidden;box-shadow:0 0 0 1px rgba(60,40,20,.1)}
+.lbk-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.lbk-winter .lbk-ph img{filter:grayscale(1) contrast(1.05) brightness(1.02)}
+.lbk-autumn .lbk-ph img{filter:sepia(.18) saturate(.9)}
+.lbk-tx{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:7% 8% 7%;color:#2a2420}
+.lbk-tx small{font:500 calc(var(--w)*.026)/1.5 "Cormorant Garamond",serif;letter-spacing:.28em;color:#7a6d60}
+.lbk-tx em{font-style:normal;margin-top:5%;font:500 calc(var(--w)*.03)/1 "Cormorant Garamond",serif;letter-spacing:.3em;color:var(--sc)}
+.lbk-tx b{margin-top:4%;font:400 calc(var(--w)*.074)/1.25 "Gowun Batang",serif;letter-spacing:-.01em}
+.lbk-th{margin-top:3%;font:400 calc(var(--w)*.036)/1.4 "Gowun Batang",serif;color:#6f6458}
+.lbk-au{margin-top:auto;width:42%}
+.lbk.sm .lbk-tx small,.lbk.sm .lbk-th,.lbk.sm .lbk-au{display:none}
+.lbk.sm .lbk-tx{padding-top:10%}
+.lat-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center;margin:clamp(30px,5vw,56px) 0 clamp(26px,4vw,40px);padding:clamp(26px,4vw,46px) clamp(18px,4vw,50px);border-radius:6px;background:linear-gradient(150deg,color-mix(in srgb,var(--sc) 9%,transparent),transparent 65%)}
+.lat-hb{display:block;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.lat-hb:hover{transform:translateY(-4px) rotate(-.6deg)}
+.lat-hi h2{margin:10px 0 6px;font:400 clamp(30px,4vw,44px)/1.2 "Gowun Batang",serif}
+.lat-th{margin:0;font-family:"Gowun Batang",serif;font-size:17px;color:var(--mute)}
+.lat-ct{margin:18px 0 0;font-size:13px;letter-spacing:.06em;color:var(--mute)}
+.lat-ct span{color:var(--sc)}
+.lat-go{display:inline-block;margin-top:22px;padding-bottom:4px;border-bottom:1px solid var(--sc);color:var(--ink);text-decoration:none;font-family:"Gowun Batang",serif}
+.lat-shelf{display:flex;gap:clamp(18px,4vw,34px);align-items:flex-end;padding:0 0 22px;margin:0 0 clamp(30px,5vw,50px);border-bottom:1px solid var(--line);position:relative}
+.lat-shelf::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:6px;background:linear-gradient(rgba(60,40,20,.08),transparent);transform:translateY(100%)}
+.lat-sb{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;color:var(--mute);opacity:.62;transition:opacity .3s,transform .4s}
+.lat-sb.on,.lat-sb:hover{opacity:1}
+.lat-sb.on{transform:translateY(-6px)}
+.lat-sl{font-family:"Gowun Batang",serif;font-size:13.5px;color:var(--ink)}
+.lat-sl em{font-style:normal;margin-left:6px;font-size:12px;color:var(--mute)}
+.lat-sb.on .lat-sl{border-bottom:1px solid var(--gold,#C2A574);padding-bottom:2px}
+.lat-toc{scroll-margin-top:90px}
+.lat-ol li a{position:relative}
+.lat-ol .go{font-style:normal;align-self:center;color:var(--mute);opacity:.5;transition:transform .3s,opacity .3s,color .3s}
+.lat-ol a:hover .go{opacity:1;color:var(--sc);transform:translateX(4px)}
+.lat-ol .n{color:var(--sc)}
+.lat-arc{margin-top:clamp(40px,6vw,70px);padding-top:22px;border-top:1px solid var(--line)}
+.lat-yr{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;margin-top:14px}
+.lat-yr b{font:500 13px/1.4 "Cormorant Garamond",serif;letter-spacing:.2em;color:var(--ink)}
+.lat-yr span{display:flex;gap:10px;align-items:baseline;font-family:"Gowun Batang",serif;font-size:14px}
+.lat-yr a{color:var(--mute);text-decoration:none}.lat-yr a[aria-current=true]{color:var(--ink);border-bottom:1px solid currentColor}
+.lat-yr i{font-style:normal;color:var(--mute);opacity:.5}
+@media(max-width:700px){
+  .lat-hero{grid-template-columns:1fr;justify-items:center;text-align:center;padding:26px 16px 30px}
+  .lbk{--w:min(62vw,250px)}
+  .lbk.sm{--w:82px}
+  .lat-shelf{justify-content:center}
+}
+[data-light=dark] .lbk{filter:drop-shadow(0 22px 26px rgba(0,0,0,.5))}
+.lat-ol .m .dt{display:block}
+@media(max-width:700px){.lat-ol .m .dt{display:inline}.lat-ol .m .dt::before{content:" · "}}

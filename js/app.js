@@ -305,17 +305,32 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     return `<section class="band tight" id="webtoon"><div class="wrap">${head("웹툰", "Webtoon", `<span class="mute" style="font-size:14px">${ts.length}편</span>`)}<div class="toons">${ts.map(t => { const eps = t.episodes || [], last = eps[eps.length - 1], first = eps[0];
       return `<article class="toon reveal"><a class="toon-cover" href="${esc(t.hub || (first ? first.href : "#/literature"))}"><img src="${esc(t.cover)}" alt="《${esc(t.title)}》 표지" loading="lazy"></a><div class="toon-body"><div class="k">${esc(t.genre || "웹툰")}${t.status ? ` · ${esc(t.status)}` : ""}</div><h3 class="serif">《${esc(t.title)}》</h3>${t.en ? `<div class="en mute">${esc(t.en)}</div>` : ""}<p class="serif">${esc(t.blurb || "")}</p><ol class="toon-eps">${eps.map(e => `<li><a href="${esc(e.href)}"><span>제${e.no}화</span>${esc(e.title)}${e.date ? `<em>${esc(e.date)}</em>` : ""}</a></li>`).join("")}</ol><div class="toon-go">${first ? `<a class="more" href="${esc(first.href)}">${eps.length > 1 ? "제1화부터 " : ""}읽기 →</a>` : ""}${t.hub ? `<a class="more" href="${esc(t.hub)}">웹툰관 둘러보기 →</a>` : ""}</div>${t.credit ? `<p class="mute toon-credit">${esc(t.credit)}</p>` : ""}</div></article>`; }).join("")}</div></div></section>`;
   };
-  function literature() {
+  /* 계절별 문학 작품집 (THE LITERARY ATELIER) */
+  const LSEA = { spring: ["봄의 문장들", "설렘과 시작", "#8FA287", "SPRING"], summer: ["여름의 문장들", "자유와 열정", "#3D6A8A", "SUMMER"], autumn: ["가을의 문장들", "기억이 물드는 시간", "#C8714E", "AUTUMN"], winter: ["겨울의 문장들", "고요함에 머무는 시간", "#8E8A84", "WINTER"] };
+  const LCOVER = { "2026-autumn": "a12-boardwalk", "2026-winter": "tg06-forest-sky" };
+  const LORDER = ["spring", "summer", "autumn", "winter"];
+  const lcols = () => { const m = {}; D.writings.forEach(w => { if (w.season) (m[w.season] = m[w.season] || []).push(w); }); return Object.keys(m).sort((x, y) => { const [ya, sa] = x.split("-"), [yb, sb] = y.split("-"); return ya - yb || LORDER.indexOf(sa) - LORDER.indexOf(sb); }).map(k => ({ key: k, year: k.split("-")[0], sea: k.split("-")[1], items: m[k].slice().sort((p, q) => wkey(p).localeCompare(wkey(q))) })); };
+  const lnow = cs => { const mo = new Date().getMonth() + 1, se = mo <= 2 || mo === 12 ? "winter" : mo <= 5 ? "spring" : mo <= 8 ? "summer" : "autumn"; return cs.find(c => c.sea === se && c.year == (mo <= 2 ? new Date().getFullYear() - 1 : new Date().getFullYear())) || cs[cs.length - 1]; };
+  const lbook = (c, cls) => { const [ko, th, col, en] = LSEA[c.sea]; const ph = LCOVER[c.key] || (c.items[0] || {}).photo;
+    return `<span class="lbk ${cls || ""} lbk-${c.sea}" style="--sc:${col}"><span class="lbk-sp" aria-hidden="true"><i>${en} · ${c.year}</i></span><span class="lbk-cv"><span class="lbk-ph">${ph ? pic(ph, ko) : ""}</span><span class="lbk-tx"><small data-noi18n>ATELIER KANEIKO<br>LITERARY COLLECTION</small><em data-noi18n>${en} · ${c.year}</em><b>${ko}</b><span class="lbk-th">${th}</span><span class="lbk-au">${SIGN("lbk-sg")}</span></span></span></span>`; };
+  function literature(sel) {
     setExColors(current());
     const b = D.site.artist.book;
     document.title = "문학 전시실 · ATELIER KANEIKO";
-    const L = WS(), lead = L[0], rest = L.slice(1), exL = (current() || {}).label || "";
+    const cs = lcols(), now = lnow(cs), cur = cs.find(c => c.key === sel) || now;
     const first = w => esc((w.text || "").split("\n").filter(Boolean)[0] || "");
-    return `<section class="mag"><div class="wrap">
-  <header class="mag-mast reveal"><div class="mag-no" data-noi18n><span>ROOM 03 · LITERATURE</span><span>${esc(exL)} 호</span></div><h1>문학 전시실</h1><p>시와 산문, 그리고 첫 산문시집. 각 작품은 그 문장이 태어난 자리의 사진과 나란히 걸립니다. 최근에 쓴 글부터 걸었습니다.</p></header>
-  ${lead ? `<a class="mag-lead reveal" href="#/literature/${lead.id}">${lead.photo ? `<figure>${pic(lead.photo, lead.title)}</figure>` : ""}<div><div class="mag-k">이번 호의 글</div><h2>${esc(lead.title)}${draftTag(lead)}</h2><p class="mag-ex">${esc((lead.text || "").split("\n").filter(Boolean).slice(0, 3).join(" "))}…</p><div class="mag-meta">${esc(lead.place || "")} · ${esc(lead.date || "")}</div><span class="mag-go">글 읽기 →</span></div></a>` : ""}
-  <div class="mag-k mag-ck reveal"><span>CONTENTS</span><span>시와 산문 ${L.length}편</span></div>
-  <ol class="mag-toc">${rest.map((w, i) => `<li class="reveal"><a href="#/literature/${w.id}"><span class="n" data-noi18n>${String(i + 2).padStart(2, "0")}</span><span class="b"><b>${esc(w.title)}${draftTag(w)}</b><em>${first(w)}…</em></span><span class="m">${esc(w.place || "")}<br>${esc(w.date || "")}</span></a></li>`).join("")}</ol>
+    const [ko, th, col] = LSEA[cur.sea];
+    const years = [...new Set(cs.map(c => c.year))];
+    return `<section class="mag latr"><div class="wrap">
+  <header class="mag-mast reveal"><div class="mag-no" data-noi18n><span>ROOM 03 · LITERATURE</span><span>THE LITERARY ATELIER</span></div><h1>문학 전시실</h1><p>시와 산문, 그리고 첫 산문시집. 각 작품은 그 문장이 태어난 자리의 사진과 나란히 걸립니다. 계절마다 한 권씩, 작품집으로 묶어 둡니다.</p></header>
+  <div class="lat-hero reveal" style="--sc:${col}">
+    <a class="lat-hb" href="#/literature/s-${cur.key}" data-lopen aria-label="${ko} 펼쳐보기">${lbook(cur, "big")}</a>
+    <div class="lat-hi"><div class="mag-k">${cur === now ? "이번 계절의 작품집" : "작품집"}</div><h2>${ko}</h2><p class="lat-th">${th}</p><p class="lat-ct"><span data-noi18n>${LSEA[cur.sea][3]} · ${cur.year}</span> · 시와 산문 ${cur.items.length}편</p><a class="lat-go" href="#lat-toc" data-ltoc>작품집 펼쳐보기 →</a></div>
+  </div>
+  ${cs.length > 1 ? `<div class="lat-shelf reveal" role="tablist" aria-label="계절별 작품집">${cs.slice().reverse().map(c => `<a role="tab" aria-selected="${c === cur}" class="lat-sb${c === cur ? " on" : ""}" href="#/literature/s-${c.key}">${lbook(c, "sm")}<span class="lat-sl">${LSEA[c.sea][0]}<em>${c.items.length}편</em></span></a>`).join("")}</div>` : ""}
+  <div class="lat-toc" id="lat-toc" style="--sc:${col}"><div class="mag-k mag-ck reveal"><span>CONTENTS · ${esc(ko)}</span><span>${cur.items.length}편</span></div>
+  <ol class="mag-toc lat-ol">${cur.items.map((w, i) => `<li class="reveal"><a href="#/literature/${w.id}"><span class="n" data-noi18n>${String(i + 1).padStart(2, "0")}</span><span class="b"><b>${esc(w.title)}${draftTag(w)}</b><em>${first(w)}…</em></span><span class="m">${esc(w.place || "")}<span class="dt">${esc(w.date || "")}</span></span></a></li>`).join("")}</ol></div>
+  <div class="lat-arc reveal"><div class="mag-k"><span>LITERARY ARCHIVE</span></div>${years.map(y => `<div class="lat-yr"><b data-noi18n>${y} LITERARY COLLECTION</b><span>${cs.filter(c => c.year === y).map(c => `<a href="#/literature/s-${c.key}"${c === cur ? ' aria-current="true"' : ""}>${LSEA[c.sea][0]}</a>`).join("<i>·</i>")}</span></div>`).join("")}</div>
   ${D.writings.some(w => w.sample) ? '<p class="notice">‘샘플 글’ 표시가 붙은 작품은 자리를 잡기 위한 예시입니다. 실제 글로 바꾸면 표시가 사라집니다.</p>' : ""}
 </div></section>`
       + toonBand()
@@ -328,6 +343,7 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
   }
 
   function writingView(id) {
+    if (id && id.startsWith("s-")) return literature(id.slice(2));
     const w = W(id); if (!w) return literature();
     setExColors(null);
     const L = WS(), i = L.indexOf(w), prev = L[i - 1], next = L[i + 1];
@@ -335,7 +351,7 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     const wk = w.walk && WK(w.walk), song = p && p.song && T(p.song);
     document.title = `${w.title} · 문학 전시실 · ATELIER KANEIKO`;
     return `<section class="band"><div class="wrap">
-  <a class="more" href="#/literature">← 문학 전시실</a>
+  <a class="more" href="#/literature${w.season ? "/s-" + w.season : ""}">← ${w.season && LSEA[w.season.split("-")[1]] ? LSEA[w.season.split("-")[1]][0] : "문학 전시실"}</a>
   <div class="two" style="margin-top:36px">
     ${p || w.photo ? `<figure class="frame reveal in" style="margin:0">${pic(p ? p.file : w.photo, w.title, { eager: true })}<figcaption class="mute" style="font-size:13px;margin-top:12px">${p ? `${esc(p.title)} · ${fmtDate(p.date)} · ${esc(p.place)}` : esc(w.place || "")}</figcaption></figure>` : "<div></div>"}
     <article class="reveal in"><div class="mute" style="font-size:13px">${esc(w.place || "")} · ${esc(w.date || "")}${draftTag(w)}</div>
@@ -772,6 +788,8 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
     const cur = ps[k + 1]; if (cur) inn.style.transform = `translateY(${(box.clientHeight / 2 - cur.offsetTop - cur.offsetHeight / 2).toFixed(1)}px)`;
   }
   function after(room, id) {
+    view.querySelectorAll("[data-ltoc],[data-lopen]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const t = view.querySelector("#lat-toc"); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }));
+    if (room === "literature" && id && id.startsWith("s-")) { const h = view.querySelector(".lat-hero"); if (h) setTimeout(() => window.scrollTo(0, h.getBoundingClientRect().top + scrollY - 90), 30); }
     view.querySelectorAll(".ab-sw [data-pv]").forEach(a => a.addEventListener("click", e => {
       e.preventDefault(); const n = a.dataset.pv;
       view.querySelectorAll(".ab-sw [data-pv]").forEach(x => x.setAttribute("aria-pressed", x === a ? "true" : "false"));
