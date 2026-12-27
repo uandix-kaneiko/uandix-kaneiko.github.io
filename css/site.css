@@ -1664,3 +1664,29 @@ html{overflow-anchor:none}
 .lbk.md .lbk-br{display:none}.lbk.md .lbk-cv>.lbk-ph{margin-top:9%!important}
 .lat-sl small{letter-spacing:.12em!important;white-space:nowrap}
 .latr .lat-tag{margin:10px 0 14px!important;font-family:"Gowun Batang",serif;font-size:clamp(17px,2vw,20px)!important;line-height:1.6;color:var(--ink)!important;letter-spacing:-.005em}
+
+/* QUIET LITERARY LUXURY — Final Editorial */
+html:not([data-light=white]):not([data-light=dark]) .latr{--lt-ink:#332F29;--lt-body:#625B50;--lt-sub:#81776A;--lt-line:#D0C7B9;--lt-gold:#A58F73}
+.latr{--lt-ink:var(--ink);--lt-body:color-mix(in srgb,var(--ink) 78%,var(--bg));--lt-sub:var(--mute);--lt-line:var(--line);--lt-gold:#A58F73}
+.latr .mag-mast{border-top:1px solid var(--lt-line)!important}
+.latr .mag-no{border-bottom:0!important;color:var(--lt-sub)!important;font-size:12px;letter-spacing:.24em}
+@media(max-width:700px){.latr .mag-no{font-size:10.5px!important;letter-spacing:.16em!important}}
+.latr .mag-mast h1{color:var(--lt-ink);margin-top:clamp(26px,4vw,40px)!important}
+.latr .lat-tag{font-size:clamp(20px,2.6vw,26px)!important;line-height:1.7!important;color:var(--lt-ink)!important;margin:4px 0 0!important}
+.lat-hl{display:block;width:36px;height:1px;background:var(--lt-gold);opacity:.8;margin:22px 0 20px}
+.latr .lat-intro{color:var(--lt-body)!important;font-size:15.5px;line-height:1.95!important}
+.lat-lbl{border-top-color:var(--lt-line)!important;color:var(--lt-sub)!important}
+/* 계절별 전시 벽: 밝고 따뜻하게 */
+.lat-hero.lat-winter{background:radial-gradient(110% 75% at 20% 0%,rgba(255,253,248,.9),transparent 62%),linear-gradient(180deg,#E9E5DE 0%,#EEEBE5 60%,var(--bg) 100%)!important}
+.lat-hero.lat-autumn{background:radial-gradient(110% 75% at 20% 0%,rgba(255,248,236,.9),transparent 62%),linear-gradient(180deg,#EAE0D1 0%,#EFE7DB 60%,var(--bg) 100%)!important}
+[data-light=dark] .lat-hero.lat-winter,[data-light=dark] .lat-hero.lat-autumn{background:radial-gradient(110% 75% at 20% 0%,rgba(255,244,228,.07),transparent 62%),linear-gradient(180deg,#2b2824 0%,#24221f 60%,var(--bg) 100%)!important}
+.lat-cap{font:500 11px/1.4 "Cormorant Garamond",serif!important;letter-spacing:.26em!important;color:var(--lt-sub)!important}
+.lat-cap span{color:var(--sc)}
+.lat-hi h2{color:var(--lt-ink)}
+.lat-hi .lat-th{margin:2px 0 0;font-size:15px;color:var(--lt-body)}
+.lat-sb{align-self:stretch;justify-content:flex-end}
+.lat-ol .n{line-height:1.9!important}
+.lat-ol .b b{color:var(--lt-ink)}
+.lat-ol .b em{color:var(--lt-sub)}
+.lat-ol .m{color:var(--lt-sub);opacity:.85}
+.lat-ol li{border-color:var(--lt-line)!important}
