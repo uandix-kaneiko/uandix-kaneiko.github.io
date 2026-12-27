@@ -152,7 +152,14 @@
     const photos = D.photos.photos, tracks = D.music.tracks;
     const km = Math.round(D.walks.reduce((a, w) => a + (+w.km || 0), 0) * 10) / 10;
     const hero = (ex.cover && P(ex.cover.photo)) || photos[0]; // 첫 화면 맨 위: 전시의 cover
-    const ft = P(ex.featured) || hero; // 대표 작품: 전시의 featured
+    // 큐레이터의 시선: 전시 개막일부터 7일마다 한 점씩 바뀜. ex.picks[{photo,from,why}]가 있으면 그것을 우선
+    const kst = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10), op = ex.opened || kst;
+    const wk = Math.max(0, Math.floor((Date.parse(kst) - Date.parse(op)) / 864e5 / 7));
+    const nextPick = new Date(Date.parse(op) + (wk + 1) * 7 * 864e5);
+    const pool = [ex.featured, ...(ex.works || []).filter(id => id !== ex.featured && id !== (ex.cover || {}).photo && (P(id) || {}).note)].filter(id => P(id));
+    const sched = (ex.picks || []).filter(k => k.from <= kst && Date.parse(kst) < Date.parse(k.from) + 7 * 864e5).sort((a, b) => a.from < b.from ? 1 : -1)[0];
+    const ft = (sched && P(sched.photo)) || P(pool.length ? pool[wk % pool.length] : ex.featured) || hero;
+    const why = sched && sched.photo === ft.id ? sched.why : (ex.whys || {})[ft.id];
     const song = T(ex.song) || T(D.site.themeSong);
     const pl = ((D.music.playlists || []).find(p => p.id === ex.playlist) || { tracks: [] }).tracks.map(T).filter(Boolean);
     const plans = D.site.plans || [], nx = plans[plans.findIndex(p => p.state === "now") + 1];
@@ -192,10 +199,11 @@
 </section>
 
 <section class="hm-sec hm-cur">
-  <div class="hm-k"><span>큐레이터의 시선</span><i></i><span data-noi18n>CURATOR'S PICK</span></div>
+  <div class="hm-k"><span>큐레이터의 시선</span><i></i><span data-noi18n>CURATOR'S PICK · WEEK ${String(wk + 1).padStart(2, "0")}</span></div>
+  <p class="hm-wk">이번 주의 한 점 · 다음 작품은 <b>${nextPick.getUTCMonth() + 1}월 ${nextPick.getUTCDate()}일</b>에 걸립니다</p>
   <div class="hm-feat">
     <a class="hm-fimg" href="#/photo/${ft.id}">${pic(ft.file, ft.title, { style: `aspect-ratio:${ft.ratio || "4/3"}` })}</a>
-    <div>${ft.no ? `<div class="hx-no" data-noi18n>NO. ${String(ft.no).padStart(2, "0")}</div>` : ""}<h3>${esc(ft.title)}</h3><p class="hm-cap">${esc(ft.place)} · ${dot(ft.date)}</p>${ft.note ? `<p class="hm-note">${esc(ft.note)}</p>` : ""}<a class="hx-link" href="#/photo/${ft.id}">작품에 머물기 →</a></div>
+    <div>${ft.no ? `<div class="hx-no" data-noi18n>NO. ${String(ft.no).padStart(2, "0")}</div>` : ""}<h3>${esc(ft.title)}</h3><p class="hm-cap">${esc(ft.place)} · ${dot(ft.date)}</p>${ft.note ? `<p class="hm-note">${esc(ft.note)}</p>` : ""}${why ? `<div class="hm-why"><small>큐레이터의 한마디</small><p>${esc(why)}</p></div>` : ""}<a class="hx-link" href="#/photo/${ft.id}">작품에 머물기 →</a></div>
   </div>
 </section>
 

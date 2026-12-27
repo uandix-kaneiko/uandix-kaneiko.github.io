@@ -1761,3 +1761,10 @@ html:not([data-light=white]):not([data-light=dark]) .ab-id figure{--fr:var(--wal
 .hm-prev small{display:flex;align-items:baseline;gap:8px;margin-top:14px!important;font:500 11.5px/1 "Cormorant Garamond",serif!important;letter-spacing:.24em;color:var(--acc,#B5583A)!important}
 .hm-prev small em{font-style:normal;font-family:"Gowun Batang",serif;font-size:11.5px;letter-spacing:.04em;color:var(--mute)}
 .hm-prev b{display:block;margin-top:6px;padding-top:8px;border-top:1px solid var(--line)}
+
+/* 큐레이터의 시선: 주간 교체 + 한마디 */
+.hm-wk{margin:-6px 0 22px;font:13px/1.6 "Gowun Batang",serif;color:var(--mute);letter-spacing:.02em}
+.hm-wk b{font-weight:400;color:var(--ink)}
+.hm-why{margin:0 0 22px;padding:14px 0 14px 18px;border-left:2px solid var(--acc,#B5583A)}
+.hm-why small{display:block;margin-bottom:6px;font:500 11px/1 "Gowun Batang",serif;letter-spacing:.14em;color:var(--acc,#B5583A)}
+.hm-why p{margin:0;font:italic 15.5px/1.85 "Gowun Batang",serif;color:var(--ink);word-break:keep-all}
