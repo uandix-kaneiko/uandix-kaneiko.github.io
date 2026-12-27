@@ -269,6 +269,25 @@ body.tab-hide .tabbar{transform:translateY(calc(100% + 26px + env(safe-area-inse
 @media (prefers-reduced-motion:reduce){.tabbar{transition:none}}
 .istat b{font-family:"Gowun Batang","Noto Serif KR",serif!important;font-size:clamp(30px,8vw,38px)!important;letter-spacing:-.01em}
 @media(max-width:700px){.wm-dock .wm-mw{display:none!important}}
+
+/* 포스터 조합 (2026.12) */
+.intro .lbl{text-align:center;margin-bottom:10px}
+.orn{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 34px;max-width:300px;color:var(--gold)}
+.orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,currentColor 30%,currentColor 70%,transparent);opacity:.7}
+.orn b{width:6px;height:6px;border:1px solid currentColor;transform:rotate(45deg);opacity:.9}
+.orn-l{justify-content:flex-start;margin:8px 0 0;max-width:360px}
+.orn-l i{background:linear-gradient(90deg,currentColor,currentColor 80%,transparent)}
+.iridge{height:300px!important;margin-top:clamp(34px,5vw,56px)!important}
+.iridge .istat{position:absolute;left:0;top:clamp(14px,3vw,40px);z-index:2;margin:0;max-width:none}
+.istat b{font-size:clamp(40px,10.6vw,62px)!important;line-height:1!important;color:#CDAE7E!important}
+.istat b em{font-size:.36em!important}
+.istat span{font-size:13px!important;margin-top:10px!important}
+.istat .sc:first-child{padding-right:clamp(18px,5vw,30px)!important}
+.istat .sc:last-of-type{padding-left:clamp(18px,5vw,30px)!important}
+.iridge .wk{bottom:150px!important;left:84%!important;height:108px!important}
+.ifoot{margin:6px 0 0;font-family:"Gowun Batang",serif;font-size:13px;letter-spacing:.06em;color:var(--mute)}
+:root[data-theme=light] .istat b{color:#9a6f3e!important}@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .istat b{color:#9a6f3e!important}}
+@media(max-width:700px){.iridge .rl .m4,.iridge .rl .m3{display:block}.orn{max-width:200px}.isun{top:-6px!important;right:14px!important}.iridge .wk{left:86%!important}}
 </style>
 <style>
 /* 메인 사이트와 같은 탭바 (휴대폰·태블릿) */
@@ -293,12 +312,14 @@ body{padding-bottom:92px}
 <main>
 <section class="intro"><div class="wrap">
   <i class="isun" aria-hidden="true"></i>
-  <div class="lbl">걷고 · 머물고 · 쓰다</div>
+  <div class="lbl">걷고 · 머물고 · 쓰다</div><div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
   <h1>능선을 따라 걷다<br>멈춘 자리마다,<br>그날의 계절을 적어 둡니다.</h1>
   <p id="iSum" class="sr"></p>
-  <div class="istat" id="iStat"></div>
-  <div class="iridge" aria-hidden="true">
+  <div class="iridge">
+    <div class="istat" id="iStat"></div>
     <svg class="rl" viewBox="0 0 1200 170" preserveAspectRatio="none">
+      <path class="m4" d="M0 70 C80 52 150 60 230 40 S380 46 450 30 S600 44 690 26 S860 40 940 24 S1110 38 1200 30 L1200 170 L0 170Z" fill="currentColor" opacity=".035"/>
+      <path class="m3" d="M0 86 C90 70 170 80 260 62 S420 70 520 50 S680 66 770 50 S930 62 1020 46 S1140 58 1200 52 L1200 170 L0 170Z" fill="currentColor" opacity=".05"/>
       <path class="far2" d="M0 96 L90 84 L160 92 L240 64 L320 80 L400 58 L470 72 L560 52 L640 74 L720 60 L800 70 L880 44 L960 66 L1040 56 L1120 70 L1200 62 L1200 170 L0 170Z" fill="var(--pt)" opacity=".06"/>
       <path class="far" d="M0 112 L70 100 L120 106 L200 76 L250 90 L300 82 L370 50 L430 84 L470 78 L540 96 L610 70 L660 86 L720 80 L790 58 L850 82 L900 74 L980 48 L1040 72 L1090 66 L1150 84 L1200 78 L1200 170 L0 170Z" fill="currentColor" opacity=".07"/>
       <path d="M0 136 L110 120 L190 128 L290 104 L360 118 L450 110 L530 124 L640 100 L720 114 L800 106 L880 116 L960 96 L1040 104 L1120 92 L1200 100 L1200 170 L0 170Z" fill="currentColor" opacity=".09"/>
@@ -306,8 +327,9 @@ body{padding-bottom:92px}
       <path class="gl" d="M0 162 C200 160 380 152 540 140 S820 98 960 82 S1110 70 1200 76" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
       <path d="M300 170 C430 168 470 162 440 157 C405 151 540 150 620 141 C690 133 650 126 740 117 C820 108 890 94 952 84" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="1 6" opacity=".6" vector-effect="non-scaling-stroke"/>
     </svg>
-    <span class="wk" id="iwk"></span>
+    <span class="wk" id="iwk" aria-hidden="true"></span>
   </div>
+  <p class="ifoot" id="iFoot"></p><div class="orn orn-l" aria-hidden="true"><i></i><b></b></div>
 </div></section>
 
 <section class="band" id="journal"><div class="wrap">
@@ -421,7 +443,7 @@ const SEASON=p=>{const m=+String(p.date).split(".")[1];return m>=3&&m<=5?["봄",
 const meta=p=>`<div class="meta"><span class="t"><i class="sdot" style="background:${SEASON(p)[1]}" title="${SEASON(p)[0]}"></i>${esc(p.type)}</span><span>${esc(p.dateLabel||p.date)}</span><span>${esc(p.region)}</span></div>`;
 const fmt=n=>n.toLocaleString("ko-KR");
 /* 표지 */
-{const ps=P.filter(p=>p.km>0),km=ps.reduce((t,p)=>t+p.km,0),m=parseInt([...ps].pop().date.slice(5,7));iSum.innerHTML=`${[...ps].pop().date.slice(0,4)}년 ${m}월부터 <b>${ps.length}번</b>, <b>${km.toFixed(1)}km</b>를 걸었어요.`;const y0=[...ps].pop().date.slice(0,4);iStat.innerHTML=`<div class="sc"><b>${ps.length}<em>번</em></b><span>산행</span></div><i class="sv" aria-hidden="true"></i><div class="sc"><b>${km.toFixed(1)}<em>km</em></b><span>누적 거리</span></div><p class="sf">${y0}년 ${m}월부터의 기록</p>`}
+{const ps=P.filter(p=>p.km>0),km=ps.reduce((t,p)=>t+p.km,0),m=parseInt([...ps].pop().date.slice(5,7));iSum.innerHTML=`${[...ps].pop().date.slice(0,4)}년 ${m}월부터 <b>${ps.length}번</b>, <b>${km.toFixed(1)}km</b>를 걸었어요.`;const y0=[...ps].pop().date.slice(0,4);iStat.innerHTML=`<div class="sc"><b>${ps.length}<em>번</em></b><span>산행</span></div><i class="sv" aria-hidden="true"></i><div class="sc"><b>${km.toFixed(1)}<em>km</em></b><span>누적 거리</span></div>`;iFoot.textContent=`${y0}년 ${m}월부터의 기록`}
 /* 목차 */
 let filter="all";
 function renderList(){
