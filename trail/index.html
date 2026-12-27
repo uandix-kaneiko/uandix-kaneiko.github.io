@@ -226,7 +226,7 @@ footer .homelink{color:var(--ink);border-bottom:1px solid var(--mute)}
 
 /* OBSIDIAN EDITORIAL (2026.12) — 기존 90% 유지 · 디테일 10% */
 :root{--gold:#C2A574;--pt:#B9C2CA}
-:root[data-season=spring]{--pt:#9BAE8C}:root[data-season=summer]{--pt:#3E7A68}:root[data-season=autumn]{--pt:#A47B4F}:root[data-season=winter]{--pt:#B9C2CA}
+:root[data-season=spring]{--pt:#8FA287}:root[data-season=summer]{--pt:#3D6A8A}:root[data-season=autumn]{--pt:#C8714E}:root[data-season=winter]{--pt:#8E8A84}
 /* ① 브랜드 */
 .mark{gap:12px!important}
 .mark small{letter-spacing:.28em!important;font-size:10.5px!important;margin-top:4px}
@@ -301,6 +301,20 @@ body.tab-hide .tabbar{transform:translateY(calc(100% + 26px + env(safe-area-inse
 .inkland .hk{position:absolute;left:61.5%;top:58%;width:2.6%;aspect-ratio:40/64;background:var(--ink);-webkit-mask:url(/brand/hiker.svg) center/contain no-repeat;mask:url(/brand/hiker.svg) center/contain no-repeat}
 .isun{display:none}
 @media(max-width:700px){.iridge{padding-bottom:210px!important}.inkland{width:118%;right:-6%}}
+/* Final Refinement (2026.12) */
+.inkland{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 94%,transparent),linear-gradient(0deg,transparent,#000 10%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 94%,transparent);}
+.inkland img.sun{transform:scale(.93);transform-origin:55.5% 38%;filter:saturate(.86) brightness(.97)}
+@media(max-width:700px){.inkland{width:100%!important;right:0!important}.iridge{padding-bottom:190px!important}}
+.istat .sc b{display:flex;align-items:baseline}
+.istat b em{margin-left:5px!important;line-height:1}
+.istat .sv{align-self:center;height:58%;opacity:.45!important}
+.istat span{color:color-mix(in srgb,var(--ink) 72%,transparent)!important}
+.intro h1{line-height:1.66;letter-spacing:-.01em}
+.intro .iridge{margin-top:clamp(40px,6vw,64px)!important}
+.wm-dock .wm-bar{padding-top:1px!important;padding-bottom:1px!important;align-items:center}
+.tabbar a.on::before{display:none!important}
+.tabbar svg{width:21px!important;height:21px!important;stroke-width:1.4!important}
+main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 </style>
 <style>
 /* 메인 사이트와 같은 탭바 (휴대폰·태블릿) */
