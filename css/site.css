@@ -1705,3 +1705,13 @@ html:not([data-light=white]):not([data-light=dark]) .latr{--lt-ink:#332F29;--lt-
   .lat-lib{display:grid;grid-template-columns:minmax(0,1fr);}
   .lat-shelf{max-width:560px!important;margin-left:auto!important;margin-right:auto!important}
 }
+/* 작가의 방: 사진을 액자처럼 */
+.ab-id figure{position:relative;--fr:#3b2e24;--mat:#f8f5ef}
+.ab-id figure>:first-child{display:block;padding:clamp(16px,3vw,38px);background:var(--mat);border:clamp(5px,.6vw,8px) solid var(--fr);box-shadow:inset 0 0 0 1px rgba(37,36,32,.05),inset 0 2px 6px rgba(0,0,0,.06),0 2px 3px rgba(37,36,32,.12),0 18px 30px -16px rgba(37,36,32,.35),0 44px 60px -40px rgba(37,36,32,.3)}
+.ab-id figure>:first-child img{box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.06)}
+html:not([data-light=white]):not([data-light=dark]) .ab-id figure{--fr:var(--walnut,#514338)}
+[data-light=white] .ab-id figure{--fr:#2b2622;--mat:#fdfcfa}
+[data-light=dark] .ab-id figure{--fr:#14110f;--mat:#2a2724}
+[data-light=dark] .ab-id figure>:first-child{box-shadow:0 1px 2px rgba(0,0,0,.5),0 16px 26px -14px rgba(0,0,0,.75)}
+.ab-id figure figcaption{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:16px!important;font-family:"Gowun Batang",serif;font-size:12.5px;letter-spacing:.04em;color:var(--mute)}
+.ab-id figure figcaption::before{content:"";width:22px;height:1px;background:currentColor;opacity:.5}
