@@ -1663,3 +1663,4 @@ html{overflow-anchor:none}
 .lbk-cv>.lbk-br+.lbk-ph{margin-top:5%!important}
 .lbk.md .lbk-br{display:none}.lbk.md .lbk-cv>.lbk-ph{margin-top:9%!important}
 .lat-sl small{letter-spacing:.12em!important;white-space:nowrap}
+.latr .lat-tag{margin:10px 0 14px!important;font-family:"Gowun Batang",serif;font-size:clamp(17px,2vw,20px)!important;line-height:1.6;color:var(--ink)!important;letter-spacing:-.005em}
