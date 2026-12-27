@@ -1750,3 +1750,14 @@ html:not([data-light=white]):not([data-light=dark]) .ab-id figure{--fr:var(--wal
 .hb-cap{margin:6px 0 0;font:500 11px/1 "Cormorant Garamond",serif;letter-spacing:.34em;opacity:.6}
 @media(max-width:700px){.hb{--w:min(66vw,280px)}}
 @media(prefers-reduced-motion:reduce){.hb{transform:none}}
+
+/* 첫 화면: 전시의 네 장면 구분 */
+.hm-pk{margin-top:clamp(44px,6vw,72px)}
+.hm-prev{margin-top:clamp(18px,2.5vw,26px)}
+.hm-prev .pv-mat{display:block;padding:clamp(8px,1vw,12px);background:#FBF8F2;box-shadow:0 0 0 1px rgba(37,36,32,.08),0 1px 2px rgba(37,36,32,.08),0 12px 20px -16px rgba(37,36,32,.4);transition:transform .45s cubic-bezier(.3,.7,.2,1),box-shadow .45s}
+.hm-prev a:hover .pv-mat{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(37,36,32,.1),0 18px 26px -16px rgba(37,36,32,.45)}
+.hm-prev .pv-mat img{display:block}
+[data-light=dark] .hm-prev .pv-mat{background:#2a2724;box-shadow:0 0 0 1px rgba(255,255,255,.04),0 14px 22px -16px rgba(0,0,0,.8)}
+.hm-prev small{display:flex;align-items:baseline;gap:8px;margin-top:14px!important;font:500 11.5px/1 "Cormorant Garamond",serif!important;letter-spacing:.24em;color:var(--acc,#B5583A)!important}
+.hm-prev small em{font-style:normal;font-family:"Gowun Batang",serif;font-size:11.5px;letter-spacing:.04em;color:var(--mute)}
+.hm-prev b{display:block;margin-top:6px;padding-top:8px;border-top:1px solid var(--line)}
