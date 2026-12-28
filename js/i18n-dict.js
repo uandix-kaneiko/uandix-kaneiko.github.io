@@ -48,7 +48,7 @@ window.I18N_DICT = {
   "기억이라는 이름을 붙이다.": "give the name of memory.",
   "오늘의 끝에서": "At the end of today,",
   "또 다른 여정을 시작하다.": "begin another journey.",
-  "작가의 선언": "The artist's manifesto",
+  "걷는 사람의 다짐": "The walker's promise",
   "목적지보다 여정을.": "Journey over destination.",
   "소유보다 기억을.": "Memory over possession.",
   "삶은 도착하는 것이 아니라,": "Life is not about arriving,",

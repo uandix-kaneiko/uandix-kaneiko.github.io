@@ -521,7 +521,7 @@ ${road(2)}
 ${road(3)}
 <section class="ws-ch ws-ph">${ch("03", "THE PHILOSOPHY", "<b>철학</b><span>자신의 속도로 살아가는 것</span>")}
   <div class="ws-ph-g"><div class="ws-line" data-line aria-hidden="true"><img src="/brand/wc-path.webp" alt="" width="2000" height="233"></div><ol>${WK_PH.map(([e, k, a, b]) => `<li><h3><span data-noi18n>${e}</span><em>${k}</em></h3><p>${a}<br>${b}</p></li>`).join("")}</ol></div></section>
-<section class="ws-man"><div class="ws-man-in">${ch("04", "THE MANIFESTO", "<b>작가의 선언</b>")}
+<section class="ws-man"><div class="ws-man-in">${ch("04", "THE PROMISE", "<b>걷는 사람의 다짐</b>")}
   <p class="ws-vow"><span>목적지보다 여정을.</span> <span>속도보다 방향을.</span> <span>소유보다 기억을.</span></p>
   <div class="ws-man-b"><p class="ws-man-l">삶은 도착하는 것이 아니라,<br>자신만의 풍경을 만들어가는 것이다.</p><p>THE WALKER는 단순히 산을 오르는 사람이 아니라, 자신의 삶을 걸어가는 사람입니다.</p></div></div>
   <img class="ws-man-art" src="/brand/wc-journey-night.webp" alt="" width="1800" height="762" loading="lazy"></section>
