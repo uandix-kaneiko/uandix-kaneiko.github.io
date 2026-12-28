@@ -98,7 +98,6 @@ window.I18N_DICT = {
   "걷는 사람": "One who walks",
   "세상을 걷고,": "Walking the world,",
   "마음이 머무는 순간을 기록하다.": "keeping the moments where the heart stays.",
-  "시그니처 그림은 AI의 도움을 받아 만들었습니다.": "The signature artwork was made with the help of AI.",
   "산을 향해 걷는 사람의 뒷모습을 그린 먹그림": "Ink drawing of a walker seen from behind, heading for the mountains",
   "주황색 비니를 쓰고 산을 향해 걷는 사람의 뒷모습을 그린 먹그림": "Ink drawing of a walker in an orange beanie, seen from behind, heading for the mountains",
   "찾을 수 없음": "Not found",
