@@ -49,9 +49,13 @@
     const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = LIGHTS[l];
     if (keep) try { localStorage.setItem("atelier-light", l); } catch (e) {}
   }
+  // 휴대폰: 지금 빛만 보이다가 누르면 노을·하얀빛·밤빛 셋이 펼쳐지고, 고르면 다시 접힘
+  const lightBox = document.querySelector(".light"), small = () => matchMedia("(max-width:700px)").matches;
   document.querySelectorAll(".light button[data-l]").forEach(b => b.addEventListener("click", () => {
-    setLight(b.dataset.l, true);
+    if (small() && lightBox && !lightBox.classList.contains("open")) { lightBox.classList.add("open"); return; }
+    setLight(b.dataset.l, true); if (lightBox) lightBox.classList.remove("open");
   }));
+  document.addEventListener("click", e => { if (lightBox && lightBox.classList.contains("open") && !e.target.closest(".light")) lightBox.classList.remove("open"); });
   /* 아래로 내려 볼 때는 아래 메뉴를 숨기고, 위로 올리면 다시 보여 줍니다 */
   (() => { let y0 = scrollY, acc = 0; addEventListener("scroll", () => { const y = scrollY, d = y - y0; y0 = y; acc = (Math.sign(d) === Math.sign(acc)) ? acc + d : d;
     if (y < 120 || acc < -24) document.body.classList.remove("tab-hide"); else if (acc > 36) document.body.classList.add("tab-hide");
@@ -147,6 +151,14 @@
     const md = d => d.length >= 8 ? `${+d.slice(4, 6)}.${+d.slice(6, 8)}` : "";
     return `<div class="latest"><div class="lt-h"><span class="k">새로 걸린 것</span><small>옆으로 넘겨 보세요 →</small></div><div class="lt-row">${L.map(x => `<a class="lt" href="${x.href}"${x.part ? ` onclick="setTimeout(function(){var t=document.getElementById('part-${x.part}');if(t)t.scrollIntoView({behavior:'smooth'});},700)"` : ""}>${x.img ? pic(x.img, x.t, { thumb: true }) : "<i></i>"}<span class="lk">${esc(x.k)} · ${md(x.d)}</span><b>${esc(x.t)}</b></a>`).join("")}</div></div>`;
   }
+  // 예전 첫 화면의 펼쳐진 책(SEASON RECORDS 작품집). 지우지 않고 보관: 작가의 방이나 전시관 소개에서 다시 쓸 수 있음
+  const HOME_BOOK = () => `<section class="hm-brand" aria-label="SEASON RECORDS">
+  <div class="hm-bt"><h1 data-noi18n>SEASON RECORDS</h1><p data-noi18n>Every season, a story.</p></div>
+  <div class="hm-book"><div class="bk2" aria-label="SEASON RECORDS 작품집">
+    <div class="bk2-l"><div class="bk2-plate">${SIG}</div></div>
+    <div class="bk2-r"><div class="bk2-page"><b>계절마다,<br>하나의 이야기.</b><span>걷는 길은 사진으로,<br>머문 순간은 문장으로,<br>남은 마음은 음악으로 기록합니다.</span><i class="bk2-sig" data-noi18n>${SIGN("bk2-sgn")}</i><a class="bk2-more" href="#/about">작가의 방에서 더 읽기 →</a></div></div>
+  </div><p class="bk-ed" data-noi18n>The Collector’s Edition · <span class="e-warm">Champagne Gold</span><span class="e-white">Ivory Linen</span><span class="e-dark">Matte Black</span></p></div>
+</section>`;
   function home() {
     const ex = current(); setExColors(null);
     const photos = D.photos.photos, tracks = D.music.tracks;
@@ -176,12 +188,10 @@
     const rooms = [["SPRING", "봄", "#8FA486"], ["SUMMER", "여름", "#3D6A8A"], ["AUTUMN", "가을", "#C8714E"], ["WINTER", "겨울", "#8C857D"]];
     return `
 <div class="hx hmain" id="enter">
-<section class="hm-brand" aria-label="SEASON RECORDS">
-  <div class="hm-bt"><h1 data-noi18n>SEASON RECORDS</h1><p data-noi18n>Every season, a story.</p></div>
-  <div class="hm-book"><div class="bk2" aria-label="SEASON RECORDS 작품집">
-    <div class="bk2-l"><div class="bk2-plate">${SIG}</div></div>
-    <div class="bk2-r"><div class="bk2-page"><b>계절마다,<br>하나의 이야기.</b><span>걷는 길은 사진으로,<br>머문 순간은 문장으로,<br>남은 마음은 음악으로 기록합니다.</span><i class="bk2-sig" data-noi18n>${SIGN("bk2-sgn")}</i><a class="bk2-more" href="#/about">작가의 방에서 더 읽기 →</a></div></div>
-  </div><p class="bk-ed" data-noi18n>The Collector’s Edition · <span class="e-warm">Champagne Gold</span><span class="e-white">Ivory Linen</span><span class="e-dark">Matte Black</span></p></div>
+<section class="hm-brand hm-qm" aria-label="SEASON RECORDS">
+  <div class="qm-t"><p class="qm-eb" data-noi18n>A PRIVATE DIGITAL MUSEUM</p><h1 data-noi18n>SEASON RECORDS</h1><p class="qm-sl"><i data-noi18n>Every season, a story.</i><span>계절마다, 하나의 이야기.</span></p></div>
+  <div class="qm-art" role="img" aria-label="산 능선과 해, 만년필로 이어지는 길 위를 걷는 사람"><span class="qm-ln"><i></i><img class="sun" src="brand/mark2-sun.png" alt="" width="808" height="352"></span><img class="qm-wk wk-d" src="brand/wc-walker.webp" alt=""><img class="qm-wk wk-n" src="brand/wc-walker-night.webp" alt=""></div>
+  <div class="qm-ph"><h2>걷고, 머물고, 쓰다.</h2><p>걷는 길은 사진으로,<br>머문 순간은 문장으로,<br>남은 마음은 음악으로 기록합니다.</p><div class="qm-end"><i class="qm-sg" data-noi18n>${SIGN("qm-sgn")}</i><a class="qm-more" href="#/about">작가의 방에서 더 읽기 →</a></div></div>
 </section>
 
 <section class="hm-ex">

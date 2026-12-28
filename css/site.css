@@ -1910,3 +1910,69 @@ html[data-lang=en] .ws-open h1,html[data-lang=en] .ws-vow{writing-mode:horizonta
 .rt-sig{margin:0 0 38px;font-size:13px;color:var(--mute)}
 .ws-rights{max-width:640px;margin:36px auto 0;text-align:center;font-size:13px;line-height:1.8;color:var(--mute);word-break:keep-all}
 .ft-end a[href="#/about/rights"]{white-space:nowrap}
+
+/* ── QUIET MUSEUM: 첫 화면 서문 (2026-12-29) ── */
+.hm-brand.hm-qm{display:grid!important;grid-template-columns:1fr;justify-items:center;text-align:center;gap:0!important;padding:clamp(26px,5vw,64px) var(--hm-pad) clamp(26px,4.5vw,56px)!important;border-bottom:1px solid var(--line)}
+.qm-eb{margin:0 0 10px;font:500 10.5px/1 "Cormorant Garamond",serif;letter-spacing:.34em;color:var(--mute)}
+.hm-qm h1{margin:0;font:400 clamp(26px,4.6vw,46px)/1.1 "Cormorant Garamond",serif;letter-spacing:.2em;color:var(--ink)}
+.qm-sl{margin:8px 0 0;display:flex;flex-direction:column;gap:4px}
+.qm-sl i{font:italic 400 clamp(15px,1.7vw,19px)/1.3 "Cormorant Garamond",serif;color:var(--mute)}
+.qm-sl span{font:13px/1.5 "Gowun Batang",serif;letter-spacing:.06em;color:var(--mute)}
+.qm-art{position:relative;width:min(82%,420px);aspect-ratio:808/352;margin:clamp(14px,2.4vw,28px) 0 clamp(10px,1.6vw,18px)}
+.qm-ln{position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 94%,transparent)}
+.qm-ln i{position:absolute;inset:0;background:#39342C;-webkit-mask:url(../brand/mark2-lines.png) center/contain no-repeat;mask:url(../brand/mark2-lines.png) center/contain no-repeat;opacity:.86}
+.qm-ln img.sun{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(.93);transform-origin:55.5% 38%;filter:saturate(.86) brightness(.97)}
+.qm-wk{position:absolute;left:36.6%;bottom:-3%;height:31%;width:auto;transform:translateX(-50%)}
+.qm-wk.wk-n{display:none}
+html[data-light=dark] .qm-ln i{background:#E9E2D6;opacity:.82}
+html[data-light=dark] .qm-wk.wk-d{display:none}html[data-light=dark] .qm-wk.wk-n{display:block}
+.qm-ph h2{margin:0 0 10px;font:400 clamp(20px,2.2vw,26px)/1.4 "Gowun Batang",serif;letter-spacing:.04em;color:var(--ink)}
+.qm-ph p{margin:0;font:15px/2 "Gowun Batang",serif;color:color-mix(in srgb,var(--ink) 82%,var(--mute));word-break:keep-all}
+.qm-end{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:12px}
+.qm-sg .sgn{display:block;height:34px}.qm-sg .sgn img{height:100%;width:auto}
+.qm-more{font:14px/1.4 "Gowun Batang",serif;color:var(--ink);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--brass,#B9A58A) 70%,transparent);padding-bottom:3px}
+@media (max-width:700px){
+  .hm-brand.hm-qm{padding:20px var(--hm-pad) 22px!important}
+  .qm-eb{font-size:9.5px;margin-bottom:8px}
+  .qm-art{width:min(74%,300px);margin:12px 0 8px}
+  .qm-ph h2{font-size:18px;margin-bottom:6px}
+  .qm-ph p{font-size:14px;line-height:1.85}
+  .qm-end{margin-top:8px}.qm-sg .sgn{height:28px}.qm-more{font-size:13px}
+}
+@media (min-width:900px){
+  .hm-brand.hm-qm{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"t art" "ph art";justify-items:start;text-align:left;column-gap:clamp(40px,6vw,96px)!important;align-items:center;max-width:1240px;margin:0 auto}
+  .qm-t{grid-area:t;align-self:end}.qm-ph{grid-area:ph;align-self:start;margin-top:22px}
+  .qm-art{grid-area:art;width:100%;max-width:560px;justify-self:center;margin:0}
+  .qm-sl{flex-direction:row;align-items:baseline;gap:14px}
+  .qm-end{justify-content:flex-start}
+}
+@media (min-width:900px){.hmain>.hm-brand.hm-qm{max-width:none;margin:0}.hm-qm{grid-template-columns:minmax(0,480px) minmax(0,560px)!important;justify-content:center}}
+
+/* ── 아래 메뉴: 회색 바탕 없이 샴페인 골드 아이콘과 작은 점 ── */
+.tabbar a.on,.tabbar a.on[data-tab]{background:none!important;color:#94805F!important}
+.tabbar a.on::after{background:#B9A58A!important;width:4px;height:4px}
+html[data-light=dark] .tabbar a.on,html[data-light=dark] .tabbar a.on[data-tab]{color:#D2BE97!important}
+html[data-light=dark] .tabbar a.on::after{background:#D2BE97!important}
+
+/* ── 휴대폰 헤더: 빛의 온도는 지금 고른 것 하나만, 누르면 셋이 펼쳐짐 (음악 버튼과 겹침 방지) ── */
+@media (max-width:700px){
+  .light button[data-l]{width:30px;min-width:30px}
+  .light:not(.open) button[data-l][aria-pressed=false]{display:none}
+  .light.open{background:color-mix(in srgb,var(--bg) 92%,transparent);border-radius:999px}
+  body:has(.light.open) .wm-slot{visibility:hidden}
+  .bar{column-gap:8px}
+}
+.qm-art img{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;max-width:none!important;margin:0!important}
+.qm-art .qm-wk{width:auto!important;height:31%!important}
+.qm-art .qm-ln img.sun{width:100%!important;height:100%!important}
+@media (min-width:900px){.hm-qm h1{white-space:nowrap;font-size:clamp(30px,3.2vw,42px);letter-spacing:.16em}}
+html .tabbar a.on,html .tabbar a.on[data-tab],html[data-light] .tabbar a.on,html[data-light] .tabbar a.on[data-tab]{background:none!important;background-color:transparent!important}
+@media (max-width:700px){
+  .hm-brand.hm-qm{padding:16px var(--hm-pad) 18px!important}
+  .qm-eb{margin-bottom:6px}.hm-qm h1{font-size:25px}
+  .qm-sl{margin-top:5px;gap:2px}.qm-sl i{font-size:14.5px}.qm-sl span{font-size:12px}
+  .qm-art{width:min(66%,270px);margin:8px 0 4px}
+  .qm-ph h2{font-size:17px;margin-bottom:4px}
+  .qm-ph p{font-size:13.5px;line-height:1.75}
+  .qm-end{margin-top:6px;gap:14px}.qm-sg .sgn{height:25px}
+}
