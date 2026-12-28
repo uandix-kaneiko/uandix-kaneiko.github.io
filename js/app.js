@@ -73,7 +73,7 @@
       if (document.querySelector(".a2hs") || (n < 2 && !/[?&]a2hs/.test(location.search))) return;
       const box = document.createElement("div"); box.className = "a2hs"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "홈 화면에 추가");
       const share = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1"/></svg>';
-      box.innerHTML = `<img src="/brand/icon-180.png" alt="" width="44" height="44"><div class="a2hs-t"><b>홈 화면에 전시관을 두세요</b><span>${ios ? `아래 ${share} 공유 버튼을 누르고 <em>홈 화면에 추가</em>를 고르면, 다음엔 아이콘 하나로 바로 들어와요.` : "한 번 추가해 두면 다음엔 아이콘 하나로 바로 들어와요."}</span>${!ios && deferred ? '<button type="button" class="a2hs-go">홈 화면에 추가</button>' : ""}</div><button type="button" class="a2hs-x" aria-label="닫기">×</button>`;
+      box.innerHTML = `<img src="/brand/icon-180.png?v=2" alt="" width="44" height="44"><div class="a2hs-t"><b>홈 화면에 전시관을 두세요</b><span>${ios ? `아래 ${share} 공유 버튼을 누르고 <em>홈 화면에 추가</em>를 고르면, 다음엔 아이콘 하나로 바로 들어와요.` : "한 번 추가해 두면 다음엔 아이콘 하나로 바로 들어와요."}</span>${!ios && deferred ? '<button type="button" class="a2hs-go">홈 화면에 추가</button>' : ""}</div><button type="button" class="a2hs-x" aria-label="닫기">×</button>`;
       document.body.appendChild(box); requestAnimationFrame(() => box.classList.add("on"));
       const close = () => { box.classList.remove("on"); setTimeout(() => box.remove(), 400); try { localStorage.setItem("ak-a2hs", "no"); } catch (e) {} };
       box.querySelector(".a2hs-x").onclick = close;
