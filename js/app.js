@@ -490,6 +490,8 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
      새 시그니처 작품은 WK_WORKS 에 한 줄 더하면 걸립니다: [영문 제목, 한글 제목, 그림 파일(brand/), 가로, 세로, 자리(tall·wide·square·line), 그림 설명] */
   const WK_WORKS = [
     ["THE WALKER", "걷는 사람", "wc-walker", 1000, 1250, "tall", "붓선 위를 걷는 사람의 뒷모습"],
+    ["THE LINGERER", "머무는 사람", "wc-lingerer", 1000, 779, "square", "걸으며 책을 읽는 사람"],
+    ["THE CHRONICLER", "쓰는 사람", "wc-chronicler", 1000, 779, "square", "작은 의자에 앉아 기록하는 사람"],
     ["THE JOURNEY", "여정", "wc-journey", 1800, 762, "wide", "옅은 산을 향해 이어지는 길과 걷는 사람"],
     ["THE SUN", "빛을 향하여", "wc-sun", 1200, 1112, "square", "새벽빛이 번지는 하늘 아래 걷는 사람"],
     ["THE CONTINUING PATH", "끝나지 않는 길", "wc-path", 2000, 233, "line", "한 번에 그은 먹빛 붓선"]
@@ -680,9 +682,9 @@ ${D.site.making ? `<section class="band ab-note"><div class="wrap reveal ab-ns">
 .gb-title p{font-family:"Gowun Batang","Noto Serif KR",serif;line-height:1.95}
 .gb-title p em{display:block;margin-top:14px;font-style:normal;color:var(--ink)}
 .gb-title .wrap{position:relative}
-.gb-title .gb-sit{position:absolute;right:0;bottom:-6px;width:clamp(240px,26vw,340px);pointer-events:none}.gb-sit img{display:block;width:100%;height:auto;margin:0;border-radius:0;box-shadow:none}.gb-sit .gs-n{display:none}html[data-light=dark] .gb-sit .gs-d{display:none}html[data-light=dark] .gb-sit .gs-n{display:block}
+.gb-title .gb-sit{position:absolute;right:0;bottom:-6px;width:clamp(180px,19.5vw,255px);pointer-events:none}.gb-sit img{display:block;width:100%;height:auto;margin:0;border-radius:0;box-shadow:none}.gb-sit .gs-n{display:none}html[data-light=dark] .gb-sit .gs-d{display:none}html[data-light=dark] .gb-sit .gs-n{display:block}
 
-@media(max-width:700px){.gb-title .gb-sit{position:static;display:block;width:min(78%,290px);margin:22px 0 -8px auto}}
+@media(max-width:700px){.gb-title .gb-sit{position:static;display:block;width:min(60%,220px);margin:22px 0 -8px auto}}
 .gb-form{border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:16px;margin-bottom:50px}
 .gb-form label{display:grid;gap:8px;font-size:13px;color:var(--mute)}
 .gb-form input,.gb-form textarea{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 2px;border-radius:0;resize:none}
