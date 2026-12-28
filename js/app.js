@@ -887,7 +887,7 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
     if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" }); rv.forEach(el => io.observe(el)); }
     else rv.forEach(el => el.classList.add("in"));
     const wk = view.querySelector(".wk-stage");
-    if (wk) { if ("IntersectionObserver" in window) { const iw = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { wk.classList.add("in"); iw.disconnect(); } }), { threshold: 0.6 }); iw.observe(wk); } else wk.classList.add("in"); }
+    if (wk) { if ("IntersectionObserver" in window) { const iw = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { wk.classList.add("in"); iw.disconnect(); } }), { rootMargin: "0px 0px -45% 0px" }); iw.observe(wk); } else wk.classList.add("in"); }
     const tt = view.querySelector("[data-tonetoggle]");
     if (tt) tt.addEventListener("click", () => { const box = view.querySelector("[data-tonebox]"); const on = box.classList.toggle("show-original"); tt.setAttribute("aria-pressed", on); tt.textContent = on ? "전시 색으로 보기" : "원래 색으로 보기"; });
     view.querySelectorAll("[data-part]").forEach(b => b.addEventListener("click", () => { const el = document.getElementById("part-" + b.dataset.part); if (el) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }));
