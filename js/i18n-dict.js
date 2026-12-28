@@ -1,5 +1,7 @@
 /* 영어 화면 문구 사전 (js/i18n.js 가 사용). 한국어 문장 그대로를 왼쪽에, 영어를 오른쪽에 적습니다. */
 window.I18N_DICT = {
+  "그는 왜 주홍빛 모자를 썼을까": "Why does he wear a vermilion hat?",
+  "걷는 사람에 담긴 이야기 읽기": "Read the story within the one who walks",
   "작가의 또 다른 자아이자, 전시관의 시그니처.": "The artist's other self, and the signature of this gallery.",
   "작가의 또 다른 자아이자,": "The artist's other self,",
   "전시관의 시그니처.": "and the signature of this gallery.",
