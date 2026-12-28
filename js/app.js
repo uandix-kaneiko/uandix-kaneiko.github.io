@@ -65,15 +65,17 @@
   /* 홈 화면에 두기: 아래 메뉴 바로 위의 작은 버튼 → 누르면 휴대폰에 맞는 순서 안내 (앱으로 열었거나 닫으면 숨김) */
   (() => {
     const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-    if (standalone || !matchMedia("(max-width:900px)").matches) return;
-    try { if (localStorage.getItem("ak-a2hs") === "no") return; } catch (e) {}
+    const force = /[?&]a2hs/.test(location.search);
+    let hidden = standalone || !matchMedia("(max-width:900px)").matches;
+    try { if (localStorage.getItem("ak-a2hs2") === "no") hidden = true; } catch (e) {}
+    if (force) hidden = false;
     const ua = navigator.userAgent;
     const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     const inapp = /KAKAOTALK|NAVER\(|Instagram|FBAN|FBAV|Line\//i.test(ua), kakao = /KAKAOTALK/i.test(ua);
     const samsung = /SamsungBrowser/i.test(ua), iosOther = ios && /CriOS|FxiOS|EdgiOS/i.test(ua);
     let deferred = null;
     addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; });
-    addEventListener("appinstalled", () => { try { localStorage.setItem("ak-a2hs", "no"); } catch (e) {} document.querySelector(".a2p")?.remove(); });
+    addEventListener("appinstalled", () => { try { localStorage.setItem("ak-a2hs2", "no"); } catch (e) {} document.querySelector(".a2p")?.remove(); });
     const I = {
       share: '<svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1"/></svg>',
       plus: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',
@@ -106,13 +108,14 @@
       const close = () => { sh.classList.remove("on"); setTimeout(() => sh.remove(), 350); };
       sh.addEventListener("click", e => { if (e.target === sh) close(); });
       sh.querySelector(".a2s-x").onclick = close;
-      sh.querySelector(".a2s-no").onclick = () => { try { localStorage.setItem("ak-a2hs", "no"); } catch (e) {} close(); document.querySelector(".a2p")?.remove(); };
+      sh.querySelector(".a2s-no").onclick = () => { try { localStorage.setItem("ak-a2hs2", "no"); } catch (e) {} close(); document.querySelector(".a2p")?.remove(); };
       const go = sh.querySelector(".a2s-go"); if (go) go.onclick = () => { deferred.prompt(); deferred.userChoice.finally(close); };
     };
     const pill = document.createElement("button"); pill.type = "button"; pill.className = "a2p";
     pill.innerHTML = `${I.plus}<span>홈 화면에 전시관 두기</span><i aria-hidden="true">›</i>`;
-    pill.onclick = open; document.body.appendChild(pill);
+    pill.onclick = open; if (!hidden) document.body.appendChild(pill);
     window.AtelierHome = open;
+    document.addEventListener("click", e => { const a = e.target.closest("[data-a2hs]"); if (a) { e.preventDefault(); open(); } });
   })();
 
   /* ── 메뉴 (좁은 화면) ── */
