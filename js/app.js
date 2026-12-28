@@ -294,9 +294,12 @@
   <a class="hx-link" href="#/about">작가의 방으로 →</a>
 </section>
 
-<section class="hm-sec hm-traces">
-  <div class="hx-cat"><img src="brand/cats/guide.png" alt="" aria-hidden="true"><div><span class="hx-eb" data-noi18n>TRACES OF YOUR VISIT</span><h3>마음에 남은 풍경이 있었나요?</h3></div></div>
-  <a class="hx-btn" href="#/traces">마음에 남은 한 줄 남기기 →</a>
+<section class="hm-sec hm-traces hm-tr2">
+  <div class="tr2">
+    <span class="tr2-w" aria-hidden="true"><img class="wk-d" src="brand/sitter-writer.webp?v=20261229b" alt="" loading="lazy"><img class="wk-n" src="brand/sitter-writer-night.webp?v=20261229b" alt="" loading="lazy"></span>
+    <div class="tr2-t"><div class="tr2-k"><span data-noi18n>TRACES OF YOUR VISIT</span><i></i></div><h3>마음에 남은 풍경이 있었나요?</h3><a class="tr2-btn" href="#/traces">마음에 남은 한 줄 남기기 →</a><p class="tr2-last" data-tr-last hidden></p></div>
+    <span class="tr2-h" aria-hidden="true"><img class="wk-d" src="brand/traces-hills.webp?v=3" alt="" loading="lazy"><img class="wk-n" src="brand/traces-hills-night.webp?v=3" alt="" loading="lazy"></span>
+  </div>
   ${nx ? `<p class="hm-next"><span>다음 계절 · ${esc(nx.season)}</span> ${esc(nx.title)} <small>(가제)</small><br><a href="#/archive">지난 전시 보관실 →</a></p>` : `<p class="hm-next"><a href="#/archive">지난 전시 보관실 →</a></p>`}
 </section>
 </div>`;
@@ -1018,6 +1021,11 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
     const cur = ps[k + 1]; if (cur) inn.style.transform = `translateY(${(box.clientHeight / 2 - cur.offsetTop - cur.offsetHeight / 2).toFixed(1)}px)`;
   }
   function after(room, id) {
+    const last = view.querySelector("[data-tr-last]");
+    if (last) fetch("/api/traces", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
+      const x = j && j.traces && j.traces[0]; if (!x || !x.text || !last.isConnected) return;
+      const t = String(x.text).replace(/\s+/g, " ").trim(); last.innerHTML = `<small>최근에 남겨진 한 줄</small>「${esc(t.length > 46 ? t.slice(0, 46) + "…" : t)}」<em>${esc(x.name || "익명")}</em>`; last.hidden = false;
+    }).catch(() => {});
     if (room === "about" && id === "walker") walkerAfter();
     else { backTo = room === "about" && wkBack ? view.querySelector(".ab-artist") : null; wkBack = false; }
     view.querySelectorAll("[data-ltoc],[data-lopen]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const t = view.querySelector("#lat-toc"); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }));

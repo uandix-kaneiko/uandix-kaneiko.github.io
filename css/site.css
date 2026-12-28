@@ -2072,3 +2072,39 @@ html[data-light=dark] .a2s-b{background:#1a1714}
 html[data-light=dark] .a2s li{background:#221e1a;border-color:rgba(205,189,164,.25)}
 html[data-light=dark] .a2s-go{background:#ECE6DA;color:#1a1714}
 .a2s{z-index:10000!important}body:has(.a2s) .tabbar,body:has(.a2s) .a2p{visibility:hidden}
+
+/* 첫 화면 끝: 머문 흔적 초대 (앉아서 쓰는 사람 + 여정의 옅은 산) */
+.hm-tr2 .tr2{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:clamp(18px,3vw,40px);padding:clamp(8px,2vw,24px) 0}
+.tr2-w{position:relative;z-index:1;width:clamp(150px,22vw,250px)}
+.tr2-w img,.tr2-h img{display:block;width:100%;height:auto;margin:0;border-radius:0;box-shadow:none}
+.tr2 .wk-n{display:none}html[data-light=dark] .tr2 .wk-d{display:none}html[data-light=dark] .tr2 .wk-n{display:block}
+.tr2-t{position:relative;z-index:1}
+.tr2-k{display:flex;align-items:center;gap:14px;font:500 12px/1 "Cormorant Garamond",serif;letter-spacing:.26em;color:var(--ink)}
+.tr2-k i{flex:1;max-width:260px;height:.5px;background:#B9A58A}
+.hm-tr2 h3{margin:14px 0 0!important;font:400 clamp(22px,3vw,34px)/1.35 "Gowun Batang",serif!important;letter-spacing:.01em;word-break:keep-all}
+.tr2-btn{display:inline-block;margin-top:20px;padding:13px 22px;border:1px solid #5a4636;color:#5a4636;text-decoration:none;font:15px/1 "Gowun Batang",serif;transition:background .25s,color .25s}
+.tr2-btn:hover{background:#5a4636;color:#F3EFE5}
+html[data-light=dark] .tr2-btn{border-color:#D2BE97;color:#D2BE97}
+html[data-light=dark] .tr2-btn:hover{background:#D2BE97;color:#1a1714}
+.tr2-last{margin:16px 0 0;font:14px/1.7 "Gowun Batang",serif;color:color-mix(in srgb,var(--ink) 78%,var(--mute));word-break:keep-all}
+.tr2-last small{display:block;font-size:11.5px;letter-spacing:.12em;color:var(--mute);margin-bottom:2px}
+.tr2-last em{font-style:normal;color:var(--mute);margin-left:8px}
+.tr2-h{position:absolute;right:-2%;bottom:6%;width:min(46%,560px);opacity:.9;pointer-events:none}
+@media (max-width:700px){
+  .hm-tr2 .tr2{grid-template-columns:38% 1fr;column-gap:14px;align-items:end}
+  .tr2-w{width:auto}
+  .tr2-k{font-size:10px;letter-spacing:.2em;gap:8px}
+  .hm-tr2 h3{font-size:19px!important;margin-top:10px!important}
+  .tr2-btn{margin-top:14px;padding:11px 14px;font-size:13.5px}
+  .tr2-last{grid-column:1/-1;font-size:13px}
+  .tr2-h{width:70%;right:-6%;bottom:auto;top:-8%;opacity:.55}
+}
+.tr2 img{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;aspect-ratio:auto!important;object-fit:contain!important}
+.tr2-w{width:clamp(180px,24vw,300px)}
+.tr2-t{max-width:560px}
+.tr2-h{right:0;bottom:2%;width:min(38%,520px);opacity:.85}
+@media (max-width:1000px){.tr2-h{display:none}}
+@media (max-width:700px){.tr2-w{width:auto}}
+.tr2-h{width:min(30%,420px);bottom:-4%}
+.tr2-h{opacity:1;width:min(34%,460px);bottom:-2%}
+.tr2-h{width:min(32%,430px);bottom:0;right:0}
