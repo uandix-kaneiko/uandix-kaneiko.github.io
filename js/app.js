@@ -709,6 +709,7 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
 <section class="gb"><div class="wrap">
   <form class="gb-form" id="gbKey"><label>관리 키<input name="key" type="password" autocomplete="current-password" placeholder="Cloudflare에 넣은 관리 키"></label><button class="ebtn ebtn-solid" type="submit">열기</button><div class="gb-msg" id="gbMsg" role="status"></div></form>
   <div class="gb-k">방문 · 작가 기기 제외</div><div id="gbStats" class="gb-stats"></div>
+  <div class="gb-k">날마다 방문 기록 · 누가 어디를 들렀는지</div><div id="gbLog" class="gb-stats gl"></div>
   <div class="gb-k">사진과 글, 실제로 본 사람 · 30일</div><div id="gbWorks" class="gb-stats"></div>
   <div class="gb-k">백업</div><div class="gb-backup"><button class="ebtn ebtn-solid" type="button" id="gbExport">백업 내려받기</button><label class="ebtn gb-import">백업으로 복원<input type="file" id="gbImport" accept="application/json,.json" hidden></label><small class="mute">방명록 글 전체(공개·대기·작가 답글)를 파일 한 개로 저장해요. 한 달에 한 번쯤 내려받아 노트북에 보관해 두세요. 복원은 사라진 글만 다시 채우고, 남아 있는 글은 건드리지 않아요.</small></div>
   <div class="gb-k">승인 기다리는 글</div><ul class="gb-list" id="gbPending"></ul>
@@ -741,6 +742,28 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
         box.innerHTML = part("문학", "literature", D.writings, "읽음", "편") + part("사진", "photo", D.photos.photos, "봄", "점")
           + `<small class="mute">읽음: 10초 이상 머물고 글 끝까지 내려간 사람. 봄: 사진을 크게 열어 5초 이상 머문 사람. 작가 기기는 빼고 셉니다.${wk.from ? ` ${wk.from.replace(/-/g, ". ")}부터 쌓인 기록이에요.` : ""}</small>`;
       };
+      let logDay = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      const loadLog = () => fetch("/api/stats?log=" + logDay, { headers: { authorization: "Bearer " + key }, cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(lg => {
+        const box = document.getElementById("gbLog"); if (!box) return;
+        const WD = "일월화수목금토", dt = new Date(logDay + "T00:00:00Z");
+        const tm = t => { const d = new Date(t + 9 * 3600e3), h = d.getUTCHours(), mi = String(d.getUTCMinutes()).padStart(2, "0"); return (h < 12 ? "오전 " : "오후 ") + ((h % 12) || 12) + ":" + mi; };
+        const dur = s => s < 60 ? s + "초" : Math.round(s / 60) + "분";
+        const SRC = { kakaotalk: "카카오톡", "kakao.com": "카카오톡", "naver.com": "네이버", "m.naver.com": "네이버", "google.com": "구글", "instagram.com": "인스타그램", "l.instagram.com": "인스타그램", "youtube.com": "유튜브", "m.youtube.com": "유튜브", "daum.net": "다음", "facebook.com": "페이스북", "m.facebook.com": "페이스북", "threads.net": "스레드" };
+        const src = v => v ? (SRC[v] || Object.entries(SRC).find(([k]) => v.endsWith(k))?.[1] || v) + "에서" : "주소로 바로";
+        const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+        const card = (g, i) => {
+          const a = g.hits[0].t, z = g.hits[g.hits.length - 1].t, stay = Math.round((z - a) / 1000);
+          return `<details class="gl-p"${i < 3 ? " open" : ""}><summary><b>방문자 ${i + 1}</b><span>${tm(a)} · ${esc(g.dev || "-")} · ${esc(src(g.src))}</span><em class="${g.first ? "new" : ""}">${g.first ? "처음 온 분" : "다시 온 분 · " + g.since.slice(5).replace("-", ". ") + "부터"}</em><small>${g.hits.length}곳${stay >= 30 ? " · 약 " + dur(stay) : ""}</small></summary>
+<ol>${g.hits.map(h => `<li><time>${tm(h.t)}</time><span>${esc(fmtPath(h.path))}</span>${h.sec ? `<i>${dur(h.sec)} 머묾</i>` : ""}</li>`).join("")}</ol></details>`;
+        };
+        box.innerHTML = `<div class="gl-nav"><button type="button" data-lg="-1" aria-label="전날">‹</button><b>${+logDay.slice(5, 7)}월 ${+logDay.slice(8)}일 (${WD[dt.getUTCDay()]})</b><button type="button" data-lg="1" aria-label="다음 날"${logDay >= today ? " disabled" : ""}>›</button><span>방문자 ${lg.people.length}명</span></div>`
+          + (lg.people.map(card).join("") || '<p class="mute">이날은 기록이 없어요.</p>')
+          + `<small class="mute">기기마다 임의 번호로만 구분해요(이름·IP 없음). 작가 기기는 빼고, 기록은 30일 동안만 보관해요. 머묾은 사진·글을 연 채로 있었던 시간이에요.</small>`;
+      }).catch(() => {});
+      document.addEventListener("click", e => {
+        const b = e.target.closest("[data-lg]"); if (!b || !document.getElementById("gbLog")) return;
+        const d = new Date(logDay + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + +b.dataset.lg); logDay = d.toISOString().slice(0, 10); loadLog();
+      });
       const loadStats = () => fetch("/api/stats", { headers: { authorization: "Bearer " + key }, cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(st => {
         loadWorks(st.works);
         const max = Math.max(1, ...st.days.map(d => d.c));
@@ -750,6 +773,7 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
 <div class="gs-cols"><div><div class="gs-h">많이 들른 방 (30일)</div>${st.rooms.map(r => `<p><span>${esc(fmtPath(r.room))}</span><b>${r.c}</b></p>`).join("") || '<p class="mute">-</p>'}</div>
 <div><div class="gs-h">많이 본 작품 (30일)</div>${st.items.map(r => `<p><span>${esc(fmtPath(r.path))}</span><b>${r.c}</b></p>`).join("") || '<p class="mute">-</p>'}</div></div>
 <small class="mute">하루에 여러 번 들어와도 한 사람으로 셉니다. 이 기기는 작가 기기로 기억되어 세지 않아요.</small>`;
+        loadLog();
       }).catch(() => {});
       const load = () => call("/pending").then(j => {
         msg(`승인 기다림 ${j.pending.length} · 공개 ${j.approved.length}`, "ok");

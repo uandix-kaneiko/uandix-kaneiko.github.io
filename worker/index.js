@@ -23,9 +23,14 @@ export class Traces extends DurableObject {
     this.sql.exec("CREATE TABLE IF NOT EXISTS visitors(vid TEXT PRIMARY KEY, first TEXT NOT NULL)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS views(day TEXT NOT NULL, path TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(day, path))");
     // 사진·글을 실제로 보았는지 (sec: 머문 초 합계, best: 한 번에 가장 오래 머문 초, fin: 글 끝까지 내려감)
+    // 날마다 방문 기록: 누가(임의 번호) 어디를 어떤 순서로 들렀는지. 30일만 보관, IP·이름 없음
+    this.sql.exec("CREATE TABLE IF NOT EXISTS hits(id INTEGER PRIMARY KEY AUTOINCREMENT, day TEXT NOT NULL, t INTEGER NOT NULL, vid TEXT NOT NULL, path TEXT NOT NULL, dev TEXT, src TEXT)");
+    this.sql.exec("CREATE INDEX IF NOT EXISTS hits_day ON hits(day, vid, t)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS reads(day TEXT NOT NULL, vid TEXT NOT NULL, path TEXT NOT NULL, sec INTEGER NOT NULL DEFAULT 0, best INTEGER NOT NULL DEFAULT 0, fin INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(day, vid, path))");
   }
-  visit(day, vid, path) {
+  visit(day, vid, path, dev, src, old) {
+    this.sql.exec("INSERT INTO hits(day, t, vid, path, dev, src) VALUES (?, ?, ?, ?, ?, ?)", day, Date.now(), vid, path, dev || null, src || null);
+    if (Math.random() < 0.05) this.sql.exec("DELETE FROM hits WHERE day < ?", old);
     this.sql.exec("INSERT OR IGNORE INTO visits(day, vid) VALUES (?, ?)", day, vid);
     this.sql.exec("INSERT OR IGNORE INTO visitors(vid, first) VALUES (?, ?)", vid, day);
     this.sql.exec("INSERT INTO views(day, path, n) VALUES (?, ?, 1) ON CONFLICT(day, path) DO UPDATE SET n = n + 1", day, path);
@@ -50,7 +55,20 @@ export class Traces extends DurableObject {
       list: Object.values(m).map(({ t, ...w }) => { t.sort((a, b) => a - b); const h = t.length >> 1; return { ...w, sec: Math.round(t.length % 2 ? t[h] : (t[h - 1] + t[h]) / 2) }; })
     };
   }
+  log(day) {
+    const rows = this.sql.exec("SELECT vid, t, path, dev, src FROM hits WHERE day = ? ORDER BY vid, t", day).toArray();
+    const reads = {}; for (const r of this.sql.exec("SELECT vid, path, sec FROM reads WHERE day = ?", day)) reads[r.vid + " " + r.path] = r.sec;
+    const first = {}; for (const r of this.sql.exec("SELECT v.vid, v.first FROM visitors v JOIN (SELECT DISTINCT vid FROM hits WHERE day = ?) h ON h.vid = v.vid", day)) first[r.vid] = r.first;
+    const m = {};
+    for (const r of rows) {
+      const g = m[r.vid] = m[r.vid] || { first: first[r.vid] === day, since: first[r.vid] || day, dev: r.dev, src: r.src, hits: [] };
+      if (!g.src && r.src) g.src = r.src;
+      g.hits.push({ t: r.t, path: r.path, sec: reads[r.vid + " " + r.path] || 0 });
+    }
+    return { day, days: this.sql.exec("SELECT day, COUNT(DISTINCT vid) AS c FROM hits GROUP BY day ORDER BY day DESC LIMIT 30").toArray(), people: Object.values(m).sort((a, b) => a.hits[0].t - b.hits[0].t) };
+  }
   forget(vid) {
+    this.sql.exec("DELETE FROM hits WHERE vid = ?", vid);
     this.sql.exec("DELETE FROM reads WHERE vid = ?", vid);
     this.sql.exec("DELETE FROM visits WHERE vid = ?", vid);
     this.sql.exec("DELETE FROM visitors WHERE vid = ?", vid);
@@ -187,7 +205,10 @@ export default {
       const vid = String(b.vid || "").replace(/[^a-z0-9]/gi, "").slice(0, 24);
       const path = String(b.path || "home").replace(/[^a-z0-9\-\/]/gi, "").slice(0, 80) || "home";
       if (vid.length < 8) return json({ ok: false }, 400);
-      return json(await store.visit(kst(0), vid, path));
+      const dev = /ipad|tablet/i.test(ua) || (/android/i.test(ua) && !/mobile/i.test(ua)) ? "태블릿" : /mobi|iphone|android/i.test(ua) ? "휴대폰" : "PC";
+      let src = ""; try { const h = new URL(String(b.ref || "")).hostname.replace(/^www\./, ""); if (h && !/atelierkaneiko\.com$/.test(h)) src = h.slice(0, 60); } catch (e) {}
+      if (!src && /kakaotalk/i.test(ua)) src = "kakaotalk";
+      return json(await store.visit(kst(0), vid, path, dev, src, kst(30)));
     }
     // 사진·글에 머문 시간 (작가 기기는 보내지 않음)
     if (url.pathname === "/api/read" && req.method === "POST") {
@@ -208,6 +229,9 @@ export default {
         const vid = String(b.vid || "").replace(/[^a-z0-9]/gi, "").slice(0, 24);
         if (vid) await store.forget(vid);
         return json({ ok: true });
+      }
+      if (url.searchParams.get("log") !== null) {
+        const d = url.searchParams.get("log"); return json(await store.log(/^\d{4}-\d{2}-\d{2}$/.test(d) ? d : kst(0)));
       }
       return json(await store.stats(kst(0), kst(6), kst(29)));
     }
