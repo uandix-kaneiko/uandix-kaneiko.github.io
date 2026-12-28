@@ -1976,3 +1976,8 @@ html .tabbar a.on,html .tabbar a.on[data-tab],html[data-light] .tabbar a.on,html
   .qm-ph p{font-size:13.5px;line-height:1.75}
   .qm-end{margin-top:6px;gap:14px}.qm-sg .sgn{height:25px}
 }
+
+/* 대표 작품 액자: 테 없이 아이보리 매트만, 벽에 띄운 듯 (2026-12-29, 2번 선택) */
+html body .hx-hero figure>:first-child{border:0!important;background:#FBF9F4!important;box-shadow:0 0 0 1px rgba(60,50,40,.10),0 1px 2px rgba(0,0,0,.06),0 14px 26px -12px rgba(40,30,20,.28)!important;outline:none!important}
+html[data-light=white] body .hx-hero figure>:first-child{background:#FFFFFF!important;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05),0 14px 26px -12px rgba(0,0,0,.22)!important}
+html[data-light=dark] body .hx-hero figure>:first-child{background:#ECE6DA!important;box-shadow:0 0 0 1px rgba(255,255,255,.04),0 14px 28px -12px rgba(0,0,0,.8)!important}
