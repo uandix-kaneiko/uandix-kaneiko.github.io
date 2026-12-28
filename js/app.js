@@ -594,6 +594,10 @@ ${D.site.making ? `<section class="band ab-note"><div class="wrap reveal ab-ns">
     document.querySelectorAll(".nav a").forEach(a => { if (a.getAttribute("href") === "#/" + navRoom) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     if (keyHandler) addEventListener("keydown", keyHandler);
     after(room, id);
+    if (window.AtelierVisit && AtelierVisit.read) {
+      const isW = room === "literature" && W(id), isP = room === "photo" && D.photos.photos.some(p => p.id === id);
+      AtelierVisit.read(isW || isP ? room + "/" + id : "", isW ? () => { const p = view.querySelector(".poem"); return !!p && p.getBoundingClientRect().bottom <= innerHeight; } : null);
+    }
     if (!(room === "photo" && id)) { scrollTo(0, 0); view.focus({ preventScroll: true }); }
   }
 
@@ -650,6 +654,11 @@ html[data-light=dark] .gb-msg.ok{color:#A9C29D}html[data-light=dark] .gb-msg.err
 .gs-h{font-size:12.5px;color:var(--mute);margin-bottom:8px}
 .gs-cols p{display:flex;justify-content:space-between;gap:10px;margin:0;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
 .gs-cols p b{font-weight:500}
+.gw-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:var(--mute);margin-bottom:4px}.gw-h b{font-family:"Gowun Batang",serif;font-weight:400;font-size:19px;color:var(--ink)}
+.gw-r{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.gw-r span{font-size:15px;line-height:1.45;min-width:0}.gw-r small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.gw-r b{font-weight:500;font-size:15px;white-space:nowrap}.gw-r b.no{color:var(--mute);font-weight:400}
+.gw-m summary{cursor:pointer;padding:12px 0;font-size:13.5px;color:var(--mute)}.gw-m p{margin:0;font-size:13.5px;line-height:1.9;color:var(--mute)}
 .gb-meta{position:relative}
 .gb-stamp{width:34px;flex:none;opacity:.8;margin-left:8px;--ink:#3A2E26}
 html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
@@ -700,6 +709,7 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
 <section class="gb"><div class="wrap">
   <form class="gb-form" id="gbKey"><label>관리 키<input name="key" type="password" autocomplete="current-password" placeholder="Cloudflare에 넣은 관리 키"></label><button class="ebtn ebtn-solid" type="submit">열기</button><div class="gb-msg" id="gbMsg" role="status"></div></form>
   <div class="gb-k">방문 · 작가 기기 제외</div><div id="gbStats" class="gb-stats"></div>
+  <div class="gb-k">사진과 글, 실제로 본 사람 · 30일</div><div id="gbWorks" class="gb-stats"></div>
   <div class="gb-k">백업</div><div class="gb-backup"><button class="ebtn ebtn-solid" type="button" id="gbExport">백업 내려받기</button><label class="ebtn gb-import">백업으로 복원<input type="file" id="gbImport" accept="application/json,.json" hidden></label><small class="mute">방명록 글 전체(공개·대기·작가 답글)를 파일 한 개로 저장해요. 한 달에 한 번쯤 내려받아 노트북에 보관해 두세요. 복원은 사라진 글만 다시 채우고, 남아 있는 글은 건드리지 않아요.</small></div>
   <div class="gb-k">승인 기다리는 글</div><ul class="gb-list" id="gbPending"></ul>
   <div class="gb-k" style="margin-top:46px">공개된 글</div><ul class="gb-list" id="gbApproved"></ul>
@@ -718,7 +728,21 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
         const f = r === "photo" ? D.photos.photos.find(x => x.id === i) : r === "literature" ? D.writings.find(x => x.id === i) : r === "music" ? D.music.tracks.find(x => x.id === i) : r === "cinema" ? D.films.films.find(x => x.id === i) : null;
         return name + " · " + (f ? f.title : i);
       };
+      const loadWorks = wk => {
+        const box = document.getElementById("gbWorks"); if (!box || !wk) return;
+        const by = Object.fromEntries(wk.list.map(w => [w.path, w]));
+        const dur = s => s < 60 ? s + "초" : Math.floor(s / 60) + "분" + (s % 60 ? " " + s % 60 + "초" : "");
+        const part = (name, room, all, verb, u) => {
+          const on = all.filter(x => by[room + "/" + x.id]).map(x => ({ t: x.title, ...by[room + "/" + x.id] })).sort((a, b) => b.seen - a.seen || b.opened - a.opened || b.sec - a.sec);
+          const off = all.filter(x => !by[room + "/" + x.id]);
+          const row = w => `<div class="gw-r"><span>${esc(w.t)}<small>연 사람 ${w.opened}명 · 보통 ${dur(w.sec)}</small></span><b${w.seen ? "" : ' class="no"'}>${verb} ${w.seen}명</b></div>`;
+          return `<div><div class="gw-h"><b>${name}</b><span>${all.length}${u} 중 ${on.filter(w => w.seen).length}${u}을 누군가 ${verb}</span></div>${on.slice(0, 10).map(row).join("") || '<p class="mute">아직 기록이 없어요.</p>'}${on.length > 10 ? `<details class="gw-m"><summary>나머지 ${on.length - 10}${u} 보기</summary>${on.slice(10).map(row).join("")}</details>` : ""}${on.length && off.length ? `<details class="gw-m"><summary>아직 아무도 열지 않은 ${off.length}${u}</summary><p>${off.map(x => esc(x.title)).join(" · ")}</p></details>` : ""}</div>`;
+        };
+        box.innerHTML = part("문학", "literature", D.writings, "읽음", "편") + part("사진", "photo", D.photos.photos, "봄", "점")
+          + `<small class="mute">읽음: 10초 이상 머물고 글 끝까지 내려간 사람. 봄: 사진을 크게 열어 5초 이상 머문 사람. 작가 기기는 빼고 셉니다.${wk.from ? ` ${wk.from.replace(/-/g, ". ")}부터 쌓인 기록이에요.` : ""}</small>`;
+      };
       const loadStats = () => fetch("/api/stats", { headers: { authorization: "Bearer " + key }, cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(st => {
+        loadWorks(st.works);
         const max = Math.max(1, ...st.days.map(d => d.c));
         document.getElementById("gbStats").innerHTML = `
 <div class="gs-nums"><div><b>${st.today}</b><span>오늘</span></div><div><b>${st.week}</b><span>최근 7일</span></div><div><b>${st.total}</b><span>지금까지</span></div></div>

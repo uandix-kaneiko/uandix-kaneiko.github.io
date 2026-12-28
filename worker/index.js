@@ -5,6 +5,9 @@ import { DurableObject } from "cloudflare:workers";
 
 const MAX_NAME = 20, MAX_TEXT = 200, MAX_REPLY = 120, PER_IP = 3, WINDOW = 10 * 60 * 1000;
 
+// 실제로 본 것으로 세는 기준(초): 글은 이만큼 머물고 끝까지, 사진은 크게 열어 이만큼
+const READ_SEC = 10, LOOK_SEC = 5;
+
 export class Traces extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
@@ -19,6 +22,8 @@ export class Traces extends DurableObject {
     this.sql.exec("CREATE TABLE IF NOT EXISTS visits(day TEXT NOT NULL, vid TEXT NOT NULL, PRIMARY KEY(day, vid))");
     this.sql.exec("CREATE TABLE IF NOT EXISTS visitors(vid TEXT PRIMARY KEY, first TEXT NOT NULL)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS views(day TEXT NOT NULL, path TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(day, path))");
+    // 사진·글을 실제로 보았는지 (sec: 머문 초 합계, best: 한 번에 가장 오래 머문 초, fin: 글 끝까지 내려감)
+    this.sql.exec("CREATE TABLE IF NOT EXISTS reads(day TEXT NOT NULL, vid TEXT NOT NULL, path TEXT NOT NULL, sec INTEGER NOT NULL DEFAULT 0, best INTEGER NOT NULL DEFAULT 0, fin INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(day, vid, path))");
   }
   visit(day, vid, path) {
     this.sql.exec("INSERT OR IGNORE INTO visits(day, vid) VALUES (?, ?)", day, vid);
@@ -26,7 +31,27 @@ export class Traces extends DurableObject {
     this.sql.exec("INSERT INTO views(day, path, n) VALUES (?, ?, 1) ON CONFLICT(day, path) DO UPDATE SET n = n + 1", day, path);
     return { ok: true };
   }
+  read(day, vid, path, add, sec, end) {
+    // 글은 "한 번 열었을 때" 오래 머물고 끝까지 간 경우만 읽은 것으로 봅니다
+    this.sql.exec("INSERT INTO reads(day, vid, path, sec, best, fin) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(day, vid, path) DO UPDATE SET sec = sec + excluded.sec, best = MAX(best, excluded.best), fin = MAX(fin, excluded.fin)",
+      day, vid, path, add, sec, end ? sec : 0);
+    return { ok: true };
+  }
+  // 작품마다: 연 사람 · 본(읽은) 사람 · 보통 머문 시간(가운데 값)
+  works(since) {
+    const m = {};
+    for (const r of this.sql.exec("SELECT path, vid, SUM(sec) AS sec, MAX(best) AS best, MAX(fin) AS fin FROM reads WHERE day >= ? GROUP BY path, vid", since)) {
+      const w = m[r.path] = m[r.path] || { path: r.path, opened: 0, seen: 0, t: [] };
+      w.opened++; w.t.push(r.sec);
+      if (r.path.startsWith("literature/") ? r.fin >= READ_SEC : r.best >= LOOK_SEC) w.seen++;
+    }
+    return {
+      from: this.sql.exec("SELECT MIN(day) AS d FROM reads").one().d,
+      list: Object.values(m).map(({ t, ...w }) => { t.sort((a, b) => a - b); const h = t.length >> 1; return { ...w, sec: Math.round(t.length % 2 ? t[h] : (t[h - 1] + t[h]) / 2) }; })
+    };
+  }
   forget(vid) {
+    this.sql.exec("DELETE FROM reads WHERE vid = ?", vid);
     this.sql.exec("DELETE FROM visits WHERE vid = ?", vid);
     this.sql.exec("DELETE FROM visitors WHERE vid = ?", vid);
     return { ok: true };
@@ -40,7 +65,8 @@ export class Traces extends DurableObject {
       visits: one(["SELECT COUNT(*) AS c FROM visits"]),
       days: this.sql.exec("SELECT day, COUNT(*) AS c FROM visits WHERE day >= ? GROUP BY day ORDER BY day", since30).toArray(),
       rooms: this.sql.exec("SELECT CASE WHEN instr(path, '/') > 0 THEN substr(path, 1, instr(path, '/') - 1) ELSE path END AS room, SUM(n) AS c FROM views WHERE day >= ? GROUP BY room ORDER BY c DESC", since30).toArray(),
-      items: this.sql.exec("SELECT path, SUM(n) AS c FROM views WHERE day >= ? AND instr(path, '/') > 0 GROUP BY path ORDER BY c DESC LIMIT 10", since30).toArray()
+      items: this.sql.exec("SELECT path, SUM(n) AS c FROM views WHERE day >= ? AND instr(path, '/') > 0 GROUP BY path ORDER BY c DESC LIMIT 10", since30).toArray(),
+      works: this.works(since30)
     };
   }
   list(status) {
@@ -143,6 +169,8 @@ function authed(req, env) {
   return diff === 0;
 }
 
+const BOT = /bot|crawl|spider|slurp|headless|preview|facebookexternalhit|kakaotalk-scrap|yeti|daum/i;
+
 const clean = s => String(s || "").replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "").replace(/\s+\n/g, "\n").trim();
 
 export default {
@@ -154,12 +182,22 @@ export default {
     // 방문 기록 (작가 기기는 보내지 않음)
     if (url.pathname === "/api/visit" && req.method === "POST") {
       const ua = req.headers.get("user-agent") || "";
-      if (/bot|crawl|spider|slurp|headless|preview|facebookexternalhit|kakaotalk-scrap|yeti|daum/i.test(ua)) return json({ ok: true });
+      if (BOT.test(ua)) return json({ ok: true });
       let b; try { b = await req.json(); } catch { return json({ ok: false }, 400); }
       const vid = String(b.vid || "").replace(/[^a-z0-9]/gi, "").slice(0, 24);
       const path = String(b.path || "home").replace(/[^a-z0-9\-\/]/gi, "").slice(0, 80) || "home";
       if (vid.length < 8) return json({ ok: false }, 400);
       return json(await store.visit(kst(0), vid, path));
+    }
+    // 사진·글에 머문 시간 (작가 기기는 보내지 않음)
+    if (url.pathname === "/api/read" && req.method === "POST") {
+      const ua = req.headers.get("user-agent") || "";
+      if (BOT.test(ua)) return json({ ok: true });
+      let b; try { b = await req.json(); } catch { return json({ ok: false }, 400); }
+      const vid = String(b.vid || "").replace(/[^a-z0-9]/gi, "").slice(0, 24), path = String(b.path || "");
+      const num = v => Math.max(0, Math.min(600, Math.floor(Number(v) || 0)));
+      if (vid.length < 8 || !/^(photo|literature)\/[a-z0-9-]{1,70}$/i.test(path)) return json({ ok: false }, 400);
+      return json(await store.read(kst(0), vid, path, num(b.add), num(b.sec), b.end === true));
     }
     if (url.pathname === "/api/stats") {
       const a0 = authed(req, env);
