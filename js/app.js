@@ -211,6 +211,7 @@
 
 <section class="hm-sec hm-walk">
   <div class="hm-k"><span>능선 위의 계절</span><i></i><span data-noi18n>TRAIL NOTES</span></div>
+  <div class="hm-walker"><img class="wk-day" src="/brand/walker-ink-scene.webp" width="2000" height="635" alt="산을 향해 걷는 사람의 뒷모습을 그린 먹그림" loading="lazy"><img class="wk-night" src="/brand/walker-ink-scene-night.webp" width="2000" height="635" alt="산을 향해 걷는 사람의 뒷모습을 그린 먹그림" loading="lazy"></div>
   <div class="hm-h"><h3>오늘은 어떤 길을 걸어볼까요?</h3><a class="hx-link" href="/trail/">모든 길 보기 →</a></div>
   <div class="hm-swipe hm-walks">${walks.map(w => `<a href="/trail/#${esc(w.id)}">${img(w.photo, w.title, { thumb: true })}<small>${esc(w.region || "")} · ${esc(w.km)}km</small><b>${esc(String(w.title).split(",")[0])}</b></a>`).join("")}</div>
 </section>
@@ -495,6 +496,10 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
     const PV = [["nature", "NATURE", "자연", "고요 속에서 발견하는 본질", "dawn-ridge", "바람이 멈춘 능선에서, 나는 비로소 내 숨소리를 들었다."], ["city", "CITY", "도시", "익숙한 풍경 속 낯선 순간", "city-shadows", "매일 지나던 길에도, 어느 저녁엔 처음 보는 빛이 걸려 있었다."], ["memory", "MEMORY", "기억", "시간이 지나도 남아 있는 것들", "forest-corridor", "사진을 넘기면, 잊은 줄 알았던 계절의 냄새가 먼저 돌아온다."], ["moment", "MOMENT", "순간", "다시는 돌아오지 않을 빛", "snow-sun-cloudsea", "셔터를 누르기 전의 한 호흡. 그 빛은 다시 오지 않는다."], ["journey", "JOURNEY", "여정", "길 위에서 만나는 또 다른 나", "birch-way-back", "길은 나를 데려가고, 돌아올 때의 나는 조금 다른 사람이 되어 있다."]];
     const DESK = [["camera", "카메라", "걷다", "길 위에서 멈춘 순간을 붙잡는 눈", '<rect x="6" y="15" width="36" height="24" rx="3"/><path d="M16 15l3-5h10l3 5"/><circle cx="24" cy="27" r="7.5"/><circle cx="24" cy="27" r="3.2"/><path d="M35 20h3"/>'], ["note", "노트", "머물다", "머문 자리의 날씨와 마음을 적어 두는 곳", '<path d="M12 8h22a3 3 0 0 1 3 3v28a3 3 0 0 1-3 3H12z"/><path d="M12 8v34"/><path d="M8 14h6M8 22h6M8 30h6M8 38h6"/><path d="M19 17h12M19 23h12M19 29h8"/>'], ["pen", "만년필", "쓰다", "남은 마음을 문장과 노래로 옮기는 손", '<path d="M33 6l9 9-19 19-11 2 2-11z"/><path d="M28 11l9 9"/><path d="M14 34l-6 8"/><circle cx="20" cy="28" r="1.6"/>']];
     return `<section class="ab-hero"><div class="ab-folds">${folds.map(([id, pos]) => pic("strip-" + id, (P(id) || {}).title, { eager: true, style: `object-position:${pos}` })).join("")}</div><div class="ab-k-room">ROOM 05 · ABOUT</div><div class="wrap ab-ht"><div class="k">${esc(D.site.author)}</div><h1>BEYOND<br>THE EVERYDAY</h1><p>일상 너머,<br>나를 발견하는 시간</p></div></section>
+<section class="band ab-artist"><div class="wrap">
+  <div class="wk-stage reveal" role="img" aria-label="주황색 비니를 쓰고 산을 향해 걷는 사람의 뒷모습을 그린 먹그림"><img class="wl-hills" src="/brand/walker-l-hills.webp" alt="" width="1100" height="935"><img class="wl-path" src="/brand/walker-l-path.webp" alt="" width="1100" height="935"><div class="wl-man"><i></i><img class="wl-body wk-day" src="/brand/walker-l-body.webp" alt="" width="1100" height="935"><img class="wl-body wk-night" src="/brand/walker-l-body-night.webp" alt="" width="1100" height="935"><img class="wl-hat" src="/brand/walker-l-hat.webp" alt="" width="1100" height="935"></div></div>
+  <div class="ab-artist-t"><div class="k" data-noi18n>THE ARTIST BEHIND THE ATELIER</div><h2 data-noi18n>THE WALKER</h2><p class="wk-ko">걷는 사람</p><p class="wk-line">세상을 걷고,<br>마음이 머무는 순간을 기록하다.</p>${SIGN("wk-sign")}<p class="wk-foot">걷고, 머물고, 쓰다.</p><p class="wk-ai">시그니처 그림은 AI의 도움을 받아 만들었습니다.</p></div>
+</div></section>
 <section class="band ab-id"><div class="wrap ab-grid">
   <figure class="reveal">${pic("about-kaneiko", "자작나무숲에 선 작가 Kan Eiko", { style: "object-position:50% 72%" })}<figcaption>인제 자작나무숲, 2026년 12월</figcaption></figure>
   <div class="reveal"><div class="k">ABOUT ME — MY IDENTITY</div><i class="ab-rule"></i><p class="ab-tags">직장인. 여행자. 기록자.</p>

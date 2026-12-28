@@ -1788,3 +1788,45 @@ html:not([data-light=white]):not([data-light=dark]) .ab-id figure{--fr:var(--wal
 .gl-p li{display:flex;gap:10px;align-items:baseline;padding:3px 0;font-size:13.5px}
 .gl-p li time{flex:0 0 66px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
 .gl-p li i{font-style:normal;font-size:11.5px;color:var(--acc,#B5583A)}
+/* 시그니처 THE WALKER */
+.wk-night,html[data-light=dark] .wk-day{display:none!important}
+html[data-light=dark] .wk-night{display:block!important}
+.hm-walker{margin:0 0 clamp(14px,2vw,26px)}
+.hm-walker img{display:block;width:100%;height:auto;background:none;border:0;box-shadow:none}
+@media(max-width:700px){.hm-walker{margin-left:-20px;margin-right:-20px}.hm-walker img{aspect-ratio:17/11;object-fit:cover;object-position:13% 50%}}
+.ab-artist{background:var(--paper)}
+.ab-artist .wrap{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,5vw,80px);align-items:center}
+.ab-artist .ab-artist-t{text-align:center}
+.ab-artist h2{font-family:"Cormorant Garamond",serif;font-weight:500;letter-spacing:.16em;margin:14px 0 6px;padding-left:.16em;font-size:clamp(36px,4.4vw,58px);line-height:1.1}
+.ab-artist .k{letter-spacing:.24em;font-size:12px}
+.ab-artist p{font-family:"Gowun Batang",var(--serif);margin:0}
+.ab-artist .wk-ko{font-size:19px;letter-spacing:.2em;padding-left:.2em}
+.ab-artist .wk-line{margin:34px 0 30px;font-size:clamp(17px,1.7vw,20px);line-height:2}
+.ab-artist .wk-foot{margin-top:18px;font-size:14px;color:var(--mute);letter-spacing:.08em}
+.ab-artist .wk-ai{margin-top:26px;font-size:12px;color:var(--mute);opacity:.85}
+.ab-artist .wk-sign{display:block;width:190px;margin:0 auto}.ab-artist .wk-sign img{width:100%;height:auto;background:none}
+.wk-stage{position:relative;aspect-ratio:1100/935;transform:none;opacity:1}
+.wk-stage img,.wk-stage i,.wl-man{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;box-shadow:none}
+.wk-stage i{background:var(--paper);-webkit-mask:url(/brand/walker-l-back.webp) 0 0/100% 100% no-repeat;mask:url(/brand/walker-l-back.webp) 0 0/100% 100% no-repeat}
+html[data-light=dark] .wl-hills{filter:invert(.95) sepia(.12);opacity:.9}
+html[data-light=dark] .wl-path{filter:invert(.92) sepia(.12)}
+@media(max-width:760px){.ab-artist .wrap{grid-template-columns:minmax(0,1fr);gap:26px}.wk-stage{margin:0 -10px}}
+/* 한 번만: 길이 그어지고, 산이 번지고, 먹이 스며 사람이 서고, 비니가 물들고, 두 걸음 */
+@media(prefers-reduced-motion:no-preference){
+.wk-stage .wl-path{clip-path:inset(0 100% 0 0)}.wk-stage .wl-hills,.wk-stage .wl-hat,.wk-stage i{opacity:0}
+.wk-stage .wl-body{opacity:0;-webkit-mask:linear-gradient(0deg,#000 40%,transparent 60%) 0 0/100% 260% no-repeat;mask:linear-gradient(0deg,#000 40%,transparent 60%) 0 0/100% 260% no-repeat}
+.wk-stage.in .wl-path{animation:wkPath 2.2s .3s cubic-bezier(.45,.05,.3,1) forwards}
+.wk-stage.in .wl-hills{animation:wkFade 3.4s 1.5s ease-out forwards}
+.wk-stage.in i{animation:wkFade .8s 2.6s linear forwards}
+.wk-stage.in .wl-body{animation:wkInk 2.8s 2s cubic-bezier(.35,.1,.3,1) forwards}
+.wk-stage.in .wl-hat{animation:wkFade 1.6s 4.3s ease-out forwards}
+.wk-stage.in .wl-man{transform-origin:46% 78%;animation:wkWalk 3s 5.6s both}
+.ab-artist-t .wk-sign{opacity:0;clip-path:inset(-10% 100% -10% 0)}
+.wk-stage.in~.ab-artist-t .wk-sign{animation:wkSign 2s 8.6s ease-in-out forwards}
+@keyframes wkPath{to{clip-path:inset(0 0 0 0)}}
+@keyframes wkFade{to{opacity:1}}
+@keyframes wkInk{0%{opacity:0;filter:blur(7px);-webkit-mask-position:0 0;mask-position:0 0}35%{opacity:.85}100%{opacity:1;filter:blur(0);-webkit-mask-position:0 100%;mask-position:0 100%}}
+@keyframes wkWalk{0%{transform:scale(1.045)}22%{transform:scale(1.034) translateY(-.55%)}46%{transform:scale(1.022)}70%{transform:scale(1.01) translateY(-.45%)}100%{transform:none}}
+@keyframes wkSign{0%{opacity:0;clip-path:inset(-10% 100% -10% 0)}15%{opacity:1}100%{opacity:1;clip-path:inset(-10% -2% -10% 0)}}
+html[data-light=dark] .wk-stage.in .wl-hills{animation-name:wkFadeN}@keyframes wkFadeN{to{opacity:.9}}
+}

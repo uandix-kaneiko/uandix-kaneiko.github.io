@@ -147,6 +147,7 @@ img.img{display:block;width:100%;height:clamp(420px,72vh,760px);object-fit:cover
 .fig{position:relative;min-height:150px;margin-top:20px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .art{font-family:"Noto Serif KR",serif;font-size:18px;line-height:2;max-width:640px}
 .art p{margin:0 0 1.4em}
+.art .walkmark{display:block;width:190px;height:auto;margin:44px 0 0 auto;background:none}
 .art blockquote{margin:2em 0;font-size:clamp(22px,2.4vw,28px);line-height:1.5;font-weight:300;padding-top:20px;border-top:1px solid var(--acc);max-width:32ch}
 .next{margin-top:clamp(48px,7vw,96px);border-top:1px solid var(--ink);padding-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .next a{display:block}.next h3{font-size:22px;margin-top:6px}
@@ -536,7 +537,7 @@ function openPost(p){
   gal.innerHTML=p.photos?p.photos.map(([f,c],i)=>`<figure class="real">${f.startsWith("v:")?`<video class="ph" src="photos/${f.slice(2)}.mp4" poster="photos/${f.slice(2)}.jpg?v=w1" controls playsinline preload="none"></video>`:img(f,c,"",i<2)}<figcaption>${esc(c)}</figcaption></figure>`).join(""):`<figure>${ph(p,1500,1000,11)}</figure>`;gal.scrollLeft=0;upd();
   pFacts.innerHTML=[["분류",p.type],["날짜",p.dateLabel||p.date],["지역",p.region],["코스",p.course],["거리",p.km?p.km+"km":""],["운동 시간",p.move],["전체 시간",p.hrs],["누적 오름",p.up?fmt(p.up)+"m":""],["최고 높이",p.top?fmt(p.top)+"m":""],["날씨",p.weather]].filter(([,b])=>b).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("");
   const sum=p.km?`${p.course}, ${p.km}km${p.move?`를 ${p.move} 동안`:"를"} 걸었다.`:`${p.course}.`;
-  pBody.innerHTML=`<p>${esc(sum)}</p>`+(p.body||[]).map(t=>`<p>${esc(t)}</p>`).join("")+(p.note?`<blockquote>${esc(p.note)}</blockquote>`:"")+(p.lit?`<p><a href="/#/literature/${p.lit[0]}">글 「${esc(p.lit[1])}」 읽기 →</a></p>`:"");
+  pBody.innerHTML=`<p>${esc(sum)}</p>`+(p.body||[]).map(t=>`<p>${esc(t)}</p>`).join("")+(p.note?`<blockquote>${esc(p.note)}</blockquote>`:"")+(p.lit?`<p><a href="/#/literature/${p.lit[0]}">글 「${esc(p.lit[1])}」 읽기 →</a></p>`:"")+`<img class="walkmark" src="/brand/walker-ink-mark.webp" width="520" height="442" alt="걷는 사람의 뒷모습, 아뜰리에 칸에이코의 시그니처" loading="lazy">`;
   const i=P.indexOf(p),pr=P[i+1],nx=P[i-1];
   pNext.innerHTML=(pr?`<a href="#${pr.id}"><span class="lbl">← 이전 기록</span><h3>${esc(pr.title)}</h3></a>`:`<span></span>`)+(nx?`<a href="#${nx.id}"><span class="lbl">다음 기록 →</span><h3>${esc(nx.title)}</h3></a>`:`<span></span>`);
   window.scrollTo(0,0);
