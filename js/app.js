@@ -486,6 +486,71 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
 </div></section>`;
   }
 
+  /* ── 7-1. 걷는 사람에 담긴 이야기 (#/about/walker) ──
+     새 시그니처 작품은 WK_WORKS 에 한 줄 더하면 걸립니다: [영문 제목, 한글 제목, 그림 파일(brand/), 가로, 세로, 자리(tall·wide·square·line), 그림 설명] */
+  const WK_WORKS = [
+    ["THE WALKER", "걷는 사람", "wc-walker", 1000, 1250, "tall", "붓선 위를 걷는 사람의 뒷모습"],
+    ["THE JOURNEY", "여정", "wc-journey", 1800, 762, "wide", "옅은 산을 향해 이어지는 길과 걷는 사람"],
+    ["THE SUN", "빛을 향하여", "wc-sun", 1200, 1112, "square", "새벽빛이 번지는 하늘 아래 걷는 사람"],
+    ["THE CONTINUING PATH", "끝나지 않는 길", "wc-path", 2000, 233, "line", "한 번에 그은 먹빛 붓선"]
+  ];
+  const WK_SYM = [
+    ["1-hat", "주홍빛 모자", "시간이 흘러도 잃지 않는 열정과 자신만의 색"], ["2-back", "뒷모습", "자신을 드러내기보다 세상을 바라보는 시선"],
+    ["3-pack", "배낭", "살아온 시간과 경험, 기억"], ["4-step", "한 걸음", "자신의 속도로 나아가는 삶"],
+    ["5-ink", "먹빛", "시간의 깊이와 내면의 성숙"], ["6-path", "한 줄의 길", "지나온 삶과 앞으로 이어질 여정"],
+    ["7-print", "발자국", "순간마다 남겨온 기억과 흔적"], ["8-space", "여백", "아직 만나지 못한 풍경과 가능성"]
+  ];
+  const WK_PH = [["WALK", "걷다", "목적지보다 여정을,", "속도보다 방향을."], ["OBSERVE", "바라보다", "익숙한 세상에서도", "새로운 풍경을 발견하다."], ["STAY", "머물다", "마음이 머무는 곳에서", "잠시 시간을 멈추다."], ["RECORD", "기록하다", "사라지는 순간에", "기억이라는 이름을 붙이다."], ["CONTINUE", "다시 걷다", "오늘의 끝에서", "또 다른 여정을 시작하다."]];
+  let wkBack = false;
+  function walkerStory() {
+    setExColors(null);
+    document.title = "걷는 사람에 담긴 이야기 · ATELIER KANEIKO";
+    const art = (f, w, h, alt, eager) => `<img class="wk-day" src="/brand/${f}.webp" alt="${esc(alt)}" width="${w}" height="${h}"${eager ? "" : ' loading="lazy"'} decoding="async"><img class="wk-night" src="/brand/${f}-night.webp" alt="${esc(alt)}" width="${w}" height="${h}"${eager ? "" : ' loading="lazy"'} decoding="async">`;
+    const ch = (n, en, ko) => `<header class="ws-h"><p class="ws-n" data-noi18n>CHAPTER ${n}. ${en}</p><h2>${ko}</h2></header>`;
+    const road = n => `<div class="ws-road" data-road aria-hidden="true"><img src="/brand/ws-road-${n}.webp" alt="" width="480" height="1350"></div>`;
+    return `<article class="ws">
+<section class="ws-open"><div class="ws-open-art">${art("ws-open", 1100, 1390, "주홍빛 모자를 쓰고 배낭을 멘 사람의 뒷모습", true)}</div>
+  <div class="ws-open-t"><p class="ws-n" data-noi18n>THE STORY BEHIND THE WALKER</p><h1><span>걷는 사람에</span> <span>담긴 이야기</span></h1><p class="ws-open-s">작가의 또 다른 자아이자,<br>전시관의 시그니처.</p></div></section>
+${road(1)}
+<section class="ws-ch ws-origin">${ch("01", "THE ORIGIN", "<b>탄생</b><span>일상 너머, 또 하나의 나</span>")}
+  <div class="ws-body"><p>THE WALKER는 작가의 실제 모습을 바탕으로 탄생한 ATELIER KANEIKO의 시그니처이자 또 하나의 자아입니다.</p><p>일상의 다양한 역할을 넘어 길 위에서 세상을 바라보고, 계절을 만나며, 마음에 남은 순간을 기록하는 사람입니다.</p><p>현실에서 벗어나기 위한 존재가 아니라, 삶을 더욱 깊이 이해하기 위한 존재입니다.</p></div></section>
+${road(2)}
+<section class="ws-ch ws-sym">${ch("02", "THE SYMBOLS", "<b>상징</b><span>한 사람의 뒷모습에 담긴 의미</span>")}
+  <div class="ws-sym-g"><div class="ws-plate" aria-hidden="true">${WK_SYM.map(([f], i) => `<div class="${i ? "" : "on"}">${art("ws-" + f, 1000, 1000, "")}</div>`).join("")}</div>
+  <ol class="ws-sym-l">${WK_SYM.map(([, n, t], i) => `<li class="${i ? "" : "on"}"><h3>${n}</h3><p>${t}</p></li>`).join("")}</ol></div></section>
+${road(3)}
+<section class="ws-ch ws-ph">${ch("03", "THE PHILOSOPHY", "<b>철학</b><span>자신의 속도로 살아가는 것</span>")}
+  <div class="ws-ph-g"><div class="ws-line" data-line aria-hidden="true"><img src="/brand/wc-path.webp" alt="" width="2000" height="233"></div><ol>${WK_PH.map(([e, k, a, b]) => `<li><h3><span data-noi18n>${e}</span><em>${k}</em></h3><p>${a}<br>${b}</p></li>`).join("")}</ol></div></section>
+<section class="ws-man"><div class="ws-man-in">${ch("04", "THE MANIFESTO", "<b>작가의 선언</b>")}
+  <p class="ws-vow"><span>목적지보다 여정을.</span> <span>속도보다 방향을.</span> <span>소유보다 기억을.</span></p>
+  <div class="ws-man-b"><p class="ws-man-l">삶은 도착하는 것이 아니라,<br>자신만의 풍경을 만들어가는 것이다.</p><p>THE WALKER는 단순히 산을 오르는 사람이 아니라, 자신의 삶을 걸어가는 사람입니다.</p></div></div>
+  <img class="ws-man-art" src="/brand/wc-journey-night.webp" alt="" width="1800" height="762" loading="lazy"></section>
+<section class="ws-ch ws-col">${ch("05", "THE COLLECTION", "<b>시그니처 작품 컬렉션</b>")}
+  <div class="ws-wall">${WK_WORKS.map(([e, k, f, w, h, c, alt]) => `<figure class="ws-w ws-w-${c}"><div class="ws-sheet">${c === "line" ? `<img src="/brand/${f}.webp" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy">` : art(f, w, h, alt)}</div><figcaption><b data-noi18n>${e}</b><span>${k}</span></figcaption></figure>`).join("")}</div>
+  <a class="ws-back" href="#/about">작가의 방으로 돌아가기</a></section>
+</article>`;
+  }
+  function walkerAfter() {
+    wkBack = true;
+    const root = view.querySelector(".ws"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const roads = [...root.querySelectorAll("[data-road]")], line = root.querySelector("[data-line]"), li = [...root.querySelectorAll(".ws-sym-l li")], pl = [...root.querySelectorAll(".ws-plate>div")], plate = root.querySelector(".ws-plate");
+    let raf = 0, cur = 0;
+    /* 화면을 내린 만큼만 길이 그어지고, 읽고 있는 상징에 맞춰 그림이 바뀝니다 */
+    const draw = () => {
+      raf = 0; if (!root.isConnected) { removeEventListener("scroll", kick); removeEventListener("resize", kick); return; }
+      const H = innerHeight, clamp = x => Math.max(0, Math.min(1, x));
+      if (!still) {
+        roads.forEach(e => { const b = e.getBoundingClientRect(); if (b.bottom > -50 && b.top < H + 50) e.style.setProperty("--d", (100 - 100 * clamp((H * .72 - b.top) / b.height)).toFixed(1) + "%"); });
+        const b = line.getBoundingClientRect(); line.style.setProperty("--d", (100 - 100 * clamp((H * .92 - b.top) / (H * .5))).toFixed(1) + "%");
+      }
+      const p = plate.getBoundingClientRect(), side = p.right < li[0].getBoundingClientRect().left + 5, y = side ? H * .68 : p.bottom + (H - p.bottom) * .74;
+      let n = 0; li.forEach((e, i) => { if (e.getBoundingClientRect().top < y) n = i; });
+      if (n !== cur) { [li, pl].forEach(a => { a[cur].classList.remove("on"); a[n].classList.add("on"); }); cur = n; }
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    addEventListener("scroll", kick, { passive: true }); addEventListener("resize", kick); draw();
+  }
+
   /* ── 7. 작가의 방 ── */
   function about() {
     setExColors(null);
@@ -498,7 +563,8 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
     return `<section class="ab-hero"><div class="ab-folds">${folds.map(([id, pos]) => pic("strip-" + id, (P(id) || {}).title, { eager: true, style: `object-position:${pos}` })).join("")}</div><div class="ab-k-room">ROOM 05 · ABOUT</div><div class="wrap ab-ht"><div class="k">${esc(D.site.author)}</div><h1>BEYOND<br>THE EVERYDAY</h1><p>일상 너머,<br>나를 발견하는 시간</p></div></section>
 <section class="band ab-artist"><div class="wrap">
   <div class="wk-stage" role="img" aria-label="주황색 비니를 쓰고 산을 향해 걷는 사람의 뒷모습을 그린 먹그림"><img class="wl-hills" src="/brand/walker-l-hills.webp" alt="" width="1100" height="935"><img class="wl-path" src="/brand/walker-l-path.webp" alt="" width="1100" height="935"><div class="wl-man"><i></i><img class="wl-body wk-day" src="/brand/walker-l-body.webp" alt="" width="1100" height="935"><img class="wl-body wk-night" src="/brand/walker-l-body-night.webp" alt="" width="1100" height="935"><img class="wl-hat" src="/brand/walker-l-hat.webp" alt="" width="1100" height="935"></div></div>
-  <div class="ab-artist-t"><div class="k" data-noi18n>THE ARTIST BEHIND THE ATELIER</div><h2 data-noi18n>THE WALKER</h2><p class="wk-ko">걷는 사람</p><p class="wk-line">세상을 걷고,<br>마음이 머무는 순간을 기록하다.</p>${SIGN("wk-sign")}<p class="wk-foot">걷고, 머물고, 쓰다.</p></div>
+  <div class="ab-artist-t"><div class="k" data-noi18n>THE ARTIST BEHIND THE ATELIER</div><h2 data-noi18n>THE WALKER</h2><p class="wk-ko">걷는 사람</p><p class="wk-id">작가의 또 다른 자아이자, 전시관의 시그니처.</p><p class="wk-line">세상을 걷고,<br>마음이 머무는 순간을 기록하다.</p>${SIGN("wk-sign")}<p class="wk-foot">걷고, 머물고, 쓰다.</p></div>
+  <a class="wk-more" href="#/about/walker"><span class="wk-more-e" data-noi18n>THE STORY BEHIND THE WALKER <i aria-hidden="true">↗</i></span><span class="wk-more-k">걷는 사람에 담긴 이야기</span></a>
 </div></section>
 <section class="band ab-id"><div class="wrap ab-grid">
   <figure class="reveal">${pic("about-kaneiko", "자작나무숲에 선 작가 Kan Eiko", { style: "object-position:50% 72%" })}<figcaption>인제 자작나무숲, 2026년 12월</figcaption></figure>
@@ -586,7 +652,7 @@ ${D.site.making ? `<section class="band ab-note"><div class="wrap reveal ab-ns">
     const views = {
       "": home, exhibition: () => exhibition(id), photo: () => id ? (VIEW(id) ? photoView(id) : photoViewer(id)) : photoRoom(),
       literature: () => id ? writingView(id) : literature(), music: () => music(id), cinema: () => id ? filmView(id) : cinema(),
-      journey: () => { location.replace("/trail/"); return ""; }, story, about, archive, traces: () => traces(id)
+      journey: () => { location.replace("/trail/"); return ""; }, story, about: () => id === "walker" ? walkerStory() : about(), archive, traces: () => traces(id)
     };
     const fn = views[room] || (raw.startsWith("#/") && room ? lost : home);
     document.documentElement.dataset.room = views[room] ? room : "";
@@ -858,6 +924,8 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
     const cur = ps[k + 1]; if (cur) inn.style.transform = `translateY(${(box.clientHeight / 2 - cur.offsetTop - cur.offsetHeight / 2).toFixed(1)}px)`;
   }
   function after(room, id) {
+    if (room === "about" && id === "walker") walkerAfter();
+    else { if (room === "about" && wkBack) { const t = view.querySelector(".ab-artist"); setTimeout(() => { if (t.isConnected) scrollTo({ top: t.getBoundingClientRect().top + scrollY - 60, behavior: "instant" }); }, 30); } wkBack = false; }
     view.querySelectorAll("[data-ltoc],[data-lopen]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const t = view.querySelector("#lat-toc"); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }));
     if (room === "literature" && id && id.startsWith("s-")) { const h = view.querySelector(".lat-hero"); if (h) setTimeout(() => window.scrollTo(0, h.getBoundingClientRect().top + scrollY - 90), 30); }
     view.querySelectorAll(".ab-sw [data-pv]").forEach(a => a.addEventListener("click", e => {
