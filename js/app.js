@@ -100,7 +100,7 @@
       document.querySelector(".a2s")?.remove();
       const st = steps(), sh = document.createElement("div"); sh.className = "a2s"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-label", "홈 화면에 두는 방법");
       sh.innerHTML = `<div class="a2s-b"><button type="button" class="a2s-x" aria-label="닫기">×</button>
-        <div class="a2s-h"><img src="/brand/icon-180.png?v=2" alt="" width="52" height="52"><div><b>${st.t}</b><span>한 번만 해 두면 다음부터 아이콘 하나로 바로 들어와요.</span></div></div>
+        <div class="a2s-h"><img src="/brand/icon-180.png?v=3" alt="" width="52" height="52"><div><b>${st.t}</b><span>한 번만 해 두면 다음부터 아이콘 하나로 바로 들어와요.</span></div></div>
         ${!ios && !inapp && deferred ? '<button type="button" class="a2s-go">한 번에 홈 화면에 추가하기</button><p class="a2s-or">또는 직접 하기</p>' : ""}
         <ol>${st.s.map(([ic, tx], k) => `<li><i class="a2-k">${k + 1}</i><span class="a2-ic">${ic}</span><p>${tx}</p></li>`).join("")}</ol>
         <button type="button" class="a2s-no">다시 보지 않기</button></div>`;
