@@ -503,7 +503,7 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
     ["7-print", "발자국", "순간마다 남겨온 기억과 흔적"], ["8-space", "여백", "아직 만나지 못한 풍경과 가능성"]
   ];
   const WK_PH = [["WALK", "걷다", "목적지보다 여정을,", "속도보다 방향을."], ["OBSERVE", "바라보다", "익숙한 세상에서도", "새로운 풍경을 발견하다."], ["STAY", "머물다", "마음이 머무는 곳에서", "잠시 시간을 멈추다."], ["RECORD", "기록하다", "사라지는 순간에", "기억이라는 이름을 붙이다."], ["CONTINUE", "다시 걷다", "오늘의 끝에서", "또 다른 여정을 시작하다."]];
-  let wkBack = false;
+  let wkBack = false, backTo = null;
   function walkerStory() {
     setExColors(null);
     document.title = "걷는 사람에 담긴 이야기 · ATELIER KANEIKO";
@@ -695,7 +695,9 @@ ${D.site.making ? `<section class="band ab-note"><div class="wrap reveal ab-ns">
       const isW = room === "literature" && W(id), isP = room === "photo" && D.photos.photos.some(p => p.id === id);
       AtelierVisit.read(isW || isP ? room + "/" + id : "", isW ? () => { const p = view.querySelector(".poem"); return !!p && p.getBoundingClientRect().bottom <= innerHeight; } : null);
     }
-    if (!(room === "photo" && id)) { scrollTo(0, 0); view.focus({ preventScroll: true }); }
+    // 방을 옮길 때는 부드러운 스크롤 없이 바로 제자리로 (이전 화면 위치에서 미끄러지며 끊겨 보이던 것 방지)
+    if (!(room === "photo" && id)) { const t = backTo && backTo.isConnected ? backTo.getBoundingClientRect().top + scrollY - 60 : 0; scrollTo({ top: t, behavior: "instant" }); view.focus({ preventScroll: true }); }
+    backTo = null;
   }
 
 
@@ -951,7 +953,7 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
   }
   function after(room, id) {
     if (room === "about" && id === "walker") walkerAfter();
-    else { if (room === "about" && wkBack) { const t = view.querySelector(".ab-artist"); setTimeout(() => { if (t.isConnected) scrollTo({ top: t.getBoundingClientRect().top + scrollY - 60, behavior: "instant" }); }, 30); } wkBack = false; }
+    else { backTo = room === "about" && wkBack ? view.querySelector(".ab-artist") : null; wkBack = false; }
     view.querySelectorAll("[data-ltoc],[data-lopen]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const t = view.querySelector("#lat-toc"); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }));
     if (room === "literature" && id && id.startsWith("s-")) { const h = view.querySelector(".lat-hero"); if (h) setTimeout(() => window.scrollTo(0, h.getBoundingClientRect().top + scrollY - 90), 30); }
     view.querySelectorAll(".ab-sw [data-pv]").forEach(a => a.addEventListener("click", e => {
