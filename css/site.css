@@ -1900,3 +1900,4 @@ html[data-light=dark] .ws-road img,html[data-light=dark] .ws-line img,html[data-
 @media(prefers-reduced-motion:no-preference){.ws-open-art img{animation:wsIn 1.8s ease-out both}@keyframes wsIn{from{opacity:0;transform:scale(1.03)}}}
 html[data-lang=en] .ws-open h1,html[data-lang=en] .ws-vow{writing-mode:horizontal-tb;letter-spacing:0;line-height:1.5}html[data-lang=en] .ws-open h1 span+span,html[data-lang=en] .ws-vow span{padding-top:0!important}html[data-lang=en] .ws-open h1 span{white-space:normal}html[data-lang=en] .ws-vow{font-size:clamp(22px,2.1vw,30px)}
 @media(max-width:860px){html[data-lang=en] .ws-open h1{max-width:46%;font-size:min(30px,7.4vw)}html[data-lang=en] .ws-open-s{max-width:44%}}
+@media(min-width:480px) and (max-width:860px){.ws-plate img{object-fit:contain}}
