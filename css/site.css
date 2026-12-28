@@ -1884,3 +1884,7 @@ html[data-lang=en] .ws-open h1,html[data-lang=en] .ws-vow{writing-mode:horizonta
 @media(min-width:480px) and (max-width:860px){.ws-plate img{object-fit:contain}}
 /* 작가의 방: 서명만 한 번 써짐 (캐릭터와 붓선은 정지) */
 @media(prefers-reduced-motion:no-preference){.ab-artist-t .wk-sign{clip-path:inset(-10% 100% -10% 0)}.ab-artist-t.in .wk-sign{animation:wkSign 1.8s .25s cubic-bezier(.45,.1,.4,1) forwards}@keyframes wkSign{to{clip-path:inset(-10% -2% -10% 0)}}}
+/* 문학 전시실: 원고지 위를 걷는 사람 (정지 그림, 줄 위에 섬) */
+.lat-lbl{position:relative}.lat-walk{position:absolute;right:0;bottom:100%;width:400px;max-width:none;height:auto;background:none;border:0;box-shadow:none;pointer-events:none}
+@media(max-width:860px){.lat-walk{width:350px}}@media(max-width:374px){.lat-walk{width:270px}}@media(max-width:345px){.lat-walk{width:176px}}@media(min-width:861px) and (max-width:1100px){.lat-walk{width:280px}}
+.mag-mast{position:relative;z-index:1}

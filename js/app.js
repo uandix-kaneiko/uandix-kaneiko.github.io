@@ -336,7 +336,7 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     const years = [...new Set(cs.map(c => c.year))];
     return `<section class="mag latr"><div class="wrap">
   <header class="mag-mast reveal"><div class="mag-no" data-noi18n><span>ROOM 03 · LITERATURE</span><span>THE LITERARY ATELIER</span></div><div class="lat-mh"><div><h1>문학 전시실</h1><p class="lat-tag">계절이 지나간 자리에<br>문장이 남습니다.</p><i class="lat-hl" aria-hidden="true"></i></div><p class="lat-intro">시와 산문, 그리고 첫 산문시집.<br>문장이 태어난 자리의 사진과 함께<br>마음에 머문 순간들을<br>계절마다 한 권의 책으로 묶습니다.</p></div></header>
-  <div class="lat-lbl reveal" data-noi18n><span>${cur === now ? "CURRENT EXHIBITION" : "LITERARY COLLECTION"}</span><span>${LSEA[cur.sea][3]} ${cur.year}</span></div>
+  <div class="lat-lbl reveal" data-noi18n><span>${cur === now ? "CURRENT EXHIBITION" : "LITERARY COLLECTION"}</span><span>${LSEA[cur.sea][3]} ${cur.year}</span><img class="lat-walk wk-day" src="/brand/walker-manuscript.webp" alt="원고지 위를 걷는 사람" width="1400" height="520" decoding="async"><img class="lat-walk wk-night" src="/brand/walker-manuscript-night.webp" alt="원고지 위를 걷는 사람" width="1400" height="520" decoding="async"></div>
   <div class="lat-hero lat-${cur.sea} reveal" style="--sc:${col}">
     <a class="lat-hb" href="#lat-toc" data-lopen aria-label="${ko} 펼쳐보기">${lbook(cur, "big")}</a>
     <div class="lat-hi"><p class="lat-cap" data-noi18n><span>VOL. ${String(cs.indexOf(cur) + 1).padStart(2, "0")}</span> · ${LSEA[cur.sea][3]} COLLECTION · ${cur.year}</p><h2>${ko}</h2><p class="lat-th">${th}</p><a class="lat-go" href="#lat-toc" data-ltoc>작품집 펼쳐보기 <span aria-hidden="true">→</span></a></div>
