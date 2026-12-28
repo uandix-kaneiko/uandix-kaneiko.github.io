@@ -1818,25 +1818,6 @@ html[data-light=dark] .wl-path{filter:invert(.92) sepia(.12)}
 .ab-artist .wk-ko{font-size:16.5px;padding:0}
 .ab-artist .wk-line{font-size:min(14.5px,3.65vw);margin:clamp(12px,5vw,20px) 0 0;line-height:1.95;word-break:keep-all}
 .ab-artist .wk-sign{width:min(140px,35vw);margin:clamp(12px,5.5vw,22px) 0 0}.ab-artist .wk-foot{font-size:12.5px;margin-top:10px}}
-/* 한 번만: 길이 그어지고, 산이 번지고, 먹이 스며 사람이 서고, 비니가 물들고, 두 걸음 */
-@media(prefers-reduced-motion:no-preference){
-.wk-stage .wl-path{clip-path:inset(0 100% 0 0)}.wk-stage .wl-hills,.wk-stage .wl-hat,.wk-stage i{opacity:0}
-.wk-stage .wl-body{opacity:0;-webkit-mask:linear-gradient(0deg,#000 40%,transparent 60%) 0 0/100% 260% no-repeat;mask:linear-gradient(0deg,#000 40%,transparent 60%) 0 0/100% 260% no-repeat}
-.wk-stage.in .wl-path{animation:wkPath 1.1s .15s cubic-bezier(.45,.05,.3,1) forwards}
-.wk-stage.in .wl-hills{animation:wkFade 1.8s .7s ease-out forwards}
-.wk-stage.in i{animation:wkFade .4s 1.25s linear forwards}
-.wk-stage.in .wl-body{animation:wkInk 1.5s 1s cubic-bezier(.35,.1,.3,1) forwards}
-.wk-stage.in .wl-hat{animation:wkFade .8s 2.2s ease-out forwards}
-.wk-stage.in .wl-man{transform-origin:46% 78%;animation:wkWalk 1.7s 2.6s both}
-.ab-artist-t .wk-sign{opacity:0;clip-path:inset(-10% 100% -10% 0)}
-.wk-stage.in~.ab-artist-t .wk-sign{animation:wkSign 1.2s 3.8s ease-in-out forwards}
-@keyframes wkPath{to{clip-path:inset(0 0 0 0)}}
-@keyframes wkFade{to{opacity:1}}
-@keyframes wkInk{0%{opacity:0;filter:blur(7px);-webkit-mask-position:0 0;mask-position:0 0}35%{opacity:.85}100%{opacity:1;filter:blur(0);-webkit-mask-position:0 100%;mask-position:0 100%}}
-@keyframes wkWalk{0%{transform:scale(1.045)}22%{transform:scale(1.034) translateY(-.55%)}46%{transform:scale(1.022)}70%{transform:scale(1.01) translateY(-.45%)}100%{transform:none}}
-@keyframes wkSign{0%{opacity:0;clip-path:inset(-10% 100% -10% 0)}15%{opacity:1}100%{opacity:1;clip-path:inset(-10% -2% -10% 0)}}
-html[data-light=dark] .wk-stage.in .wl-hills{animation-name:wkFadeN}@keyframes wkFadeN{to{opacity:.9}}
-}
 @media(max-width:430px){.ab-artist .ab-artist-t{top:16px}}
 @media(max-width:389px){.ab-artist .ab-artist-t{top:8px}.ab-artist .k{margin-bottom:8px}.ab-artist h2{margin-bottom:6px}.ab-artist .wk-ko{font-size:15px}.ab-artist .wk-line{margin-top:9px;line-height:1.75}.ab-artist .wk-sign{width:31vw;margin-top:9px}.ab-artist .wk-foot{font-size:11.5px;margin-top:5px}}
 /* 작가의 방: 정체성 문구와 이야기 링크 */
@@ -1848,7 +1829,6 @@ html[data-light=dark] .wk-stage.in .wl-hills{animation-name:wkFadeN}@keyframes w
 .wk-more-k{display:inline-block;margin-top:8px;font-size:15.5px;line-height:1.6;color:#A24D27;transition:letter-spacing .6s}.wk-more:hover .wk-more-k{letter-spacing:.03em}html[data-light=dark] .wk-more-k{color:#DE8A63}
 .wk-more i{display:block;width:210px;height:25px;margin:-2px auto 0;background:url(/brand/wc-path.webp) center/100% auto no-repeat}html[data-light=dark] .wk-more i{filter:invert(.92) sepia(.12)}
 .wk-hit{position:absolute;left:37.9%;right:36.2%;top:7.5%;bottom:11.1%;z-index:1}
-@media(prefers-reduced-motion:no-preference){.wk-more i{clip-path:inset(0 100% 0 0)}.wk-stage.in~.wk-more i{animation:wkPath 1.3s 5s cubic-bezier(.45,.05,.3,1) forwards}}
 @media(max-width:560px){.ab-artist .wk-id{display:none}.wk-more{width:fit-content;margin:14px auto 0;padding:12px 10px}.wk-more-q{font-size:min(21px,5.6vw)}}
 /* 걷는 사람에 담긴 이야기 */
 .ws{background:var(--paper);--or:#C1683E;overflow-wrap:break-word;word-break:keep-all;font-family:"Gowun Batang",var(--serif)}
