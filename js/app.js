@@ -62,26 +62,57 @@
     if (innerHeight + y >= document.documentElement.scrollHeight - 40) document.body.classList.remove("tab-hide"); }, { passive: true }); })();
   setLight(root.getAttribute("data-light"));
 
-  /* 홈 화면에 추가 안내: 휴대폰으로 두 번째 오신 분께 한 번만, 닫으면 다시 뜨지 않음 */
+  /* 홈 화면에 두기: 아래 메뉴 바로 위의 작은 버튼 → 누르면 휴대폰에 맞는 순서 안내 (앱으로 열었거나 닫으면 숨김) */
   (() => {
     const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
     if (standalone || !matchMedia("(max-width:900px)").matches) return;
-    let n = 0; try { n = +(localStorage.getItem("ak-visits") || 0) + 1; localStorage.setItem("ak-visits", n); if (localStorage.getItem("ak-a2hs") === "no") return; } catch (e) { return; }
-    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    try { if (localStorage.getItem("ak-a2hs") === "no") return; } catch (e) {}
+    const ua = navigator.userAgent;
+    const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const inapp = /KAKAOTALK|NAVER\(|Instagram|FBAN|FBAV|Line\//i.test(ua), kakao = /KAKAOTALK/i.test(ua);
+    const samsung = /SamsungBrowser/i.test(ua), iosOther = ios && /CriOS|FxiOS|EdgiOS/i.test(ua);
     let deferred = null;
-    const show = () => {
-      if (document.querySelector(".a2hs") || (n < 2 && !/[?&]a2hs/.test(location.search))) return;
-      const box = document.createElement("div"); box.className = "a2hs"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "홈 화면에 추가");
-      const share = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1"/></svg>';
-      box.innerHTML = `<img src="/brand/icon-180.png?v=2" alt="" width="44" height="44"><div class="a2hs-t"><b>홈 화면에 전시관을 두세요</b><span>${ios ? `아래 ${share} 공유 버튼을 누르고 <em>홈 화면에 추가</em>를 고르면, 다음엔 아이콘 하나로 바로 들어와요.` : "한 번 추가해 두면 다음엔 아이콘 하나로 바로 들어와요."}</span>${!ios && deferred ? '<button type="button" class="a2hs-go">홈 화면에 추가</button>' : ""}</div><button type="button" class="a2hs-x" aria-label="닫기">×</button>`;
-      document.body.appendChild(box); requestAnimationFrame(() => box.classList.add("on"));
-      const close = () => { box.classList.remove("on"); setTimeout(() => box.remove(), 400); try { localStorage.setItem("ak-a2hs", "no"); } catch (e) {} };
-      box.querySelector(".a2hs-x").onclick = close;
-      const go = box.querySelector(".a2hs-go"); if (go) go.onclick = () => { deferred.prompt(); deferred.userChoice.finally(close); };
-    };
     addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; });
-    addEventListener("appinstalled", () => { try { localStorage.setItem("ak-a2hs", "no"); } catch (e) {} });
-    setTimeout(show, 6000);
+    addEventListener("appinstalled", () => { try { localStorage.setItem("ak-a2hs", "no"); } catch (e) {} document.querySelector(".a2p")?.remove(); });
+    const I = {
+      share: '<svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1"/></svg>',
+      plus: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',
+      dots: '<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></svg>',
+      menu: '<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+      out: '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg>'
+    };
+    const steps = () => {
+      if (inapp) return { t: kakao ? "카카오톡 안에서는 추가가 안 돼요" : "앱 안의 화면에서는 추가가 안 돼요", s: [
+        [I.dots, ios ? "오른쪽 아래 <b>···</b> 또는 <b>공유</b> 버튼을 눌러요" : "오른쪽 위 <b>⋮</b> 버튼을 눌러요"],
+        [I.out, ios ? "<b>Safari로 열기</b>(다른 브라우저로 열기)를 골라요" : "<b>다른 브라우저로 열기</b>를 골라요"],
+        [I.plus, "새로 열린 화면에서 이 버튼을 한 번 더 누르면 다음 순서를 알려 드려요"]] };
+      if (ios && iosOther) return { t: "아이폰에서 홈 화면에 두기", s: [[I.out, "이 주소를 <b>Safari</b>(사파리)에서 열어요"], [I.share, "아래 가운데 <b>공유</b> 버튼을 눌러요"], [I.plus, "<b>홈 화면에 추가</b> → 오른쪽 위 <b>추가</b>"]] };
+      if (ios) return { t: "아이폰에서 홈 화면에 두기", s: [
+        [I.share, "화면 아래 가운데 <b>공유</b> 버튼을 눌러요 (네모에 위쪽 화살표)"],
+        [I.plus, "목록을 조금 내려 <b>홈 화면에 추가</b>를 눌러요"],
+        ['<b class="a2-n">추가</b>', "이름이 「칸에이코」로 나오면 오른쪽 위 <b>추가</b>를 눌러요"]] };
+      if (samsung) return { t: "삼성 인터넷에서 홈 화면에 두기", s: [[I.menu, "아래 오른쪽 <b>≡</b> 메뉴를 눌러요"], [I.plus, "<b>현재 페이지 추가</b> → <b>홈 화면</b>을 골라요"], ['<b class="a2-n">추가</b>', "<b>추가</b>를 누르면 끝이에요"]] };
+      return { t: "안드로이드에서 홈 화면에 두기", s: [[I.dots, "오른쪽 위 <b>⋮</b> 버튼을 눌러요"], [I.plus, "<b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 골라요"], ['<b class="a2-n">추가</b>', "<b>추가</b>(설치)를 누르면 끝이에요"]] };
+    };
+    const open = () => {
+      document.querySelector(".a2s")?.remove();
+      const st = steps(), sh = document.createElement("div"); sh.className = "a2s"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-label", "홈 화면에 두는 방법");
+      sh.innerHTML = `<div class="a2s-b"><button type="button" class="a2s-x" aria-label="닫기">×</button>
+        <div class="a2s-h"><img src="/brand/icon-180.png?v=2" alt="" width="52" height="52"><div><b>${st.t}</b><span>한 번만 해 두면 다음부터 아이콘 하나로 바로 들어와요.</span></div></div>
+        ${!ios && !inapp && deferred ? '<button type="button" class="a2s-go">한 번에 홈 화면에 추가하기</button><p class="a2s-or">또는 직접 하기</p>' : ""}
+        <ol>${st.s.map(([ic, tx], k) => `<li><i class="a2-k">${k + 1}</i><span class="a2-ic">${ic}</span><p>${tx}</p></li>`).join("")}</ol>
+        <button type="button" class="a2s-no">다시 보지 않기</button></div>`;
+      document.body.appendChild(sh); requestAnimationFrame(() => sh.classList.add("on"));
+      const close = () => { sh.classList.remove("on"); setTimeout(() => sh.remove(), 350); };
+      sh.addEventListener("click", e => { if (e.target === sh) close(); });
+      sh.querySelector(".a2s-x").onclick = close;
+      sh.querySelector(".a2s-no").onclick = () => { try { localStorage.setItem("ak-a2hs", "no"); } catch (e) {} close(); document.querySelector(".a2p")?.remove(); };
+      const go = sh.querySelector(".a2s-go"); if (go) go.onclick = () => { deferred.prompt(); deferred.userChoice.finally(close); };
+    };
+    const pill = document.createElement("button"); pill.type = "button"; pill.className = "a2p";
+    pill.innerHTML = `${I.plus}<span>홈 화면에 전시관 두기</span><i aria-hidden="true">›</i>`;
+    pill.onclick = open; document.body.appendChild(pill);
+    window.AtelierHome = open;
   })();
 
   /* ── 메뉴 (좁은 화면) ── */
