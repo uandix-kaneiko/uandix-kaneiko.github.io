@@ -529,7 +529,31 @@ ${road(3)}
   <img class="ws-man-art" src="/brand/wc-journey-night.webp" alt="" width="1800" height="762" loading="lazy"></section>
 <section class="ws-ch ws-col">${ch("05", "THE COLLECTION", "<b>시그니처 작품 컬렉션</b>")}
   <div class="ws-wall">${WK_WORKS.map(([e, k, f, w, h, c, alt]) => `<figure class="ws-w ws-w-${c}"><div class="ws-sheet">${c === "line" ? `<img src="/brand/${f}.webp" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy">` : art(f, w, h, alt)}</div><figcaption><b data-noi18n>${e}</b><span>${k}</span></figcaption></figure>`).join("")}</div>
+  <p class="ws-rights">© Kan Eiko · 시그니처 캐릭터와 작품은 허락 없이 복제하거나 상업적으로 쓸 수 없습니다. <a href="#/about/rights">작품 이용 안내 →</a></p>
   <a class="ws-back" href="#/about">작가의 방으로 돌아가기</a></section>
+</article>`;
+  }
+  // 작품 이용 안내
+  function rightsPage() {
+    document.title = "작품 이용 안내 · ATELIER KANEIKO";
+    return `<article class="rt">
+  <p class="rt-k" data-noi18n>RIGHTS &amp; USE</p>
+  <h1>작품 이용 안내</h1>
+  <p class="rt-lead">이 전시관의 사진, 글, 그림, 음악, 그리고 시그니처 캐릭터 「걷는 사람」은 제가 걷고, 머물고, 쓰며 만든 작품입니다. 모든 권리는 작가 Kan Eiko(함영호)에게 있습니다.</p>
+  <div class="rt-grid">
+    <section class="rt-ok"><h2><i>○</i>이렇게는 괜찮아요</h2><ul>
+      <li>작가 이름(Kan Eiko)과 이 전시관 링크를 함께 밝히고 소개하는 것</li>
+      <li>개인 블로그나 SNS에 비상업적으로 공유하는 것</li>
+      <li>작품을 자르거나 고치지 않고, 서명을 지우지 않은 채 쓰는 것</li></ul></section>
+    <section class="rt-ask"><h2><i>△</i>먼저 물어봐 주세요</h2><ul>
+      <li>광고, 상품, 굿즈, 출판 등 상업적으로 쓰는 것</li>
+      <li>그림과 캐릭터를 고치거나 새로 그리는 2차 창작</li>
+      <li>작가 이름 없이, 또는 다른 이름으로 게시하는 것</li>
+      <li>인공지능 학습용으로 모으거나 쓰는 것</li></ul></section>
+  </div>
+  <p class="rt-ask-l">허락이나 문의는 <a href="#/traces">머문 흔적</a>에 남겨 주시면 확인하고 답을 드리겠습니다.</p>
+  <p class="rt-sig">© 2026 Kan Eiko · ATELIER KANEIKO</p>
+  <a class="ws-back" href="#/about">작가의 방으로 돌아가기</a>
 </article>`;
   }
   function walkerAfter() {
@@ -654,7 +678,7 @@ ${D.site.making ? `<section class="band ab-note"><div class="wrap reveal ab-ns">
     const views = {
       "": home, exhibition: () => exhibition(id), photo: () => id ? (VIEW(id) ? photoView(id) : photoViewer(id)) : photoRoom(),
       literature: () => id ? writingView(id) : literature(), music: () => music(id), cinema: () => id ? filmView(id) : cinema(),
-      journey: () => { location.replace("/trail/"); return ""; }, story, about: () => id === "walker" ? walkerStory() : about(), archive, traces: () => traces(id)
+      journey: () => { location.replace("/trail/"); return ""; }, story, about: () => id === "walker" ? walkerStory() : id === "rights" ? rightsPage() : about(), archive, traces: () => traces(id)
     };
     const fn = views[room] || (raw.startsWith("#/") && room ? lost : home);
     document.documentElement.dataset.room = views[room] ? room : "";
