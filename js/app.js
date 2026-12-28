@@ -680,9 +680,9 @@ ${D.site.making ? `<section class="band ab-note"><div class="wrap reveal ab-ns">
 .gb-title p{font-family:"Gowun Batang","Noto Serif KR",serif;line-height:1.95}
 .gb-title p em{display:block;margin-top:14px;font-style:normal;color:var(--ink)}
 .gb-title .wrap{position:relative}
-.gb-title .gb-sit{position:absolute;right:0;bottom:-6px;width:clamp(170px,19vw,240px);height:auto;margin:0;border-radius:0;box-shadow:none;pointer-events:none}
-html[data-light=dark] .gb-title .gb-sit{filter:brightness(2.1) saturate(.55)}
-@media(max-width:700px){.gb-title .gb-sit{position:static;display:block;width:150px;margin:18px 0 -8px auto}}
+.gb-title .gb-sit{position:absolute;right:0;bottom:-6px;width:clamp(240px,26vw,340px);pointer-events:none}.gb-sit img{display:block;width:100%;height:auto;margin:0;border-radius:0;box-shadow:none}.gb-sit .gs-n{display:none}html[data-light=dark] .gb-sit .gs-d{display:none}html[data-light=dark] .gb-sit .gs-n{display:block}
+
+@media(max-width:700px){.gb-title .gb-sit{position:static;display:block;width:min(78%,290px);margin:22px 0 -8px auto}}
 .gb-form{border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:16px;margin-bottom:50px}
 .gb-form label{display:grid;gap:8px;font-size:13px;color:var(--mute)}
 .gb-form input,.gb-form textarea{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 2px;border-radius:0;resize:none}
@@ -759,9 +759,9 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
     if (id === "admin") return tracesAdmin();
     const L = D.site.label || {};
     const C = (L.seasons || []).map(x => x[2]);
-    return `<style>${TR_CSS}</style>` + roomTitle("06", "TRACES", "머문 흔적", "어떤 풍경 앞에서 잠시 멈추셨나요?<br>마음에 남은 순간을 한 줄 남겨 주세요.<em>당신의 문장도 이 계절의 작품이 됩니다.</em>", `<img class="gb-sit" src="brand/sitter-${(m => m <= 2 || m === 12 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "autumn")(new Date().getMonth() + 1)}.svg?v=20261203c" alt="" aria-hidden="true">`).replace('class="room-title"', 'class="room-title gb-title"') + `
+    return `<style>${TR_CSS}</style>` + roomTitle("06", "TRACES", "머문 흔적", "어떤 풍경 앞에서 잠시 멈추셨나요?<br>마음에 남은 순간을 한 줄 남겨 주세요.<em>당신의 문장도 이 계절의 작품이 됩니다.</em>", `<span class="gb-sit"><img class="gs-d" src="brand/sitter-writer.webp?v=20261229b" alt="" aria-hidden="true"><img class="gs-n" src="brand/sitter-writer-night.webp?v=20261229b" alt="" aria-hidden="true"></span>`).replace('class="room-title"', 'class="room-title gb-title"') + `
 <section class="gb"><div class="wrap">
-  <div class="cat-guide cg-gb"><img src="brand/cats/read.png" alt="" aria-hidden="true" class="cat"><p class="say">여기 한 줄 남겨 주시면<br>작가에게 전해 드릴게요.</p></div>
+  <div class="cat-guide cg-gb"><p class="say">여기 한 줄 남겨 주시면<br>작가에게 전해 드릴게요.</p></div>
   <form class="gb-form" id="gbForm" novalidate>
     <label>이름 (별명도 좋아요)<input name="name" maxlength="20" autocomplete="nickname" placeholder="예: 산을 좋아하는 사람" required></label>
     <label>남기실 말<textarea name="text" maxlength="200" placeholder="마음에 남은 순간을 한 줄로" required></textarea></label>

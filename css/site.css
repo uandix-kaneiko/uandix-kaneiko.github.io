@@ -1888,3 +1888,6 @@ html[data-lang=en] .ws-open h1,html[data-lang=en] .ws-vow{writing-mode:horizonta
 .lat-lbl{position:relative}.lat-walk{position:absolute;right:0;bottom:100%;width:400px;max-width:none;height:auto;background:none;border:0;box-shadow:none;pointer-events:none}
 @media(max-width:860px){.lat-walk{width:350px}}@media(max-width:374px){.lat-walk{width:270px}}@media(max-width:345px){.lat-walk{width:176px}}@media(min-width:861px) and (max-width:1100px){.lat-walk{width:280px}}
 .mag-mast{position:relative;z-index:1}
+
+/* 머문 흔적: 고양이 없이 말풍선만, 위의 앉아서 쓰는 사람 쪽으로 꼬리 */
+.cg-gb{margin:4px 0 14px}.cg-gb .say{margin:0;border-radius:14px 4px 14px 14px}
