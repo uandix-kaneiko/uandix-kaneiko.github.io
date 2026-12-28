@@ -62,6 +62,28 @@
     if (innerHeight + y >= document.documentElement.scrollHeight - 40) document.body.classList.remove("tab-hide"); }, { passive: true }); })();
   setLight(root.getAttribute("data-light"));
 
+  /* 홈 화면에 추가 안내: 휴대폰으로 두 번째 오신 분께 한 번만, 닫으면 다시 뜨지 않음 */
+  (() => {
+    const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    if (standalone || !matchMedia("(max-width:900px)").matches) return;
+    let n = 0; try { n = +(localStorage.getItem("ak-visits") || 0) + 1; localStorage.setItem("ak-visits", n); if (localStorage.getItem("ak-a2hs") === "no") return; } catch (e) { return; }
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    let deferred = null;
+    const show = () => {
+      if (document.querySelector(".a2hs") || (n < 2 && !/[?&]a2hs/.test(location.search))) return;
+      const box = document.createElement("div"); box.className = "a2hs"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "홈 화면에 추가");
+      const share = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1"/></svg>';
+      box.innerHTML = `<img src="/brand/icon-180.png" alt="" width="44" height="44"><div class="a2hs-t"><b>홈 화면에 전시관을 두세요</b><span>${ios ? `아래 ${share} 공유 버튼을 누르고 <em>홈 화면에 추가</em>를 고르면, 다음엔 아이콘 하나로 바로 들어와요.` : "한 번 추가해 두면 다음엔 아이콘 하나로 바로 들어와요."}</span>${!ios && deferred ? '<button type="button" class="a2hs-go">홈 화면에 추가</button>' : ""}</div><button type="button" class="a2hs-x" aria-label="닫기">×</button>`;
+      document.body.appendChild(box); requestAnimationFrame(() => box.classList.add("on"));
+      const close = () => { box.classList.remove("on"); setTimeout(() => box.remove(), 400); try { localStorage.setItem("ak-a2hs", "no"); } catch (e) {} };
+      box.querySelector(".a2hs-x").onclick = close;
+      const go = box.querySelector(".a2hs-go"); if (go) go.onclick = () => { deferred.prompt(); deferred.userChoice.finally(close); };
+    };
+    addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; });
+    addEventListener("appinstalled", () => { try { localStorage.setItem("ak-a2hs", "no"); } catch (e) {} });
+    setTimeout(show, 6000);
+  })();
+
   /* ── 메뉴 (좁은 화면) ── */
   const top = document.getElementById("top"), menuBtn = top.querySelector(".menu");
   document.addEventListener("click", e => { const b = e.target.closest("[data-arc]"); if (!b) return; const m = b.dataset.arc;
