@@ -2123,3 +2123,5 @@ html[data-light=dark] .hm2 .hm2-l{background:#E9E2D6;opacity:.85}
 .hm2 .hm2-s{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain;transform:scale(.93);transform-origin:55.5% 38%;border:0;border-radius:0;box-shadow:none;background:none;margin:0}
 .brand .mark.hm2 .hm-w{bottom:-3%;height:31%}
 @media (min-width:701px){body:not(.hdr-mini) .brand .mark.hm2{width:92px}}
+/* 밤 화면: 걷는 사람을 따뜻한 빛으로 드러내기 (2번) */
+html[data-light=dark] .qm-wk.wk-n,html[data-light=dark] .brand .mark .hm-w.wk-n{filter:brightness(1.45) contrast(.95) drop-shadow(0 0 6px rgba(232,170,110,.35))}
