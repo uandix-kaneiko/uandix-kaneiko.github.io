@@ -2125,3 +2125,9 @@ html[data-light=dark] .hm2 .hm2-l{background:#E9E2D6;opacity:.85}
 @media (min-width:701px){body:not(.hdr-mini) .brand .mark.hm2{width:92px}}
 /* 밤 화면: 걷는 사람을 따뜻한 빛으로 드러내기 (2번) */
 html[data-light=dark] .qm-wk.wk-n,html[data-light=dark] .brand .mark .hm-w.wk-n{filter:brightness(1.45) contrast(.95) drop-shadow(0 0 6px rgba(232,170,110,.35))}
+
+/* 머문 흔적: 발자국을 남기며 걸어가는 사람 */
+.gb-title .gb-sit.gb-tw{width:clamp(120px,12vw,165px)!important;bottom:-30px}
+html[data-light=dark] .gb-tw .gs-n{filter:brightness(1.45) contrast(.95) drop-shadow(0 0 6px rgba(232,170,110,.35))}
+@media(max-width:700px){.gb-title .gb-sit.gb-tw{width:min(30%,118px)!important;margin:6px 4% -6px auto!important}}
+.gb-title .gb-sit.gb-tw{width:clamp(150px,15vw,210px)!important}@media(max-width:700px){.gb-title .gb-sit.gb-tw{width:min(40%,160px)!important}}
