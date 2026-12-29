@@ -7,3 +7,6 @@
 /my/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-cache
+/report/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
