@@ -2108,3 +2108,18 @@ html[data-light=dark] .tr2-btn:hover{background:#D2BE97;color:#1a1714}
 .tr2-h{width:min(30%,420px);bottom:-4%}
 .tr2-h{opacity:1;width:min(34%,460px);bottom:-2%}
 .tr2-h{width:min(32%,430px);bottom:0;right:0}
+
+/* 헤더 로고: SEASON RECORDS 로고처럼 수채 얼룩 없이, 붓 길 끝에 걷는 사람 */
+html body .brand .mark::before{display:none!important}
+.brand .mark .hm-w{position:absolute;left:36.6%;bottom:-6%;height:34%;width:auto!important;transform:translateX(-50%);border:0;border-radius:0;box-shadow:none;background:none}
+.brand .mark .hm-w.wk-n{display:none}html[data-light=dark] .brand .mark .hm-w.wk-d{display:none}html[data-light=dark] .brand .mark .hm-w.wk-n{display:block}
+@media (min-width:701px){body:not(.hdr-mini) .brand .mark{width:84px}}
+body.hdr-mini .brand .mark .hm-w{display:none!important}
+
+/* 헤더 로고 = 첫 화면 시그니처 그림과 같은 먹 산·해·걷는 사람 */
+.brand .mark.hm2{position:relative;display:block;aspect-ratio:808/352;height:auto}
+.hm2 .hm2-l{position:absolute;inset:0;background:#39342C;-webkit-mask:url(../brand/mark2-lines.png) center/contain no-repeat;mask:url(../brand/mark2-lines.png) center/contain no-repeat;opacity:.9}
+html[data-light=dark] .hm2 .hm2-l{background:#E9E2D6;opacity:.85}
+.hm2 .hm2-s{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain;transform:scale(.93);transform-origin:55.5% 38%;border:0;border-radius:0;box-shadow:none;background:none;margin:0}
+.brand .mark.hm2 .hm-w{bottom:-3%;height:31%}
+@media (min-width:701px){body:not(.hdr-mini) .brand .mark.hm2{width:92px}}
