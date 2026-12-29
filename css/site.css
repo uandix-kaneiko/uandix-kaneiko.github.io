@@ -2131,3 +2131,7 @@ html[data-light=dark] .qm-wk.wk-n,html[data-light=dark] .brand .mark .hm-w.wk-n{
 html[data-light=dark] .gb-tw .gs-n{filter:brightness(1.45) contrast(.95) drop-shadow(0 0 6px rgba(232,170,110,.35))}
 @media(max-width:700px){.gb-title .gb-sit.gb-tw{width:min(30%,118px)!important;margin:6px 4% -6px auto!important}}
 .gb-title .gb-sit.gb-tw{width:clamp(150px,15vw,210px)!important}@media(max-width:700px){.gb-title .gb-sit.gb-tw{width:min(40%,160px)!important}}
+
+/* 머문 흔적: 쓰는 사람 · 머무는 사람 · 발자국을 남기고 떠나는 사람 */
+.gb-title .gb-sit.gb-pair{width:clamp(320px,34vw,440px)!important;bottom:-24px}
+@media(max-width:700px){.gb-title .gb-sit.gb-pair{width:100%!important;max-width:380px;margin:16px 0 -4px auto!important}}

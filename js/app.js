@@ -856,7 +856,7 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
     if (id === "admin") return tracesAdmin();
     const L = D.site.label || {};
     const C = (L.seasons || []).map(x => x[2]);
-    return `<style>${TR_CSS}</style>` + roomTitle("06", "TRACES", "머문 흔적", "어떤 풍경 앞에서 잠시 멈추셨나요?<br>마음에 남은 순간을 한 줄 남겨 주세요.<em>당신의 문장도 이 계절의 작품이 됩니다.</em>", `<span class="gb-sit gb-tw"><img class="gs-d" src="brand/trace-walker.webp" alt="" aria-hidden="true"><img class="gs-n" src="brand/trace-walker-night.webp" alt="" aria-hidden="true"></span>`).replace('class="room-title"', 'class="room-title gb-title"') + `
+    return `<style>${TR_CSS}</style>` + roomTitle("06", "TRACES", "머문 흔적", "어떤 풍경 앞에서 잠시 멈추셨나요?<br>마음에 남은 순간을 한 줄 남겨 주세요.<em>당신의 문장도 이 계절의 작품이 됩니다.</em>", `<span class="gb-sit gb-pair"><img class="gs-d" src="brand/traces-trio.webp" alt="" aria-hidden="true"><img class="gs-n" src="brand/traces-trio-night.webp" alt="" aria-hidden="true"></span>`).replace('class="room-title"', 'class="room-title gb-title"') + `
 <section class="gb"><div class="wrap">
   <div class="cat-guide cg-gb"><p class="say">여기 한 줄 남겨 주시면<br>작가에게 전해 드릴게요.</p></div>
   <form class="gb-form" id="gbForm" novalidate>
