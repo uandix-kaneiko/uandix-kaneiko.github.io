@@ -470,7 +470,7 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     <div class="alb-set" data-alb="${t.id}" data-play="${t.id}" role="button" tabindex="0" aria-label="「${esc(t.title)}」 재생"><div class="alb-lp" aria-hidden="true"><i style="background-image:url(photos/${esc(t.cover)}.jpg)"></i></div><span class="alb-mk" aria-hidden="true">▶</span><img class="album" src="photos/${esc(t.cover)}.jpg" alt="앨범 커버: ${esc(t.title)}"></div>
     <div><h1 class="sr">${esc(t.title)}</h1>
       <div class="snd snd2">
-        <div class="lyr" data-lyr="${t.id}" aria-label="흐르는 가사"><div class="lyr-v"><div class="lyr-in"><p class="lyr-l on">♪</p></div></div></div>
+        <div class="lyr lyr-st" data-lyr="${t.id}" data-st="${t.lyrics ? t.lyrics.trim().split(/\n\s*\n/).map(b => b.split("\n").filter(x => x.trim()).length).filter(Boolean).join(",") : ""}" aria-label="흐르는 가사"><div class="lyr-v"><div class="lyr-in"><p class="lyr-l on">♪</p></div></div></div>
         <div class="snd2-row"><button type="button" class="snd2-play" data-play="${t.id}" aria-label="재생"><span class="snd2-ic" data-pl="${t.id}">▶</span><em data-plt="${t.id}">듣기</em></button><i aria-hidden="true">·</i><button type="button" data-prev>이전 곡</button><i aria-hidden="true">·</i><button type="button" data-next>다음 곡</button><span class="snd2-tm"><span data-cur>0:00</span> / <span data-dur>${fmtTime(t.duration)}</span></span></div>
         <p class="snd-meta">작사 ${esc(D.site.author)} · AI 보컬${t.date ? " · " + esc(t.date) : ""}</p><p class="snd-note">머무는 동안, 음악이 함께 걷습니다.</p></div>
     </div>
@@ -1003,12 +1003,29 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
 
   /* ── 그린 뒤 연결 ── */
   const LRC = {};
+  /* 가사: 연 단위로 한꺼번에 보여 주기 (시간이 몇 초 어긋나도 티 나지 않게) */
+  function lyrStanza(box, inn, id, L, s) {
+    if (box.dataset.ready !== "1") {
+      const sz = box.dataset.st.split(",").map(Number); let i = 0; const G = [];
+      sz.forEach(n => { const g = L.slice(i, i + n); if (g.length) G.push(g); i += n; });
+      if (i < L.length) G.push(L.slice(i));
+      box._g = G.map(g => g[0][0]);
+      inn.innerHTML = `<div class="lyr-s on"><p class="lyr-l lyr-intro">♪</p></div>` + G.map(g => `<div class="lyr-s">${g.map(([t, x]) => `<p class="lyr-l" data-t="${t}">${esc(x)}</p>`).join("")}</div>`).join("");
+      inn.querySelectorAll("[data-t]").forEach(p => p.addEventListener("click", () => { if (!window.WalkMusic) return; const st = WalkMusic.state(); if (st.id !== id) { WalkMusic.play(id); setTimeout(() => WalkMusic.seek(+p.dataset.t), 400); } else WalkMusic.seek(+p.dataset.t); }));
+      box.dataset.ready = "1"; box._k = null;
+    }
+    const mine = s.id === id && (s.playing || s.time > 0), t = mine ? s.time : 0; let k = mine ? -1 : 0;
+    if (mine) box._g.forEach((t0, i) => { if (t >= t0 - 1.2) k = i; });
+    if (box._k === k) return; box._k = k;
+    [...inn.children].forEach((d, i) => d.classList.toggle("on", i === k + 1));
+  }
   function lyrPaint(s) {
     const box = view.querySelector("[data-lyr]"); if (!box) return;
     const id = box.dataset.lyr, inn = box.querySelector(".lyr-in");
     if (!(id in LRC)) { LRC[id] = null; fetch("music/lrc/" + id + ".json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => { LRC[id] = j && j.lines ? j.lines : []; box.dataset.ready = ""; if (window.WalkMusic) lyrPaint(WalkMusic.state()); }).catch(() => { LRC[id] = []; }); return; }
     const L = LRC[id]; if (!L) return;
     if (!L.length) { box.hidden = true; return; }
+    if (box.dataset.st) { lyrStanza(box, inn, id, L, s); return; }
     if (box.dataset.ready !== "1") {
       inn.innerHTML = `<p class="lyr-l lyr-intro">♪</p>` + L.map(([t, x], i) => `<p class="lyr-l" data-i="${i}" data-t="${t}">${esc(x)}</p>`).join("");
       inn.querySelectorAll("[data-t]").forEach(p => p.addEventListener("click", () => { if (!window.WalkMusic) return; const st = WalkMusic.state(); if (st.id !== id) { WalkMusic.play(id); setTimeout(() => WalkMusic.seek(+p.dataset.t), 400); } else WalkMusic.seek(+p.dataset.t); }));
