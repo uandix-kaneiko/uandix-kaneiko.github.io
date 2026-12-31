@@ -457,41 +457,78 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     setExColors(null);
     const WM = window.WalkMusic, st = WM ? WM.state() : {};
     const t = T(id) || T(st.id) || T(D.site.themeSong) || D.music.tracks[0];
-    const pl = D.music.playlists || [];
+    const pl = D.music.playlists || [], SR = D.music.series || [];
     document.title = `${id ? t.title + " · " : ""}음악 전시실 · ATELIER KANEIKO`;
-    const vol = WM && WM.volumeAdjustable ? `<label>음량 <input type="range" min="0" max="1" step="0.01" value="${st.vol || 0.6}" data-vol aria-label="음량"></label>` : '<span class="mute" style="font-size:13px;margin-left:auto">음량은 기기의 음량 버튼으로 조절해 주세요</span>';
     const rel = t.related || {}, relLinks = [];
-    if (rel.writing && W(rel.writing)) relLinks.push(`<a href="#/literature/${rel.writing}">글 「${esc(W(rel.writing).title)}」 →</a>`);
-    const relPhoto = D.photos.photos.find(p => p.song === t.id); if (relPhoto) relLinks.push(`<a href="#/photo/${relPhoto.id}">사진 「${esc(relPhoto.title)}」 →</a>`);
-    if (rel.exhibition && EX(rel.exhibition)) relLinks.push(`<a href="#/exhibition/${rel.exhibition}">전시 「${esc(EX(rel.exhibition).title)}」 →</a>`);
-    return `<section class="band stage"><div class="wrap">
-  <div class="k">ROOM 04 · MUSIC · 작사 Kan Eiko · AI 보컬</div>
-  <div class="now" style="margin-top:40px">
-    <div class="alb-set" data-alb="${t.id}" data-play="${t.id}" role="button" tabindex="0" aria-label="「${esc(t.title)}」 재생"><div class="alb-lp" aria-hidden="true"><i style="background-image:url(photos/${esc(t.cover)}.jpg)"></i></div><span class="alb-mk" aria-hidden="true">▶</span><img class="album" src="photos/${esc(t.cover)}.jpg" alt="앨범 커버: ${esc(t.title)}"></div>
-    <div><h1 class="sr">${esc(t.title)}</h1>
-      <div class="snd snd2">
-        <div class="lyr lyr-st" data-lyr="${t.id}" data-st="${t.lyrics ? t.lyrics.trim().split(/\n\s*\n/).map(b => b.split("\n").filter(x => x.trim()).length).filter(Boolean).join(",") : ""}" aria-label="흐르는 가사"><div class="lyr-v"><div class="lyr-in"><p class="lyr-l on">♪</p></div></div></div>
-        <div class="snd2-row"><button type="button" class="snd2-play" data-play="${t.id}" aria-label="재생"><span class="snd2-ic" data-pl="${t.id}">▶</span><em data-plt="${t.id}">듣기</em></button><i aria-hidden="true">·</i><button type="button" data-prev>이전 곡</button><i aria-hidden="true">·</i><button type="button" data-next>다음 곡</button><span class="snd2-tm"><span data-cur>0:00</span> / <span data-dur>${fmtTime(t.duration)}</span></span></div>
-        <p class="snd-meta">작사 ${esc(D.site.author)} · AI 보컬${t.date ? " · " + esc(t.date) : ""}</p><p class="snd-note">머무는 동안, 음악이 함께 걷습니다.</p></div>
-    </div>
+    const relPhoto = D.photos.photos.find(p => p.song === t.id); if (relPhoto) relLinks.push(["사진", relPhoto.title, `#/photo/${relPhoto.id}`]);
+    if (rel.writing && W(rel.writing)) relLinks.push(["문학", W(rel.writing).title, `#/literature/${rel.writing}`]);
+    if (rel.walk && WK(rel.walk)) relLinks.push(["산행 기록", WK(rel.walk).title, `/trail/#${rel.walk}`]);
+    if (rel.exhibition && EX(rel.exhibition)) relLinks.push(["전시", EX(rel.exhibition).title, `#/exhibition/${rel.exhibition}`]);
+    const myPl = pl.find(p => p.tracks.includes(t.id)), mySr = SR.find(r => r.parts.some(x => x[0] === t.id));
+    const myPart = mySr ? mySr.parts.find(x => x[0] === t.id) : null;
+    const where = myPl ? `${esc(myPl.label)} 「${esc(myPl.title)}」` : mySr ? `NARRATIVE SERIES NO. ${esc(mySr.no)} · ${esc(myPart[1])}` : "SEASON RECORDS";
+    const film = mvs.find(f => f.song === t.id);
+    const vols = pl.slice().reverse().map((p, i) => ({ p, vol: String(i + 1).padStart(2, "0") })).reverse();
+    const selPl = myPl || pl[0];
+    const year = x => (String(x.date || "").match(/(20\d\d)/) || [])[1] || "";
+    const sea = x => { const q = pl.find(p => p.tracks.includes(x.id)); const r = SR.find(r => r.parts.some(y => y[0] === x.id)); return q ? `${q.label} 「${q.title}」` : r ? `NARRATIVE NO. ${r.no}` : ""; };
+    const rec = x => `<button type="button" class="lr-rec" data-pick="${x.id}"${x.id === t.id ? ' aria-current="true"' : ""}><span class="lr-rec-cv">${pic(x.cover, "", { thumb: true })}</span><b>${esc(x.title)}${x.en && /Ver\.|Reply/.test(x.en) ? ` <i>${esc(x.en)}</i>` : ""}</b><span>${fmtTime(x.duration)} · ${esc(sea(x))}</span></button>`;
+    const grid = list => `<div class="lr-grid">${list.map(rec).join("")}</div>`;
+    const years = [...new Set(D.music.tracks.map(year).filter(Boolean))].sort().reverse();
+    const stanzas = t.lyrics ? t.lyrics.trim().split(/\n\s*\n/).map(b => b.split("\n").filter(x => x.trim()).length).filter(Boolean).join(",") : "";
+    return `<section class="band lr"><div class="wrap">
+<header class="lr-hd reveal"><div class="lr-k" data-noi18n>ROOM 04 · MUSIC</div><h1 class="lr-t">음악이 머무는 방</h1><div class="lr-en" data-noi18n>THE LISTENING ROOM</div>
+<p class="lr-lead">사진으로 다 담지 못한 풍경과<br>문장으로 다 전하지 못한 마음을<br>음악으로 남겨 둡니다.</p><p class="lr-tag" data-noi18n>Some moments become music.</p></header>
+
+<div class="lr-np" data-mode="lp" aria-label="지금 감상 중인 음악">
+  <div class="lr-stage">
+    <div class="lr-v lr-v-lp"><div class="alb-set" data-alb="${t.id}" data-play="${t.id}" role="button" tabindex="0" aria-label="「${esc(t.title)}」 재생"><div class="alb-lp" aria-hidden="true"><i style="background-image:url(photos/${esc(t.cover)}.jpg)"></i></div><span class="alb-mk" aria-hidden="true">▶</span><img class="album" src="photos/${esc(t.cover)}.jpg" alt="앨범 커버: ${esc(t.title)}"></div></div>
+    ${film ? `<div class="lr-v lr-v-mv"><video controls preload="none" playsinline poster="photos/${esc(film.poster)}.jpg" src="${esc(film.file)}"></video></div>` : ""}
+    <div class="lr-v lr-v-ly"><p class="lr-lyfull"${t.lyrics ? " data-noi18n" : ""}>${t.lyrics ? esc(t.lyrics) : "가사가 아직 등록되지 않았어요."}</p></div>
   </div>
-</div></section>
-<section class="band stage" style="padding-top:0"><div class="wrap low">
-  <div>${pl.map(p => `<h2 style="font-size:24px;line-height:1.4;margin:0 0 16px">재생목록 · ${esc(p.label)} 「${esc(p.title)}」</h2><ol class="tracks">${p.tracks.map(T).filter(Boolean).map((x, i) => `<li><button type="button" data-pick="${x.id}"${x.id === t.id ? ' aria-current="true"' : ""}><span class="n">${String(i + 1).padStart(2, "0")}</span>${pic(x.cover, "", { thumb: true })}<span class="t">${esc(x.title)}</span><span class="d">${fmtTime(x.duration)}</span></button></li>`).join("")}</ol>`).join('<div style="height:44px"></div>')}</div>
-  <div style="display:flex;flex-direction:column;gap:18px">
-    <div class="panel"><div class="k">제작 배경</div><p>${esc(t.intro || "")}</p></div>
-    ${t.note ? `<div class="panel"><div class="k">작가 노트</div><p>${esc(t.note)}</p></div>` : ""}
-    <div class="panel"><div class="k">가사</div><p${t.lyrics ? " data-noi18n" : ' class="mute"'}>${t.lyrics ? esc(t.lyrics) : "가사가 아직 등록되지 않았어요."}</p></div>
-    ${relLinks.length ? `<div class="links">${relLinks.join("")}</div>` : ""}
+  <div class="lr-info">
+    <div class="lr-k" data-noi18n>NOW PLAYING</div>
+    <h2 class="lr-song">${esc(t.title)}</h2>
+    <p class="lr-meta"><span data-noi18n>Kan Eiko</span> · ${where}${t.en ? `<br><i data-noi18n>${esc(t.en)}</i>` : ""}</p>
+    <div class="lyr lyr-st lr-flow" data-lyr="${t.id}" data-st="${stanzas}" aria-label="흐르는 가사"><div class="lyr-v"><div class="lyr-in"><p class="lyr-l on">♪</p></div></div></div>
+    <div class="lr-seekrow"><input class="lr-seek" type="range" min="0" max="1000" value="0" data-seek aria-label="재생 위치"><span class="lr-tm"><span data-cur>0:00</span><span data-dur>${fmtTime(t.duration)}</span></span></div>
+    <div class="lr-ctl"><button type="button" data-prev aria-label="이전 곡">⏮</button><button type="button" class="pp lr-pp" data-play="${t.id}" aria-label="재생"><span data-pl="${t.id}">▶</span></button><button type="button" data-next aria-label="다음 곡">⏭</button><span class="lr-cont">곡이 끝나면 다음 곡이 이어집니다</span></div>
+    <div class="lr-modes" role="tablist" aria-label="감상 방식"><button type="button" role="tab" data-mode-to="lp" aria-selected="true">LP 감상</button>${film ? `<button type="button" role="tab" data-mode-to="mv" aria-selected="false">영상 감상</button>` : ""}<button type="button" role="tab" data-mode-to="ly" aria-selected="false">가사 감상</button><button type="button" class="lr-tobehind" data-goto="lr-behind">작가 노트 ↓</button></div>
   </div>
+</div>
 </div></section>
-${(D.music.series || []).map(sr => `<section class="band stage nar" style="padding-top:0"><div class="wrap">${head("2부작 내러티브", "SEASON RECORDS · Narrative")}
-<div class="nar-c reveal"><div class="nar-no" data-noi18n>NO. ${esc(sr.no)}</div><h3 class="nar-t">${esc(sr.title)}</h3>
-<div class="nar-p">${sr.parts.map(([pid, k, sub], i) => { const x = T(pid); return x ? `<a class="nar-i" href="#/music/${x.id}"><span class="nar-cv">${pic(x.cover, "", { thumb: true })}</span><span class="nar-k" data-noi18n>${esc(k)}</span><b>${esc(sub)}</b><span class="nar-d">${esc(x.en || "")} · ${fmtTime(x.duration)}</span></a>${i < sr.parts.length - 1 ? `<span class="nar-ar" aria-hidden="true">→</span>` : ""}` : ""; }).join("")}</div>
-<p class="nar-in">${esc(sr.intro)}</p>
-<button class="nar-go" data-play="${esc(sr.parts[0][0])}">${esc(sr.parts[0][1])}부터 이어 듣기 ▸</button></div></div></section>`).join("")}
-${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wrap">${head("뮤직비디오", "Music Videos")}<div class="posters">${mvs.map(f => posterHTML(f)).join("")}</div><p class="mute" style="font-size:13px;margin-top:18px">영상을 재생하면 배경음악은 잠시 멈추고, 영상을 멈추면 다시 이어집니다.</p></div></section>` : ""}
-<section class="band stage" style="padding-top:0"><div class="wrap">${head("앨범 진열장", "Albums")}<div class="shelf">${D.music.tracks.map(x => `<a href="#/music/${x.id}">${pic(x.cover, "", { thumb: true })}<div class="t">${esc(x.title)}</div><div class="d">${x.theme ? "타이틀곡 · " : ""}${fmtTime(x.duration)}</div></a>`).join("")}</div></div></section>`;
+
+${SR.map(sr => { const P = sr.parts.map(([pid, k, sub]) => ({ x: T(pid), k, sub })).filter(o => o.x); return P.length ? `<section class="band lr lr-sx"><div class="wrap">
+<div class="lr-sh"><span class="lr-k" data-noi18n>SPECIAL EXHIBITION</span><h2>내러티브 특별 기획전</h2><span class="lr-sh-en" data-noi18n>SEASON RECORDS · NARRATIVE SERIES</span></div>
+<div class="lr-sxc reveal"><div class="lr-sx-no" data-noi18n>NO. ${esc(sr.no)}</div><h3 class="lr-sx-t">${esc(sr.title)}</h3><p class="lr-sx-sub">${P.length === 2 ? "두 곡, 하나의 이야기." : `${P.length}곡, 하나의 이야기.`}</p>
+<div class="lr-sx-p" style="--n:${P.length}">${P.map((o, i) => `<a class="lr-sx-i" href="#/music/${o.x.id}"${o.x.id === t.id ? ' aria-current="true"' : ""}><span class="lr-sx-cv">${pic(o.x.cover, "", { thumb: true })}</span><span class="lr-sx-k" data-noi18n>${esc(o.k)}</span><b>${esc(o.sub)}</b><span class="lr-sx-d">${esc(o.x.en || "")} · ${fmtTime(o.x.duration)}</span></a>`).join(`<span class="lr-sx-ar" aria-hidden="true"></span>`)}</div>
+<p class="lr-sx-in">${esc(sr.intro)}</p>
+<button type="button" class="lr-sx-go" data-pick="${esc(P[0].x.id)}">${P.length}곡 이어서 감상하기 →</button></div></div></section>` : ""; }).join("")}
+
+<section class="band lr lr-cx"><div class="wrap">
+<div class="lr-sh"><span class="lr-k" data-noi18n>SEASON COLLECTIONS</span><h2>계절의 음반장</h2></div>
+<div class="lr-cols" role="tablist" aria-label="계절 컬렉션">${vols.map(({ p, vol }) => { const xs = p.tracks.map(T).filter(Boolean); const cv = xs[0]; return `<button type="button" role="tab" class="lr-col" data-col="${p.id}" aria-selected="${p === selPl}"><span class="lr-col-cv">${cv ? pic(cv.cover, "", { thumb: true }) : ""}</span><span class="lr-col-v" data-noi18n>VOL. ${vol}</span><span class="lr-col-l">${esc(p.label)}</span><b>${esc(p.title)}</b><span class="lr-col-n">수록곡 ${xs.length}곡</span></button>`; }).join("")}</div>
+${pl.map(p => { const xs = p.tracks.map(T).filter(Boolean); return `<div class="lr-tl" data-col-list="${p.id}"${p === selPl ? "" : " hidden"}><div class="lr-tl-h"><b>${esc(p.label)} 「${esc(p.title)}」</b>${xs[0] ? `<button type="button" class="lr-all" data-pick="${xs[0].id}">▶ 전체 재생</button>` : ""}</div><ol class="tracks lr-tracks">${xs.map((x, i) => `<li><button type="button" data-pick="${x.id}"${x.id === t.id ? ' aria-current="true"' : ""}><span class="n">${String(i + 1).padStart(2, "0")}</span>${pic(x.cover, "", { thumb: true })}<span class="t">${esc(x.title)}</span><span class="d">${fmtTime(x.duration)}</span></button></li>`).join("")}</ol></div>`; }).join("")}
+</div></section>
+
+<section class="band lr lr-bx" id="lr-behind"><div class="wrap">
+<div class="lr-sh"><span class="lr-k" data-noi18n>BEHIND THE MUSIC</span><h2>음악이 태어난 자리</h2><span class="lr-sh-en">「${esc(t.title)}」</span></div>
+<div class="lr-bxg">
+  ${t.intro ? `<div class="lr-bi"><div class="lr-bk">작품 이야기</div><p class="lr-clip" data-clip>${esc(t.intro)}</p><button type="button" class="lr-more" data-more hidden>펼쳐 보기</button></div>` : ""}
+  ${t.note ? `<div class="lr-bi"><div class="lr-bk">작가의 창작 노트</div><p class="lr-clip" data-clip>${esc(t.note)}</p><button type="button" class="lr-more" data-more hidden>펼쳐 보기</button></div>` : ""}
+  <details class="lr-bi lr-bly"><summary><span class="lr-bk">노래의 가사</span><span class="lr-sum">가사 펼쳐 보기</span></summary><p${t.lyrics ? " data-noi18n" : ' class="mute"'}>${t.lyrics ? esc(t.lyrics) : "가사가 아직 등록되지 않았어요."}</p></details>
+  ${relLinks.length ? `<div class="lr-bi lr-rel"><div class="lr-bk">함께 보는 작품</div>${relLinks.map(([k, n, h]) => `<a href="${h}"><span>${k}</span>「${esc(n)}」 →</a>`).join("")}</div>` : ""}
+</div>
+</div></section>
+${mvs.length ? `<section class="band lr" style="padding-top:0"><div class="wrap">${head("뮤직비디오", "Music Videos")}<div class="posters">${mvs.map(f => posterHTML(f)).join("")}</div><p class="mute" style="font-size:13px;margin-top:18px">영상을 재생하면 배경음악은 잠시 멈추고, 영상을 멈추면 다시 이어집니다.</p></div></section>` : ""}
+<section class="band lr lr-ax"><div class="wrap">
+<div class="lr-sh"><span class="lr-k" data-noi18n>THE RECORD ARCHIVE</span><h2>모든 음악의 기록</h2><span class="lr-sh-en">${D.music.tracks.length}곡</span></div>
+<div class="lr-af" role="tablist" aria-label="아카이브 보기"><button type="button" role="tab" data-arch="all" aria-selected="true">전체</button><button type="button" role="tab" data-arch="season" aria-selected="false">계절</button>${SR.length ? `<button type="button" role="tab" data-arch="nar" aria-selected="false">내러티브</button>` : ""}<button type="button" role="tab" data-arch="year" aria-selected="false">연도별</button></div>
+<div data-arch-p="all">${grid(D.music.tracks)}</div>
+<div data-arch-p="season" hidden>${pl.map(p => `<h3 class="lr-ag">${esc(p.label)} 「${esc(p.title)}」</h3>${grid(p.tracks.map(T).filter(Boolean))}`).join("")}</div>
+${SR.length ? `<div data-arch-p="nar" hidden>${SR.map(r => `<h3 class="lr-ag">NO. ${esc(r.no)} 「${esc(r.title)}」</h3>${grid(r.parts.map(x => T(x[0])).filter(Boolean))}`).join("")}</div>` : ""}
+<div data-arch-p="year" hidden>${years.map(y => `<h3 class="lr-ag">${y}</h3>${grid(D.music.tracks.filter(x => year(x) === y))}`).join("")}</div>
+</div></section>`;
   }
 
   /* ── 5. 영상 전시실 ── */
@@ -1095,6 +1132,13 @@ html[data-light=dark] .gb-stamp{--ink:#EDE6DB}
     const pv = view.querySelector("[data-prev]"), nx = view.querySelector("[data-next]");
     if (pv) pv.addEventListener("click", () => { WM.prev(); setTimeout(() => { const s = WM.state(); if (s.id) location.hash = "#/music/" + s.id; }, 50); });
     if (nx) nx.addEventListener("click", () => { WM.next(); setTimeout(() => { const s = WM.state(); if (s.id) location.hash = "#/music/" + s.id; }, 50); });
+    const np = view.querySelector(".lr-np");
+    view.querySelectorAll("[data-mode-to]").forEach(b => b.addEventListener("click", () => { if (!np) return; np.dataset.mode = b.dataset.modeTo; view.querySelectorAll("[data-mode-to]").forEach(x => x.setAttribute("aria-selected", x === b)); if (b.dataset.modeTo !== "mv") { const v = np.querySelector("video"); if (v && !v.paused) v.pause(); } }));
+    view.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => { const el = document.getElementById(b.dataset.goto); if (el) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }));
+    view.querySelectorAll("[data-col]").forEach(b => b.addEventListener("click", () => { view.querySelectorAll("[data-col]").forEach(x => x.setAttribute("aria-selected", x === b)); view.querySelectorAll("[data-col-list]").forEach(l => l.hidden = l.dataset.colList !== b.dataset.col); }));
+    view.querySelectorAll("[data-arch]").forEach(b => b.addEventListener("click", () => { view.querySelectorAll("[data-arch]").forEach(x => x.setAttribute("aria-selected", x === b)); view.querySelectorAll("[data-arch-p]").forEach(l => l.hidden = l.dataset.archP !== b.dataset.arch); }));
+    view.querySelectorAll("[data-clip]").forEach(p => { const m = p.nextElementSibling; if (m && p.scrollHeight > p.clientHeight + 4) { m.hidden = false; m.addEventListener("click", () => { const o = p.classList.toggle("open"); m.textContent = o ? "접기" : "펼쳐 보기"; }); } });
+    view.querySelectorAll(".lr-rec img, .lr-col img, .lr-sx-cv img").forEach(i => i.addEventListener("error", () => { i.style.visibility = "hidden"; }, { once: true }));
     const vol = view.querySelector("[data-vol]"); if (vol) vol.addEventListener("input", () => WM.setVolume(parseFloat(vol.value)));
     const seek = view.querySelector("[data-seek]"); let drag = false;
     const pageTrack = room === "music" ? (view.querySelector(".pp") || {}).dataset : null;
