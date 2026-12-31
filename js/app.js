@@ -485,6 +485,11 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     ${relLinks.length ? `<div class="links">${relLinks.join("")}</div>` : ""}
   </div>
 </div></section>
+${(D.music.series || []).map(sr => `<section class="band stage nar" style="padding-top:0"><div class="wrap">${head("2부작 내러티브", "SEASON RECORDS · Narrative")}
+<div class="nar-c reveal"><div class="nar-no" data-noi18n>NO. ${esc(sr.no)}</div><h3 class="nar-t">${esc(sr.title)}</h3>
+<div class="nar-p">${sr.parts.map(([pid, k, sub], i) => { const x = T(pid); return x ? `<a class="nar-i" href="#/music/${x.id}"><span class="nar-cv">${pic(x.cover, "", { thumb: true })}</span><span class="nar-k" data-noi18n>${esc(k)}</span><b>${esc(sub)}</b><span class="nar-d">${esc(x.en || "")} · ${fmtTime(x.duration)}</span></a>${i < sr.parts.length - 1 ? `<span class="nar-ar" aria-hidden="true">→</span>` : ""}` : ""; }).join("")}</div>
+<p class="nar-in">${esc(sr.intro)}</p>
+<button class="nar-go" data-play="${esc(sr.parts[0][0])}">${esc(sr.parts[0][1])}부터 이어 듣기 ▸</button></div></div></section>`).join("")}
 ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wrap">${head("뮤직비디오", "Music Videos")}<div class="posters">${mvs.map(f => posterHTML(f)).join("")}</div><p class="mute" style="font-size:13px;margin-top:18px">영상을 재생하면 배경음악은 잠시 멈추고, 영상을 멈추면 다시 이어집니다.</p></div></section>` : ""}
 <section class="band stage" style="padding-top:0"><div class="wrap">${head("앨범 진열장", "Albums")}<div class="shelf">${D.music.tracks.map(x => `<a href="#/music/${x.id}">${pic(x.cover, "", { thumb: true })}<div class="t">${esc(x.title)}</div><div class="d">${x.theme ? "타이틀곡 · " : ""}${fmtTime(x.duration)}</div></a>`).join("")}</div></div></section>`;
   }

@@ -2147,3 +2147,19 @@ html[data-light=dark] .gb-tw .gs-n{filter:brightness(1.45) contrast(.95) drop-sh
 
 /* SEASON RECORDS 슬로건과 개념 문장 (2026.12.31) */
 .ab-sr .ab-sr-con{margin:8px auto 4px;max-width:30em;font-size:14.5px!important;line-height:1.7!important;color:var(--mute);word-break:keep-all}
+
+/* SEASON RECORDS 2부작 내러티브 (2027.01) */
+.nar-c{max-width:860px;margin:0 auto;text-align:center}
+.nar-no{font:500 13px/1 var(--en,serif);letter-spacing:.34em;color:var(--mute)}
+.nar-t{font-weight:400;font-size:clamp(26px,3.2vw,38px);margin:12px 0 30px}
+.nar-p{display:flex;align-items:flex-start;justify-content:center;gap:clamp(12px,3vw,34px)}
+.nar-i{flex:1;max-width:330px;display:flex;flex-direction:column;align-items:center;gap:6px;color:inherit;text-decoration:none}
+.nar-cv{display:block;width:100%;aspect-ratio:1/1;box-shadow:0 16px 34px rgba(40,30,20,.16)}
+.nar-cv img{width:100%;height:100%;object-fit:cover;display:block}
+.nar-k{margin-top:14px;font-size:12px;letter-spacing:.3em;color:var(--accent,#C1683E)}
+.nar-i b{font-weight:500;font-size:17px}
+.nar-d{font-size:12.5px;color:var(--mute)}
+.nar-ar{align-self:center;margin-top:-60px;color:var(--mute);font-size:22px}
+.nar-in{margin:30px auto 0;max-width:40em;font-size:14.5px;line-height:1.85;color:var(--mute);word-break:keep-all}
+.nar-go{margin-top:22px;font:inherit;font-size:14px;padding:11px 22px;border:1px solid currentColor;border-radius:999px;background:none;color:var(--ink);cursor:pointer}
+@media(max-width:700px){.nar-ar{margin-top:-46px;font-size:18px}.nar-i b{font-size:15px}}
