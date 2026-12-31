@@ -209,7 +209,7 @@
   }
   // 예전 첫 화면의 펼쳐진 책(SEASON RECORDS 작품집). 지우지 않고 보관: 작가의 방이나 전시관 소개에서 다시 쓸 수 있음
   const HOME_BOOK = () => `<section class="hm-brand" aria-label="SEASON RECORDS">
-  <div class="hm-bt"><h1 data-noi18n>SEASON RECORDS</h1><p data-noi18n>Every season, a story.</p></div>
+  <div class="hm-bt"><h1 data-noi18n>SEASON RECORDS</h1><p data-noi18n>Every season leaves a story.</p></div>
   <div class="hm-book"><div class="bk2" aria-label="SEASON RECORDS 작품집">
     <div class="bk2-l"><div class="bk2-plate">${SIG}</div></div>
     <div class="bk2-r"><div class="bk2-page"><b>계절마다,<br>하나의 이야기.</b><span>걷는 길은 사진으로,<br>머문 순간은 문장으로,<br>남은 마음은 음악으로 기록합니다.</span><i class="bk2-sig" data-noi18n>${SIGN("bk2-sgn")}</i><a class="bk2-more" href="#/about">작가의 방에서 더 읽기 →</a></div></div>
@@ -245,7 +245,7 @@
     return `
 <div class="hx hmain" id="enter">
 <section class="hm-brand hm-qm" aria-label="SEASON RECORDS">
-  <div class="qm-t"><p class="qm-eb" data-noi18n>A PRIVATE DIGITAL MUSEUM</p><h1 data-noi18n>SEASON RECORDS</h1><p class="qm-sl"><i data-noi18n>Every season, a story.</i><span>계절마다, 하나의 이야기.</span></p></div>
+  <div class="qm-t"><p class="qm-eb" data-noi18n>A PRIVATE DIGITAL MUSEUM</p><h1 data-noi18n>SEASON RECORDS</h1><p class="qm-sl"><i data-noi18n>Every season leaves a story.</i><span>모든 계절은 하나의 이야기를 남긴다.</span></p></div>
   <div class="qm-art" role="img" aria-label="산 능선과 해, 만년필로 이어지는 길 위를 걷는 사람"><span class="qm-ln"><i></i><img class="sun" src="brand/mark2-sun.png" alt="" width="808" height="352"></span><img class="qm-wk wk-d" src="brand/wc-walker.webp" alt=""><img class="qm-wk wk-n" src="brand/wc-walker-night.webp" alt=""></div>
   <div class="qm-ph"><h2>걷고, 머물고, 쓰다.</h2><p>걷는 길은 사진으로,<br>머문 순간은 문장으로,<br>남은 마음은 음악으로 기록합니다.</p><div class="qm-end"><i class="qm-sg" data-noi18n>${SIGN("qm-sgn")}</i><a class="qm-more" href="#/about">작가의 방에서 더 읽기 →</a></div></div>
 </section>
@@ -536,7 +536,7 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
   function story() {
     setExColors(null);
     document.title = "전시관 이야기 · ATELIER KANEIKO";
-    return `<section class="st-hero">${pic("sj10-sun-cloudsea", "구름 바다 위의 해, 선자령", { eager: true })}<div class="st-ht"><div class="st-k" data-noi18n>ABOUT THE ATELIER</div><h1>전시관 이야기</h1><p data-noi18n>Every season, a story.</p></div></section>
+    return `<section class="st-hero">${pic("sj10-sun-cloudsea", "구름 바다 위의 해, 선자령", { eager: true })}<div class="st-ht"><div class="st-k" data-noi18n>ABOUT THE ATELIER</div><h1>전시관 이야기</h1><p data-noi18n>Every season leaves a story.</p></div></section>
 <section class="band ab-phil"><div class="wrap"><div class="ab-k" data-noi18n>OUR PHILOSOPHY</div>
 <h2 class="ab-h2">기록한다는 것,<br>삶을 다시 바라본다는 것.</h2>
 <div class="ab-pbody"><p class="lead">우리는 바쁜 일상 속에서 수많은 순간을 그냥 지나치곤 합니다.<br>때로는 그 소중한 순간들의 아름다움을 미처 알아차리지 못한 채 흘려보내기도 하죠.</p>
@@ -544,7 +544,7 @@ ${mvs.length ? `<section class="band stage" style="padding-top:0"><div class="wr
 <p class="verse">길을 걸으며 마주한 고요한 자연,<br>낯선 도시에서 발견한 작은 아름다움,<br>계절이 남긴 흔적과 마음속에 머문 이야기들.</p>
 <p>저에게 기록은 흘러가는 시간을 억지로 붙잡는 게 아니라,<br>지금 살아가는 순간을 조금 더 깊이 들여다보는 일입니다.</p>
 <p>이곳이 누군가에게도 잠시 머물며<br>자신의 일상을 가만히 돌아볼 수 있는 조용한 공간이 되기를 바랍니다.</p>
-<p class="sign" data-noi18n>Every season, a story. — Kan Eiko (Ham Youngho)</p></div></div></section>
+<p class="sign" data-noi18n>Every season leaves a story. — Kan Eiko (Ham Youngho)</p></div></div></section>
 <section class="band st-how"><div class="wrap"><div class="ab-k" data-noi18n>HOW TO WALK THIS ATELIER</div><h2 class="ab-h2">이곳을 걷는 방법</h2>
 <ol class="st-steps">
 <li><b>01</b><div><h3>계절마다 열리는 기획전</h3><p>봄, 여름, 가을, 겨울. 계절마다 한 편의 전시를 열고, 지난 전시는 그 모습 그대로 보관합니다.</p></div></li>
@@ -677,9 +677,10 @@ ${D.site.making ? `<section class="band ab-note"><div class="wrap reveal ab-ns">
   <p class="ab-book"><span>첫 연작 산문시집</span> <a href="#/literature">${esc(a.book.title)}</a></p>
   <p class="ab-signed" data-noi18n><b class="ab-sigrow">${SIGN("ab-sgn")}<em class="ab-real">(Ham Youngho)</em></b><span>2026, 겨울 · 작가의 방에서</span></p>
 </div>${D.site.label ? `<div class="ab-ns-r ab-sr" aria-label="SEASON RECORDS">
-  <h2 class="ab-sh"><span data-noi18n>${esc(D.site.label.name)}</span> · <i data-noi18n>Every season, a story.</i></h2>
+  <h2 class="ab-sh"><span data-noi18n>${esc(D.site.label.name)}</span> · <i data-noi18n>Every season leaves a story.</i></h2>
   <div class="ab-sr-c"><figure class="ab-sr-art">${SIG}</figure>
-    <p class="ab-sr-lead">계절마다, 하나의 이야기.</p>
+    <p class="ab-sr-lead">모든 계절은 하나의 이야기를 남긴다.</p>
+    <p class="ab-sr-con">사진전이 공간에 걸어두는 작품이라면, SEASON RECORDS는 시간 속에 걸어두는 작품</p>
     <ul class="ab-sr-s">${D.site.label.seasons.map(([ko, n, c, m]) => { const e = D.exhibitions.find(x => x.season === ko); const href = e ? (e.status === "current" ? "#/exhibition" : "#/exhibition/" + e.id) : ""; return `<li style="--c:${esc(c)}">${href ? `<a href="${href}" title="${esc(e.title)}">${esc(ko)}</a>` : `<span title="준비 중인 계절">${esc(ko)}</span>`}</li>`; }).join("")}</ul>
     <a class="ab-sr-go" href="#/music">SEASON RECORDS 노래 ${D.music.tracks.filter(t => t.status !== "hidden").length}곡 듣기 →</a></div>
 </div>` : ""}</div></section>` : ""}

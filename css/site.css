@@ -2144,3 +2144,6 @@ html[data-light=dark] .gb-tw .gs-n{filter:brightness(1.45) contrast(.95) drop-sh
 .lyr-st .lyr-l{opacity:1;color:var(--ink);padding:2px 0;transform:none!important;font-size:clamp(15.5px,1.6vw,18px);line-height:1.62}
 .lyr-st .lyr-intro{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.lyr-st .lyr-s{transition:none}}
+
+/* SEASON RECORDS 슬로건과 개념 문장 (2026.12.31) */
+.ab-sr .ab-sr-con{margin:8px auto 4px;max-width:30em;font-size:14.5px!important;line-height:1.7!important;color:var(--mute);word-break:keep-all}
