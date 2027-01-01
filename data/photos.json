@@ -1449,6 +1449,19 @@
    "note": "길은 이어지는데, 걸음이 먼저 멈추었다.",
    "walk": "inje-birch",
    "song": "birch-light"
+  },
+  {
+   "id": "sujongsa-first-light",
+   "file": "sjs20-first-sun",
+   "title": "처음의 빛",
+   "en": "The First Light",
+   "date": "2027-01-01",
+   "place": "남양주 운길산 수종사",
+   "cat": "sunset",
+   "ratio": "1448/833",
+   "no": 87,
+   "view": "nature",
+   "walk": "sujongsa-first-light"
   }
  ]
 }
