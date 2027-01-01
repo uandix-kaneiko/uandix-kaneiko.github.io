@@ -2285,3 +2285,22 @@ html[data-light=dark] .gb-tw .gs-n{filter:brightness(1.45) contrast(.95) drop-sh
  .lr-lyfull{font-size:16px;max-height:none}
 }
 @media (prefers-reduced-motion:reduce){.lr-rec-cv{transition:none}}
+
+/* 내러티브 기획전: 열 곡 계획 */
+.lr-sx-con{max-width:620px;margin:6px auto 26px;text-align:center;color:var(--mute);line-height:1.9;font-size:15px}
+.lr-sx-plan{max-width:620px;margin:34px auto 6px;text-align:left;border-top:1px solid var(--line);padding-top:22px}
+.lr-sx-ph{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--mute);margin-bottom:6px}
+.lr-sx-ph span:first-child{letter-spacing:.28em;color:var(--gold)}
+.lr-sx-act{margin-top:16px}
+.lr-sx-an{font-family:var(--serif);font-size:14px;color:var(--gold);margin-bottom:4px}
+.lr-sx-act ol{list-style:none;margin:0;padding:0}
+.lr-sx-act li{display:grid;grid-template-columns:30px 28px 1fr auto;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--mute)}
+.lr-sx-act li.on{color:var(--ink)} .lr-sx-act li.on a{color:var(--ink);text-decoration:none;font-family:var(--serif)}
+.lr-sx-ti{font-family:var(--serif)}
+.lr-sx-n{font-family:var(--en);font-size:15px;color:var(--gold)}
+.lr-sx-vo{font-size:11px;text-align:center;border-radius:3px;line-height:20px;color:#fff}
+.lr-sx-vo.m{background:#5a6472} .lr-sx-vo.f{background:#b5766a}
+.lr-sx-st{font-size:11px;letter-spacing:.08em;border:1px solid var(--line);padding:1px 8px;border-radius:10px}
+li.on .lr-sx-st{border-color:var(--gold);color:var(--gold)}
+li.end .lr-sx-st{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.lr-sx-fn{font-size:12px;color:var(--mute);margin-top:12px;text-align:right}
