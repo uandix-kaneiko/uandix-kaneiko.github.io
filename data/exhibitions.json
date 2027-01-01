@@ -177,7 +177,27 @@
       "birch-standing",
       "birch-another-forest",
       "birch-way-back",
-      "sujongsa-sun-haze"
+      "sjs-stars-branches",
+      "sjs-moon-dawn",
+      "sjs-blue-hour",
+      "sjs-first-glow",
+      "sjs-ridge-glow",
+      "sjs-woods-glow",
+      "sjs-snow-woods",
+      "sjs-pine-river",
+      "sjs-eaves-pine",
+      "sjs-ginkgo-eaves",
+      "sjs-dumulmeori",
+      "sjs-snow-leaves",
+      "sjs-stone-pile",
+      "sujongsa-sun-haze",
+      "sjs-sun-trees",
+      "sjs-snow-shadows",
+      "sjs-pine-above",
+      "sjs-snow-trunk",
+      "sjs-snow-branches",
+      "sjs-light-river",
+      "sujongsa-first-light"
     ],
     "writings": [
       "where-snow-rests",
@@ -208,7 +228,8 @@
       "snow-ridge",
       "fog-clearing",
       "city-light",
-      "birch-light"
+      "birch-light",
+      "first-light"
     ],
     "opened": "2026-12-11",
     "newSeasonUntil": "2027-01-01",

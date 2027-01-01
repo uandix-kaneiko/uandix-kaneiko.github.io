@@ -238,7 +238,7 @@
     const dur = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "";
     const img = (id, alt, o) => { const p = P(id); return pic(p ? p.file : id, alt || (p && p.title) || "", o); };
     document.title = "ATELIER KANEIKO 아뜰리에 칸에이코 · 걷고, 머물고, 쓰다";
-    const prev = (ex.parts || []).map(id => by(D.photos.parts, id)).filter(Boolean).map(pt => [pt, P(pt.face) || photos.find(p => p.part === pt.id)]).filter(x => x[1]).slice(0, 4);
+    const prev = (ex.parts || []).map(id => by(D.photos.parts, id)).filter(Boolean).map(pt => [pt, P(pt.face) || photos.find(p => p.part === pt.id)]).filter(x => x[1]).slice(0, 6);
     const walks = D.walks.slice(0, 5);
     const exOf = se => D.exhibitions.find(e => e.season === se);
     const rooms = [["SPRING", "봄", "#8FA486"], ["SUMMER", "여름", "#3D6A8A"], ["AUTUMN", "가을", "#C8714E"], ["WINTER", "겨울", "#8C857D"]];
@@ -263,7 +263,7 @@
       <div class="hx-act"><a class="hx-btn solid" href="#/exhibition">이번 전시 관람하기 →</a></div>
     </div>
   </div>
-  ${prev.length ? `<div class="hm-k hm-pk"><span>전시의 네 장면</span><i></i><span data-noi18n>${prev.length} PARTS OF THE EXHIBITION</span></div><div class="hm-swipe hm-prev" aria-label="전시 미리보기">${prev.map(([pt, f]) => `<a href="#/exhibition" onclick="setTimeout(function(){var t=document.getElementById('part-${pt.id}');if(t)t.scrollIntoView({behavior:'smooth'});},700)"><span class="pv-mat">${pic(f.file, pt.title, { thumb: true })}</span><small data-noi18n>PART ${["I", "II", "III", "IV", "V", "VI"][pt.no - 1] || pt.no}<em>제${pt.no}부</em></small><b>${esc(pt.title)}</b></a>`).join("")}</div>` : ""}
+  ${prev.length ? `<div class="hm-k hm-pk"><span>전시의 ${["", "한", "두", "세", "네", "다섯", "여섯"][prev.length] || prev.length} 장면</span><i></i><span data-noi18n>${prev.length} PARTS OF THE EXHIBITION</span></div><div class="hm-swipe hm-prev" aria-label="전시 미리보기">${prev.map(([pt, f]) => `<a href="#/exhibition" onclick="setTimeout(function(){var t=document.getElementById('part-${pt.id}');if(t)t.scrollIntoView({behavior:'smooth'});},700)"><span class="pv-mat">${pic(f.file, pt.title, { thumb: true })}</span><small data-noi18n>PART ${["I", "II", "III", "IV", "V", "VI"][pt.no - 1] || pt.no}<em>제${pt.no}부</em></small><b>${esc(pt.title)}</b></a>`).join("")}</div>` : ""}
 </section>
 
 <section class="hm-sec hm-cur">
