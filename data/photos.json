@@ -1487,7 +1487,7 @@
    "place": "남양주 운길산 수종사",
    "cat": "sunset",
    "ratio": "2016/1512",
-   "no": 88,
+   "no": 89,
    "view": "nature",
    "walk": "sujongsa-first-light",
    "part": "first-light"
@@ -1501,7 +1501,7 @@
    "cat": "sunset",
    "part": "first-light",
    "ratio": "1086/1448",
-   "no": 89,
+   "no": 90,
    "view": "nature",
    "walk": "sujongsa-first-light"
   },
@@ -1514,7 +1514,7 @@
    "cat": "sunset",
    "part": "first-light",
    "ratio": "1448/1086",
-   "no": 90,
+   "no": 91,
    "view": "nature",
    "walk": "sujongsa-first-light"
   },
@@ -1527,7 +1527,7 @@
    "cat": "sunset",
    "part": "first-light",
    "ratio": "1448/1086",
-   "no": 91,
+   "no": 92,
    "view": "nature",
    "walk": "sujongsa-first-light"
   },
@@ -1540,7 +1540,7 @@
    "cat": "sunset",
    "part": "first-light",
    "ratio": "1448/1086",
-   "no": 92,
+   "no": 93,
    "view": "nature",
    "walk": "sujongsa-first-light"
   },
@@ -1553,7 +1553,7 @@
    "cat": "sunset",
    "part": "first-light",
    "ratio": "1448/1086",
-   "no": 93,
+   "no": 94,
    "view": "nature",
    "walk": "sujongsa-first-light"
   },
@@ -1566,7 +1566,7 @@
    "cat": "sunset",
    "part": "first-light",
    "ratio": "1448/1086",
-   "no": 94,
+   "no": 95,
    "view": "nature",
    "walk": "sujongsa-first-light"
   },
@@ -1579,7 +1579,7 @@
    "cat": "forest",
    "part": "first-light",
    "ratio": "1448/1086",
-   "no": 95,
+   "no": 96,
    "view": "nature",
    "walk": "sujongsa-first-light"
   },
@@ -1592,7 +1592,7 @@
    "cat": "forest",
    "part": "first-light",
    "ratio": "1448/1086",
-   "no": 96,
+   "no": 97,
    "view": "nature",
    "walk": "sujongsa-first-light"
   },
@@ -1605,7 +1605,7 @@
    "cat": "forest",
    "part": "first-light",
    "ratio": "1448/1086",
-   "no": 97,
+   "no": 98,
    "view": "nature",
    "walk": "sujongsa-first-light"
   },
@@ -1618,7 +1618,7 @@
    "cat": "forest",
    "part": "first-light",
    "ratio": "1448/1086",
-   "no": 98,
+   "no": 99,
    "view": "nature",
    "walk": "sujongsa-first-light"
   },
@@ -1631,7 +1631,7 @@
    "cat": "forest",
    "part": "first-light",
    "ratio": "1448/1086",
-   "no": 99,
+   "no": 100,
    "view": "nature",
    "walk": "sujongsa-first-light"
   },
@@ -1644,7 +1644,7 @@
    "cat": "forest",
    "part": "first-light",
    "ratio": "1086/1448",
-   "no": 100,
+   "no": 101,
    "view": "nature",
    "walk": "sujongsa-first-light"
   },
@@ -1657,7 +1657,7 @@
    "cat": "forest",
    "part": "first-light",
    "ratio": "934/1448",
-   "no": 101,
+   "no": 102,
    "view": "nature",
    "walk": "sujongsa-first-light"
   },
@@ -1670,7 +1670,7 @@
    "cat": "sunset",
    "part": "first-light",
    "ratio": "1086/1448",
-   "no": 102,
+   "no": 103,
    "view": "nature",
    "walk": "sujongsa-first-light"
   },
@@ -1683,7 +1683,7 @@
    "cat": "forest",
    "part": "first-light",
    "ratio": "1086/1448",
-   "no": 103,
+   "no": 104,
    "view": "nature",
    "walk": "sujongsa-first-light"
   },
@@ -1696,7 +1696,7 @@
    "cat": "forest",
    "part": "first-light",
    "ratio": "1086/1448",
-   "no": 104,
+   "no": 105,
    "view": "nature",
    "walk": "sujongsa-first-light"
   },
@@ -1709,7 +1709,7 @@
    "cat": "forest",
    "part": "first-light",
    "ratio": "1086/1448",
-   "no": 105,
+   "no": 106,
    "view": "nature",
    "walk": "sujongsa-first-light"
   },
@@ -1722,7 +1722,7 @@
    "cat": "forest",
    "part": "first-light",
    "ratio": "1086/1448",
-   "no": 106,
+   "no": 107,
    "view": "nature",
    "walk": "sujongsa-first-light"
   },
@@ -1735,8 +1735,21 @@
    "cat": "sunset",
    "part": "first-light",
    "ratio": "1086/1448",
-   "no": 107,
+   "no": 108,
    "view": "nature",
+   "walk": "sujongsa-first-light"
+  },
+  {
+   "id": "sjs-back-path",
+   "file": "sjs22-back-path",
+   "title": "첫 빛을 지나, 다시 길 위로",
+   "date": "2027-01-01",
+   "place": "남양주 운길산 수종사",
+   "cat": "forest",
+   "part": "first-light",
+   "ratio": "864/1151",
+   "no": 88,
+   "view": "moment",
    "walk": "sujongsa-first-light"
   }
  ]
