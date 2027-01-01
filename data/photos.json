@@ -1462,6 +1462,19 @@
    "no": 87,
    "view": "nature",
    "walk": "sujongsa-first-light"
+  },
+  {
+   "id": "sujongsa-sun-haze",
+   "file": "sjs21-sun-haze",
+   "title": "능선 너머, 붉은 숨",
+   "sub": "수종사, 겨울 새벽의 첫 빛",
+   "date": "2027-01-01",
+   "place": "남양주 운길산 수종사",
+   "cat": "sunset",
+   "ratio": "2016/1512",
+   "no": 88,
+   "view": "nature",
+   "walk": "sujongsa-first-light"
   }
  ]
 }
