@@ -456,7 +456,7 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     const mvs = readyFilms();
     setExColors(null);
     const WM = window.WalkMusic, st = WM ? WM.state() : {};
-    const t = T(id) || T(st.id) || T(D.site.themeSong) || D.music.tracks[0];
+    const t = T(id) || (st.playing || st.time > 0 || st.id !== D.site.themeSong ? T(st.id) : null) || T(D.music.featured) || T(D.site.themeSong) || D.music.tracks[0];
     const pl = D.music.playlists || [], SR = D.music.series || [];
     document.title = `${id ? t.title + " · " : ""}음악 전시실 · ATELIER KANEIKO`;
     const rel = t.related || {}, relLinks = [];
@@ -472,7 +472,7 @@ ${wk.length ? `<section class="band"><div class="wrap">${head("걸어온 길", "
     const selPl = myPl || pl[0];
     const year = x => (String(x.date || "").match(/(20\d\d)/) || [])[1] || "";
     const sea = x => { const q = pl.find(p => p.tracks.includes(x.id)); const r = SR.find(r => r.parts.some(y => y[0] === x.id)); return q ? `${q.label} 「${q.title}」` : r ? `NARRATIVE NO. ${r.no}` : ""; };
-    const rec = x => `<button type="button" class="lr-rec" data-pick="${x.id}"${x.id === t.id ? ' aria-current="true"' : ""}><span class="lr-rec-cv">${pic(x.cover, "", { thumb: true })}</span><b>${esc(x.title)}${x.en && /Ver\.|Reply/.test(x.en) ? ` <i>${esc(x.en)}</i>` : ""}</b><span>${fmtTime(x.duration)} · ${esc(sea(x))}</span></button>`;
+    const rec = x => `<button type="button" class="lr-rec" data-pick="${x.id}"${x.id === t.id ? ' aria-current="true"' : ""}><span class="lr-rec-cv">${pic(x.cover, "", { thumb: true })}</span>${(() => { const sp = (SR.find(r => r.parts.some(p => p[0] === x.id)) || { parts: [] }).parts.find(p => p[0] === x.id); return sp && sp[2] !== x.title ? `<b>${esc(sp[2])} <i>${esc(x.title)}</i></b>` : `<b>${esc(x.title)}</b>`; })()}<span>${fmtTime(x.duration)} · ${esc(sea(x))}</span></button>`;
     const grid = list => `<div class="lr-grid">${list.map(rec).join("")}</div>`;
     const years = [...new Set(D.music.tracks.map(year).filter(Boolean))].sort().reverse();
     const stanzas = t.lyrics ? t.lyrics.trim().split(/\n\s*\n/).map(b => b.split("\n").filter(x => x.trim()).length).filter(Boolean).join(",") : "";
@@ -502,8 +502,9 @@ ${SR.map(sr => { const P = sr.parts.map(([pid, k, sub]) => ({ x: T(pid), k, sub 
 <div class="lr-sh"><span class="lr-k" data-noi18n>SPECIAL EXHIBITION</span><h2>내러티브 특별 기획전</h2><span class="lr-sh-en" data-noi18n>SEASON RECORDS · NARRATIVE SERIES</span></div>
 <div class="lr-sxc reveal"><div class="lr-sx-no" data-noi18n>NO. ${esc(sr.no)}</div><h3 class="lr-sx-t">${esc(sr.title)}</h3><p class="lr-sx-sub">${esc(sr.tag || (P.length === 2 ? "두 곡, 하나의 이야기." : `${P.length}곡, 하나의 이야기.`))}</p>${sr.concept ? `<p class="lr-sx-con">${esc(sr.concept)}</p>` : ""}
 <div class="lr-sx-p${P.length > 2 ? " many" : ""}" style="--n:${P.length}">${P.map((o, i) => `<a class="lr-sx-i" href="#/music/${o.x.id}"${o.x.id === t.id ? ' aria-current="true"' : ""}><span class="lr-sx-cv">${pic(o.x.cover, "", { thumb: true })}</span><span class="lr-sx-k" data-noi18n>${esc(o.k)}</span><b>${esc(o.sub)}</b><span class="lr-sx-d">${esc(o.x.en || "")} · ${fmtTime(o.x.duration)}</span></a>`).join(`<span class="lr-sx-ar" aria-hidden="true"></span>`)}</div>
-${sr.plan ? `<div class="lr-sx-plan"><div class="lr-sx-ph"><span data-noi18n>10 LETTERS</span><span>남녀 각 다섯 곡 · 약 30분</span></div>${sr.plan.map(([act, xs]) => `<div class="lr-sx-act"><div class="lr-sx-an">${esc(act)}</div><ol>${xs.map(([n, v, ti, id, tag]) => { const x = id && T(id); return `<li class="${x ? "on" : ""}${tag ? " end" : ""}"><span class="lr-sx-n" data-noi18n>${esc(n)}</span><span class="lr-sx-vo ${v === "남" ? "m" : "f"}">${esc(v)}</span>${x ? `<a href="#/music/${x.id}">「${esc(ti)}」</a>` : `<span class="lr-sx-ti">「${esc(ti)}」</span>`}<span class="lr-sx-st">${x ? "공개" : tag ? esc(tag) : "예정"}</span></li>`; }).join("")}</ol></div>`).join("")}<p class="lr-sx-fn">3번부터의 곡은 차례로 공개됩니다.</p></div>` : ""}<p class="lr-sx-in">${esc(sr.intro)}</p>
-<button type="button" class="lr-sx-go" data-pick="${esc(P[0].x.id)}">${P.length}곡 이어서 감상하기 →</button></div></div></section>` : ""; }).join("")}
+<div class="lr-sx-gow"><button type="button" class="lr-sx-go" data-pick="${esc(P[0].x.id)}">${P.length}곡 이어서 감상하기 →</button></div>
+${sr.plan ? `<details class="lr-sx-plan"><summary class="lr-sx-ph"><span data-noi18n>10 LETTERS</span><span>열 곡의 흐름 보기 · ${sr.plan.reduce((a, [, xs]) => a + xs.filter(r => r[3] && T(r[3])).length, 0)}/10 공개</span></summary>${sr.plan.map(([act, xs]) => `<div class="lr-sx-act"><div class="lr-sx-an">${esc(act)}</div><ol>${xs.map(([n, v, ti, id, tag]) => { const x = id && T(id); return `<li class="${x ? "on" : ""}${tag ? " end" : ""}"><span class="lr-sx-n" data-noi18n>${esc(n)}</span><span class="lr-sx-vo ${v === "남" ? "m" : "f"}">${esc(v)}</span>${x ? `<a href="#/music/${x.id}">「${esc(ti)}」</a>` : `<span class="lr-sx-ti">「${esc(ti)}」</span>`}<span class="lr-sx-st">${x ? "공개" : tag ? esc(tag) : "예정"}</span></li>`; }).join("")}</ol></div>`).join("")}<p class="lr-sx-fn">다음 곡들은 차례로 공개됩니다.</p></details>` : ""}<p class="lr-sx-in">${esc(sr.intro)}</p>
+</div></div></section>` : ""; }).join("")}
 
 <section class="band lr lr-cx"><div class="wrap">
 <div class="lr-sh"><span class="lr-k" data-noi18n>SEASON COLLECTIONS</span><h2>계절의 음반장</h2></div>
@@ -663,7 +664,7 @@ ${road(3)}
       <li>인공지능 학습용으로 모으거나 쓰는 것</li></ul></section>
   </div>
   <p class="rt-ask-l">허락이나 문의는 <a href="#/traces">머문 흔적</a>에 남겨 주시면 확인하고 답을 드리겠습니다.</p>
-  <p class="rt-sig">© 2026 Kan Eiko · ATELIER KANEIKO</p>
+  <p class="rt-sig">© 2027 Kan Eiko · ATELIER KANEIKO</p>
   <a class="ws-back" href="#/about">작가의 방으로 돌아가기</a>
 </article>`;
   }

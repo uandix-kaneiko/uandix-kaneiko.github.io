@@ -2307,3 +2307,9 @@ li.end .lr-sx-st{background:var(--gold);color:var(--bg);border-color:var(--gold)
 /* 특별 기획전: 세 곡 이상일 때 2열 */
 .lr-sx-p.many{grid-template-columns:1fr 1fr!important;gap:34px clamp(14px,3vw,34px);max-width:720px}
 .lr-sx-p.many .lr-sx-ar{display:none}
+
+.lr-sx-gow{text-align:center;margin:26px 0 4px}
+details.lr-sx-plan summary{cursor:pointer;list-style:none;padding:12px 0}
+details.lr-sx-plan summary::-webkit-details-marker{display:none}
+details.lr-sx-plan summary span:last-child::after{content:" ＋";color:var(--gold)}
+details.lr-sx-plan[open] summary span:last-child::after{content:" －"}
